@@ -26,4 +26,4 @@ export const SCHEMA_VERSION: string = "0.1.13";
  * surface a build carries. Informational: compatibility is decided on
  * `SCHEMA_VERSION`, because a database cannot know this hash.
  */
-export const SCHEMA_HASH: string = "b058fd10f850c702e4c50847e86cf427f0e37580ccc455b797601a6c824a08a2";
+export const SCHEMA_HASH: string = "28ffa02fbd3e23a9b2b7e9b1df91763b5928382f463e1a29cbba4dcecfc2df26";

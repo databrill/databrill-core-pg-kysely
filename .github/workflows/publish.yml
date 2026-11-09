@@ -1,19 +1,19 @@
 # Publishes @databrill/core-pg-kysely to JSR.
 #
-# AUTHENTICATION: none stored. JSR accepts GitHub Actions' OIDC token, so this
+# Authentication: none stored. JSR accepts GitHub Actions' OIDC token, so this
 # workflow needs `id-token: write` and nothing else — no npm token, no JSR
 # token, no secret in either repository. For that to work, the package must
 # exist on jsr.io under the @databrill scope AND have this repository set as its
 # linked GitHub repository in the package settings. Until both are true,
 # `deno publish` here fails with an authorization error; that is the intended
-# human gate, not a bug in this file.
+# human approval step, not a bug in this file.
 #
-# TRIGGER: pushing a `v<version>` tag publishes for real. The tag is the release
+# Trigger: pushing a `v<version>` tag publishes for real. The tag is the release
 # decision, and it is a human action by design — nothing publishes on a merge to
 # main. Manual runs (workflow_dispatch) are always dry runs, so the button can
 # never become an accidental release.
 #
-# NOTE: publishing makes the source public on jsr.io regardless of this
+# Note: publishing makes the source public on jsr.io regardless of this
 # repository's visibility. Do not tag a release while the mirror is still
 # private unless that is a deliberate choice.
 
@@ -41,7 +41,7 @@ jobs:
             - uses: denoland/setup-deno@v2
               with:
                   # Keep in step with ci.yml; see the note there.
-                  deno-version: "2.9.4"
+                  deno-version: "2.9.8"
 
             # A tag that disagrees with deno.json is the classic release mistake: JSR
             # publishes the manifest version, so `v0.2.0` over a manifest still saying
@@ -60,7 +60,7 @@ jobs:
                     exit 1
                   fi
 
-            # The same gate CI runs, re-run here: this job can be triggered on a tag
+            # The same check CI runs, re-run here: this job can be triggered on a tag
             # pointing at any commit, including one CI never saw.
             - run: deno task ci
 

@@ -5,8 +5,8 @@
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "jsr:@std/yaml@1": "1.1.2",
     "npm:@types/pg@^8.16.0": "8.23.1",
-    "npm:effect@^4.0.6": "4.1.1",
-    "npm:kysely@~0.29.7": "0.29.8",
+    "npm:effect@^4.1.2": "4.1.2",
+    "npm:kysely@~0.29.8": "0.29.8",
     "npm:pg@^8.23.1": "8.23.1"
   },
   "jsr": {
@@ -38,8 +38,8 @@
         "pg-types"
       ]
     },
-    "effect@4.1.1": {
-      "integrity": "sha512-XYu65BrcmNqu5i7PPvP4dqL+R5ma37zIsfuSPjcn78mog+6e5PkilNg7Xo+pBpjXJYlWEIpH4j91tMrfW05CMw=="
+    "effect@4.1.2": {
+      "integrity": "sha512-d3Oah1WyKxFLFh19yWheS5IXIVaITzxZ71JkE1rkUozq/6EcJSU5nPk5bF2QrSygZ3SQoiNQB8TsxFriyMeMaQ=="
     },
     "kysely@0.29.8": {
       "integrity": "sha512-ixHU1H4R+LeC5Y0nAhYgiGRFpFRHm2DXKEmJSs/vbes9sKXyssyzxzE/NYiOJX5fY0BL28biCre3GqlCqUwyXQ=="
@@ -118,8 +118,8 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:effect@^4.0.6",
-      "npm:kysely@~0.29.7",
+      "npm:effect@^4.1.2",
+      "npm:kysely@~0.29.8",
       "npm:pg@^8.23.1"
     ]
   }
