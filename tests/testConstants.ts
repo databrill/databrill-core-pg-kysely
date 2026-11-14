@@ -17,12 +17,16 @@
 
 export const TESTING_wsid1 = 123_456_789;
 export const TESTING_wsid2 = 123_456_790;
+export const TESTING_wsid3 = 123_456_791;
 
 /**
  * Hosted workspace schema names, in the `w<wsid>` shape production uses.
  *
  * Which one is provisioned is the caller's business: a suite that needs a
  * schema that exists but was never provisioned uses the second and says so.
+ * The integration test files share one database per run, so no two of them
+ * provision the same schema.
  */
 export const TESTING_tenantSchema1 = `w${TESTING_wsid1}`;
 export const TESTING_tenantSchema2 = `w${TESTING_wsid2}`;
+export const TESTING_tenantSchema3 = `w${TESTING_wsid3}`;

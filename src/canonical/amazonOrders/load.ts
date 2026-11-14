@@ -432,9 +432,9 @@ function aggregate(
 			case "shippingAmount":
 				return sql`SUM(${
 					convertMoney(
-						sql`(COALESCE(${sql.ref("o.shipping_price")}, 0) + COALESCE(${
+						sql`(COALESCE(${sql.ref("o.shipping_price")}::numeric, 0) + COALESCE(${
 							sql.ref("o.shipping_tax")
-						}, 0))::numeric`,
+						}::numeric, 0))`,
 						requestedTarget,
 					)
 				})`;

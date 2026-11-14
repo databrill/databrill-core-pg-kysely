@@ -1198,9 +1198,9 @@ export interface DbTable_amzadapi_reports_v1__product01__byDay {
 	newToBrandPurchasesFromViews: number;
 	newToBrandPurchasesHalo: number;
 	newToBrandPurchasesPromoted: number;
-	newToBrandSales: Numeric;
-	newToBrandSalesHalo: Numeric;
-	newToBrandSalesPromoted: Numeric;
+	newToBrandSales: number;
+	newToBrandSalesHalo: number;
+	newToBrandSalesPromoted: number;
 	newToBrandUnitsSold: number;
 	newToBrandUnitsSoldHalo: number;
 	newToBrandUnitsSoldPromoted: number;
@@ -1214,13 +1214,13 @@ export interface DbTable_amzadapi_reports_v1__product01__byDay {
 	purchasesFromViewsPromoted: number;
 	purchasesHalo: number;
 	purchasesPromoted: number;
-	sales: Numeric;
-	salesFromClicks: Numeric;
-	salesFromClicksPromoted: Numeric;
-	salesFromViews: Numeric;
-	salesFromViewsPromoted: Numeric;
-	salesHalo: Numeric;
-	salesPromoted: Numeric;
+	sales: number;
+	salesFromClicks: number;
+	salesFromClicksPromoted: number;
+	salesFromViews: number;
+	salesFromViewsPromoted: number;
+	salesHalo: number;
+	salesPromoted: number;
 	unitsSold: number;
 	unitsSoldFromClicks: number;
 	unitsSoldFromClicksPromoted: number;
@@ -1267,11 +1267,11 @@ export interface DbTable_amzadapi_reports_v1__search_asin_placement__byDay {
 	newToBrandPurchasesFromViews: number;
 	newToBrandPurchasesHalo: number;
 	newToBrandPurchasesPromoted: number;
-	newToBrandSales: Numeric;
-	newToBrandSalesFromClicks: Numeric;
-	newToBrandSalesFromViews: Numeric;
-	newToBrandSalesHalo: Numeric;
-	newToBrandSalesPromoted: Numeric;
+	newToBrandSales: number;
+	newToBrandSalesFromClicks: number;
+	newToBrandSalesFromViews: number;
+	newToBrandSalesHalo: number;
+	newToBrandSalesPromoted: number;
 	newToBrandUnitsSold: number;
 	newToBrandUnitsSoldFromClicks: number;
 	newToBrandUnitsSoldFromViews: number;
@@ -1287,19 +1287,19 @@ export interface DbTable_amzadapi_reports_v1__search_asin_placement__byDay {
 	purchasesFromViewsPromoted: number;
 	purchasesHalo: number;
 	purchasesPromoted: number;
-	sales: Numeric;
-	salesFromClicks: Numeric;
-	salesFromClicksHalo: Numeric;
-	salesFromClicksPromoted: Numeric;
-	salesFromViews: Numeric;
-	salesFromViewsHalo: Numeric;
-	salesFromViewsPromoted: Numeric;
-	salesHalo: Numeric;
-	salesPromoted: Numeric;
+	sales: number;
+	salesFromClicks: number;
+	salesFromClicksHalo: number;
+	salesFromClicksPromoted: number;
+	salesFromViews: number;
+	salesFromViewsHalo: number;
+	salesFromViewsPromoted: number;
+	salesHalo: number;
+	salesPromoted: number;
 	searchTerm: string;
 	target: string;
 	targetMatchType: string;
-	totalCost: Numeric;
+	totalCost: number;
 	unitsSold: number;
 	unitsSoldFromClicks: number;
 	unitsSoldFromClicksHalo: number;
@@ -1310,6 +1310,43 @@ export interface DbTable_amzadapi_reports_v1__search_asin_placement__byDay {
 	unitsSoldHalo: number;
 	unitsSoldPromoted: number;
 	viewableImpressions: number;
+}
+
+/**
+ * The P&L's rule for which dashboard line a ledger posting goes to: per
+ * merchant, one row per account, transaction kind and transaction source its
+ * ledger books, with the line (null when the posting reaches none) and whether
+ * the line counts the posting's units. Written by the ledger writer when it
+ * books a combination not yet stored; a stored row is never updated, and a
+ * full build of the ledger clears the merchant's rows first.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzagg_profit__accountLine {
+	/**
+	 * The posting's account, as amzfact_ledger_posting.account
+	 */
+	account: string;
+	/**
+	 * The kind of the posting's transaction, as amzfact_ledger_transaction.kind
+	 */
+	kind: string;
+	/**
+	 * The dashboard line the posting goes to, as amzagg_profit__ledgerDay.line stores it: <line> or <line>:<child>; null for a posting that reaches no line
+	 */
+	line: string | null;
+	/**
+	 * Amazon Seller ID
+	 */
+	merchantId: string;
+	/**
+	 * The source of the posting's transaction, as amzfact_ledger_transaction.source
+	 */
+	source: string;
+	/**
+	 * Whether the line counts the posting's units, its detail.units, as well as its amount
+	 */
+	unitsFromDetail: boolean;
 }
 
 /**
@@ -1528,6 +1565,14 @@ export interface DbTable_amzagg_profit__openOrderLine {
 	 */
 	cogsEstimated: number | null;
 	/**
+	 * True on the one line the order is counted on in the orders line of amzagg_profit__ledgerDay, among all its open order lines and its sale lines in amzfact_ledger_saleLine: the earliest by dashboard day, then by source (ledger, then ledgerNoOrderDate, then an open order line of source openOrderLine), then by marketplaceId, currency, the sale line's transactionKey (an open order line has none) and sku in character order; false on every other line. An open order line takes its dateOrder, the source openOrderLine, its marketplace and its currency, or the marketplace's default currency when it has none, so a ledger sale line on the same day wins. Set when the order is booked, which rewrites all of its lines together
+	 */
+	countsOrder: boolean;
+	/**
+	 * As countsOrder, among the lines of the order's SKU, for the orders line of amzagg_profit__ledgerProductDay; true wherever countsOrder is true
+	 */
+	countsOrderSku: boolean;
+	/**
 	 * The ALL_ORDERS currency of the line; null when the report states none
 	 */
 	currency: string | null;
@@ -1539,6 +1584,14 @@ export interface DbTable_amzagg_profit__openOrderLine {
 	 * Fee estimate from the fee preview and the surcharge rate (negative), for the dashboard only, prorated to the open units
 	 */
 	feesEstimated: number;
+	/**
+	 * The per-unit fee's and per-order fee's part of feesEstimated, with their share of the surcharge, prorated to the open units (negative); null when the line has no fee estimate. Each part is prorated on its own, so this and feesEstimatedReferral need not sum to feesEstimated to the last decimal. The estimated VAT on the fee (the feeVat columns) is rated from the two parts
+	 */
+	feesEstimatedFulfilment: number | null;
+	/**
+	 * The referral fee's part of feesEstimated, with its share of the surcharge, prorated to the open units (negative); null when the line has no fee estimate. Each part is prorated on its own, so this and feesEstimatedFulfilment need not sum to feesEstimated to the last decimal. The estimated VAT on the fee (the feeVat columns) is rated from the two parts
+	 */
+	feesEstimatedReferral: number | null;
 	/**
 	 * full (every part of the fee estimate has a rate), part (a part has none, and the three feeVat columns cover the rest) or none (no part has a rate, or there is no fee estimate; the three are null). A part's rate is the VAT Amazon booked on its fee type over that fee type's booked amount, on the merchant's sales booked in the marketplace in the 30 days before the order day
 	 */
@@ -1623,52 +1676,6 @@ export interface DbTable_amzagg_profit__openOrderLine {
 	 * configured (the SKU's VAT_RATE attribute for the ship-to country on the order day, by the attribute scope order), statutory (that country's standard rate on the order day), or none (no rate known; nothing taken out)
 	 */
 	vatRateSource: string;
-}
-
-/**
- * Per-SKU fee-preview fields the open order lines' fee estimate applies,
- * written by the accrual ledger's rebuild for the SKUs of the open order lines
- * it computes, only the rows that changed.
- *
- * Read-only: it is not in `WritableDB`.
- */
-export interface DbTable_amzagg_profit__orderItemContextSku {
-	/**
-	 * ASIN of the SKU in the fee preview; null when the preview has none
-	 */
-	asin: string | null;
-	/**
-	 * False when the fee preview has no row for the SKU (no estimate, not a zero one)
-	 */
-	hasEstimate: boolean;
-	/**
-	 * Marketplace of the SKU
-	 */
-	marketplaceId: string;
-	/**
-	 * Amazon Seller ID
-	 */
-	merchantId: string;
-	/**
-	 * Order handling fee per order, from the fee preview
-	 */
-	perOrder: number;
-	/**
-	 * Fulfilment and variable closing fee per unit, from the fee preview
-	 */
-	perUnit: number;
-	/**
-	 * Referral fee per unit at the fee preview's price, the fallback to the rate
-	 */
-	referralPerUnit: number;
-	/**
-	 * Referral fee as a fraction of net revenue, from the fee preview; null when no price backs it out
-	 */
-	referralRate: number | null;
-	/**
-	 * Seller SKU
-	 */
-	sku: string;
 }
 
 /**
@@ -2070,15 +2077,39 @@ export interface DbTable_amzfact_ledger_diagnostic {
 
 /**
  * Per merchant, the state of its accrual ledger: the ledger version and status
- * of the last build, the first day of the books, the merchant's region, and
- * the build's times and counts. Read by the ledger readers, the CLI and the
- * service that keeps flagged merchants built, and by the advertising invoice
- * writer, which starts each marketplace's invoice chain on the first day of
- * the books.
+ * of the last build, the first day of the books, the merchant's region, the
+ * build's times and counts, and a running build's progress. Read by the ledger
+ * readers, the CLI and the service that keeps flagged merchants built, and by
+ * the advertising invoice writer, which starts each marketplace's invoice
+ * chain on the first day of the books.
  *
  * Read-only: it is not in `WritableDB`.
  */
 export interface DbTable_amzfact_ledger_merchant {
+	/**
+	 * Keys the build's walk has written so far, committed with each batch; 0 at the claim, and it keeps its last value after the build ends
+	 */
+	buildKeysWritten: number | null;
+	/**
+	 * Keys the walk of the last completed build wrote, set when it is set READY and left alone by a later build's claim, so a running build's buildKeysWritten can be shown against it with no other read; null before a first build completes
+	 */
+	buildKeysWrittenLast: number | null;
+	/**
+	 * The first day of the last calendar month whose day summaries and fee-tax days the build has committed, YYYY-MM-DD; null at the claim
+	 */
+	buildMonthDone: PlainDateColumn | null;
+	/**
+	 * Months the step after the walk has committed; null at the claim
+	 */
+	buildMonthsDone: number | null;
+	/**
+	 * Months the step after the walk writes; null at the claim
+	 */
+	buildMonthsTotal: number | null;
+	/**
+	 * The running build's step: WALK from its claim through its walk over every key, SUMMARIES while it computes the day summaries and fee-tax days month by month after the walk; null once the build is READY or FAILED
+	 */
+	buildPhase: string | null;
 	/**
 	 * When the last build completed; null while it runs or after it failed
 	 */
@@ -2183,6 +2214,14 @@ export interface DbTable_amzfact_ledger_posting {
  */
 export interface DbTable_amzfact_ledger_saleLine {
 	/**
+	 * True on the one line the order is counted on in the orders line of amzagg_profit__ledgerDay, among all its sale lines and its open order lines in amzagg_profit__openOrderLine: the earliest by dashboard day, then by source (ledger, then ledgerNoOrderDate, then an open order line of source openOrderLine), then by marketplaceId, currency, the sale line's transactionKey (an open order line has none) and sku in character order; false on every other line. A sale line takes its transaction's dateDashboard, dateDashboardSource, marketplace and currency. Set when the order is booked, which rewrites all of its lines together
+	 */
+	countsOrder: boolean;
+	/**
+	 * As countsOrder, among the lines of the order's SKU, for the orders line of amzagg_profit__ledgerProductDay; true wherever countsOrder is true
+	 */
+	countsOrderSku: boolean;
+	/**
 	 * The sale transaction's dateBooked, YYYY-MM-DD
 	 */
 	dateBooked: PlainDateColumn;
@@ -2278,6 +2317,18 @@ export interface DbTable_amzfact_ledger_transaction {
 	 * The day the transaction is booked on, YYYY-MM-DD: the day of bookedAt in the marketplace's time zone, or for a document with no marketplace or an unlisted one in the merchant's region zone; for an ad day, the advertising report's day as reported; for an advertising invoice's true-up or reverse charge, the invoice's last day, and for a payment or refund it states, the payment attempt day, both as the invoice states them. Never null.
 	 */
 	dateBooked: PlainDateColumn;
+	/**
+	 * The day the P&L shows the transaction on, YYYY-MM-DD, decided by the P&L's rules rather than the booking's: a sale or title transfer on the earliest order day of its sale lines; a unit cost on the day of the transaction it costs; an order's shipping label on its order's earliest order day; a long-term storage charge on the 15th of its booked month; a monthly storage charge on the first day of the month it pays for, spread over dateDashboardDays days; with no order day, and for every other transaction, its dateBooked
+	 */
+	dateDashboard: PlainDateColumn;
+	/**
+	 * How many days from dateDashboard the transaction's amounts are spread over: the days of the month a monthly storage charge pays for, 1 for every other transaction
+	 */
+	dateDashboardDays: number;
+	/**
+	 * ledgerNoOrderDate when a sale, a title transfer or an order's shipping label (or the unit cost of one) had no order day and is placed on its dateBooked; ledger otherwise. The transaction's rows in amzagg_profit__ledgerDay carry this source
+	 */
+	dateDashboardSource: string;
 	/**
 	 * The DEFERRED_TRANSACTION_ID the document names, if any
 	 */
@@ -3086,14 +3137,14 @@ export interface DbTable_amzreport_ALL_ORDERS {
 	currency: string | null;
 	extras: Json | null;
 	fulfillment_channel: string | null;
-	gift_wrap_price: Numeric | null;
-	gift_wrap_tax: Numeric | null;
+	gift_wrap_price: number | null;
+	gift_wrap_tax: number | null;
 	is_amazon_invoiced: boolean | null;
 	is_business_order: boolean | null;
-	item_price: Numeric | null;
-	item_promotion_discount: Numeric | null;
+	item_price: number | null;
+	item_promotion_discount: number | null;
 	item_status: string | null;
-	item_tax: Numeric | null;
+	item_tax: number | null;
 	last_updated_date: string | null;
 	localdate: PlainDateColumn | null;
 	marketplace_id: string;
@@ -3105,23 +3156,23 @@ export interface DbTable_amzreport_ALL_ORDERS {
 	promotion_ids: string | null;
 	purchase_date: string | null;
 	purchase_order_number: string | null;
-	quantity: Numeric | null;
-	quantity_shipped: Numeric | null;
-	quantity_unshipped: Numeric | null;
+	quantity: number | null;
+	quantity_shipped: number | null;
+	quantity_unshipped: number | null;
 	sales_channel: string | null;
 	ship_city: string | null;
 	ship_country: string | null;
 	ship_postal_code: string | null;
-	ship_promotion_discount: Numeric | null;
+	ship_promotion_discount: number | null;
 	ship_service_level: string | null;
 	ship_state: string | null;
-	shipping_price: Numeric | null;
-	shipping_tax: Numeric | null;
+	shipping_price: number | null;
+	shipping_tax: number | null;
 	sku: string;
 	updated_at: InstantColumn;
-	vat_exclusive_giftwrap_price: Numeric | null;
-	vat_exclusive_item_price: Numeric | null;
-	vat_exclusive_shipping_price: Numeric | null;
+	vat_exclusive_giftwrap_price: number | null;
+	vat_exclusive_item_price: number | null;
+	vat_exclusive_shipping_price: number | null;
 }
 
 /**
@@ -3164,7 +3215,7 @@ export interface DbTable_amzreport_FBA_CUSTOMER_RETURNS {
 	marketplace_id: string;
 	merchant_id: string;
 	order_id: string;
-	quantity: Numeric | null;
+	quantity: number | null;
 	reason: string | null;
 	return_date: InstantColumn;
 	sku: string | null;
@@ -3185,29 +3236,29 @@ export interface DbTable_amzreport_FBA_FEE_PREVIEW {
 	created_at: InstantColumn;
 	currency: string | null;
 	deleted_at: InstantColumn | null;
-	estimated_order_handling_fee_per_order: Numeric | null;
-	estimated_pick_pack_fee_per_unit: Numeric | null;
-	estimated_referral_fee_per_unit: Numeric | null;
-	estimated_variable_closing_fee: Numeric | null;
-	estimated_weight_handling_fee_per_unit: Numeric | null;
-	expected_fulfillment_fee_per_unit: Numeric | null;
+	estimated_order_handling_fee_per_order: number | null;
+	estimated_pick_pack_fee_per_unit: number | null;
+	estimated_referral_fee_per_unit: number | null;
+	estimated_variable_closing_fee: number | null;
+	estimated_weight_handling_fee_per_unit: number | null;
+	expected_fulfillment_fee_per_unit: number | null;
 	extras: Json | null;
 	fnsku: string | null;
 	fulfilled_by: string | null;
-	item_package_weight: Numeric | null;
-	length_and_girth: Numeric | null;
-	longest_side: Numeric | null;
+	item_package_weight: number | null;
+	length_and_girth: number | null;
+	longest_side: number | null;
 	marketplace_id: string;
-	median_side: Numeric | null;
+	median_side: number | null;
 	merchant_id: string;
 	product_group: string | null;
-	sales_price: Numeric | null;
-	shortest_side: Numeric | null;
+	sales_price: number | null;
+	shortest_side: number | null;
 	sku: string;
 	unit_of_dimension: string | null;
 	unit_of_weight: string | null;
 	updated_at: InstantColumn;
-	your_price: Numeric | null;
+	your_price: number | null;
 }
 
 /**
@@ -3268,7 +3319,7 @@ export interface DbTable_amzreport_FBA_INVENTORY_PLANNING {
  */
 export interface DbTable_amzreport_FBA_REIMBURSEMENTS {
 	amazon_order_id: string | null;
-	amount_total: Numeric | null;
+	amount_total: number | null;
 	approval_date: InstantColumn | null;
 	asin: string | null;
 	case_id: string | null;
@@ -3281,8 +3332,8 @@ export interface DbTable_amzreport_FBA_REIMBURSEMENTS {
 	merchant_id: string;
 	original_reimbursement_id: string | null;
 	original_reimbursement_type: string | null;
-	quantity_reimbursed_cash: Numeric | null;
-	quantity_reimbursed_inventory: Numeric | null;
+	quantity_reimbursed_cash: number | null;
+	quantity_reimbursed_inventory: number | null;
 	reason: string | null;
 	reimbursement_id: string;
 	sku: string | null;
@@ -3297,14 +3348,14 @@ export interface DbTable_amzreport_FBA_REIMBURSEMENTS {
  * Read-only: it is not in `WritableDB`.
  */
 export interface DbTable_amzreport_FBA_REMOVAL_ORDER_DETAIL {
-	cancelled_quantity: Numeric | null;
+	cancelled_quantity: number | null;
 	created_at: InstantColumn;
 	currency: string | null;
-	disposed_quantity: Numeric | null;
+	disposed_quantity: number | null;
 	disposition: string | null;
 	extras: Json | null;
 	fnsku: string | null;
-	in_process_quantity: Numeric | null;
+	in_process_quantity: number | null;
 	index: number;
 	last_updated_date: InstantColumn | null;
 	merchant_id: string;
@@ -3312,10 +3363,10 @@ export interface DbTable_amzreport_FBA_REMOVAL_ORDER_DETAIL {
 	order_source: string | null;
 	order_status: string | null;
 	order_type: string | null;
-	removal_fee: Numeric | null;
+	removal_fee: number | null;
 	request_time: InstantColumn;
-	requested_quantity: Numeric | null;
-	shipped_quantity: Numeric | null;
+	requested_quantity: number | null;
+	shipped_quantity: number | null;
 	sku: string;
 	updated_at: InstantColumn;
 }
@@ -3339,7 +3390,7 @@ export interface DbTable_amzreport_FBA_REMOVAL_SHIPMENT_DETAIL {
 	removal_order_type: string | null;
 	request_time: InstantColumn;
 	shipment_date: InstantColumn | null;
-	shipped_quantity: Numeric | null;
+	shipped_quantity: number | null;
 	sku: string;
 	tracking_number: string | null;
 	updated_at: InstantColumn;
@@ -3355,8 +3406,8 @@ export interface DbTable_amzreport_FBA_REMOVAL_SHIPMENT_DETAIL {
  */
 export interface DbTable_amzreport_FBA_STORAGE_FEE {
 	asin: string | null;
-	average_quantity_on_hand: Numeric | null;
-	average_quantity_pending_removal: Numeric | null;
+	average_quantity_on_hand: number | null;
+	average_quantity_pending_removal: number | null;
 	country_code: string;
 	created_at: InstantColumn;
 	currency: string | null;
@@ -3364,20 +3415,20 @@ export interface DbTable_amzreport_FBA_STORAGE_FEE {
 	fnsku: string;
 	fulfillment_center: string;
 	index: number;
-	item_volume: Numeric | null;
-	longest_side: Numeric | null;
+	item_volume: number | null;
+	longest_side: number | null;
 	marketplace_id: string;
 	measurement_units: string | null;
-	median_side: Numeric | null;
+	median_side: number | null;
 	merchant_id: string;
 	month_of_charge: string;
-	per_unit_volume: Numeric | null;
-	quantity_with_long_term_storage_fee_charge: Numeric | null;
-	shortest_side: Numeric | null;
-	surcharge_age_of_inventory: Numeric | null;
+	per_unit_volume: number | null;
+	quantity_with_long_term_storage_fee_charge: number | null;
+	shortest_side: number | null;
+	surcharge_age_of_inventory: number | null;
 	updated_at: InstantColumn;
 	volume_units: string | null;
-	weight: Numeric | null;
+	weight: number | null;
 	weight_units: string | null;
 }
 
@@ -3403,12 +3454,12 @@ export interface DbTable_amzreport_LEDGER_DETAIL {
 	index: number;
 	marketplace_id: string;
 	merchant_id: string;
-	quantity: Numeric | null;
+	quantity: number | null;
 	reason: string | null;
-	reconciled_quantity: Numeric | null;
+	reconciled_quantity: number | null;
 	reference_id: string | null;
 	sku: string | null;
-	unreconciled_quantity: Numeric | null;
+	unreconciled_quantity: number | null;
 	updated_at: InstantColumn;
 }
 
@@ -3423,30 +3474,30 @@ export interface DbTable_amzreport_LEDGER_DETAIL {
 export interface DbTable_amzreport_LEDGER_SUMMARY {
 	asin: string | null;
 	created_at: InstantColumn;
-	customer_returns: Numeric | null;
-	customer_shipments: Numeric | null;
-	damaged: Numeric | null;
+	customer_returns: number | null;
+	customer_shipments: number | null;
+	damaged: number | null;
 	date_first: PlainDateColumn;
-	disposed: Numeric | null;
+	disposed: number | null;
 	disposition: string;
 	extras: Json | null;
 	fnsku: string;
-	found: Numeric | null;
-	in_transit_between_warehouses: Numeric | null;
+	found: number | null;
+	in_transit_between_warehouses: number | null;
 	location: string;
 	location_level: string;
-	lost: Numeric | null;
+	lost: number | null;
 	marketplace_id: string;
 	merchant_id: string;
-	other_events: Numeric | null;
-	receipts: Numeric | null;
+	other_events: number | null;
+	receipts: number | null;
 	sku: string | null;
-	starting_warehouse_balance: Numeric | null;
+	starting_warehouse_balance: number | null;
 	time_unit: string;
-	unknown_events: Numeric | null;
+	unknown_events: number | null;
 	updated_at: InstantColumn;
-	vendor_returns: Numeric | null;
-	warehouse_transfer_in_out: Numeric | null;
+	vendor_returns: number | null;
+	warehouse_transfer_in_out: number | null;
 }
 
 /**
@@ -3505,7 +3556,7 @@ export interface DbTable_amzreport_PROMOTION_PERFORMANCE {
 	merchantId: string;
 	promotionId: string;
 	promotionName: string;
-	revenue: Numeric;
+	revenue: number;
 	revenueCurrencyCode: string;
 	startDateTime: InstantColumn;
 	status: string;
@@ -3612,7 +3663,7 @@ export interface DbTable_amzreport_SEARCH_QUERY_PERFORMANCE {
  */
 export interface DbTable_amzreport_SETTLEMENT_V2 {
 	adjustment_id: string | null;
-	amount: Numeric | null;
+	amount: number | null;
 	amount_description: string | null;
 	amount_type: string | null;
 	fulfillment_id: string | null;
@@ -3648,7 +3699,7 @@ export interface DbTable_amzreport_SETTLEMENT_V2__summary {
 	settlement_end_date: InstantColumn;
 	settlement_id: string;
 	settlement_start_date: InstantColumn;
-	total_amount: Numeric;
+	total_amount: number;
 	updated_at: InstantColumn;
 }
 
@@ -7240,7 +7291,7 @@ export interface DbTable_wmt_orders_v3__OrderLine {
 	 * `orderLine.orderLineQuantity.amount`, which arrives as a STRING and is parsed to an int
 	 */
 	quantity: number;
-	shippingPrice: Numeric | null;
+	shippingPrice: number | null;
 	/**
 	 * `orderLine.item.sku`
 	 */
@@ -7249,13 +7300,13 @@ export interface DbTable_wmt_orders_v3__OrderLine {
 	 * `orderLineStatuses.orderLineStatus[0].status`, falling back to the literal 'Unknown'. This is the ONLY place Walmart exposes order status — the order header carries none. Examples: Created, Acknowledged, Shipped, Delivered, Cancelled
 	 */
 	status: string;
-	taxAmount: Numeric | null;
+	taxAmount: number | null;
 	/**
 	 * The PARENT ORDER's orderDate (epoch millis inbound), copied onto the line so the line table can be scanned by order date without a join
 	 */
 	time: InstantColumn;
 	trackingNumber: string | null;
-	unitPrice: Numeric | null;
+	unitPrice: number | null;
 	updatedAt: InstantColumn;
 }
 
@@ -7294,12 +7345,12 @@ export interface DB {
 	amzadapi_exports_v1__target: DbTable_amzadapi_exports_v1__target;
 	amzadapi_reports_v1__product01__byDay: DbTable_amzadapi_reports_v1__product01__byDay;
 	amzadapi_reports_v1__search_asin_placement__byDay: DbTable_amzadapi_reports_v1__search_asin_placement__byDay;
+	amzagg_profit__accountLine: DbTable_amzagg_profit__accountLine;
 	amzagg_profit__adSkuDay: DbTable_amzagg_profit__adSkuDay;
 	amzagg_profit__ledgerDay: DbTable_amzagg_profit__ledgerDay;
 	amzagg_profit__ledgerFeeTaxDay: DbTable_amzagg_profit__ledgerFeeTaxDay;
 	amzagg_profit__ledgerProductDay: DbTable_amzagg_profit__ledgerProductDay;
 	amzagg_profit__openOrderLine: DbTable_amzagg_profit__openOrderLine;
-	amzagg_profit__orderItemContextSku: DbTable_amzagg_profit__orderItemContextSku;
 	amzagg_profit__orderItemSurchargeDay: DbTable_amzagg_profit__orderItemSurchargeDay;
 	amzfact_fnsku_fbaInventory_history: DbTable_amzfact_fnsku_fbaInventory_history;
 	amzfact_fnsku_fbaInventory_latest: DbTable_amzfact_fnsku_fbaInventory_latest;
