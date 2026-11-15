@@ -335,23 +335,24 @@ export function compileSearchQueryPerformanceQuery(
 }
 
 function normalizedCountSelections(): readonly RawBuilder<unknown>[] {
+	// Each count is cast to numeric before it is summed or maxed, so both aggregates return numeric.
 	return [
-		sql`SUM((${col("amzreport_SEARCH_QUERY_PERFORMANCE", "impressionData")}->>'asinImpressionCount')::numeric) AS ${
+		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinImpressionCount")}::numeric) AS ${
 			sql.ref("asinImpressionCount")
 		}`,
-		sql`MAX((${
-			col("amzreport_SEARCH_QUERY_PERFORMANCE", "impressionData")
-		}->>'totalQueryImpressionCount')::numeric) AS ${sql.ref("totalQueryImpressionCount")}`,
-		sql`SUM((${col("amzreport_SEARCH_QUERY_PERFORMANCE", "clickData")}->>'asinClickCount')::numeric) AS ${
+		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalQueryImpressionCount")}::numeric) AS ${
+			sql.ref("totalQueryImpressionCount")
+		}`,
+		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinClickCount")}::numeric) AS ${
 			sql.ref("asinClickCount")
 		}`,
-		sql`MAX((${col("amzreport_SEARCH_QUERY_PERFORMANCE", "clickData")}->>'totalClickCount')::numeric) AS ${
+		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalClickCount")}::numeric) AS ${
 			sql.ref("totalClickCount")
 		}`,
-		sql`SUM((${col("amzreport_SEARCH_QUERY_PERFORMANCE", "purchaseData")}->>'asinPurchaseCount')::numeric) AS ${
+		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinPurchaseCount")}::numeric) AS ${
 			sql.ref("asinPurchaseCount")
 		}`,
-		sql`MAX((${col("amzreport_SEARCH_QUERY_PERFORMANCE", "purchaseData")}->>'totalPurchaseCount')::numeric) AS ${
+		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalPurchaseCount")}::numeric) AS ${
 			sql.ref("totalPurchaseCount")
 		}`,
 	];

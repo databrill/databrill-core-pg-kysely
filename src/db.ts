@@ -3628,28 +3628,48 @@ export interface DbTable_amzreport_SEARCH_CATALOG_PERFORMANCE {
 
 /**
  * Brand Analytics search query performance per (ASIN, search query, reporting
- * period), from GET_BRAND_ANALYTICS_SEARCH_QUERY_PERFORMANCE_REPORT, with the
- * query's score and volume and the impression, click, cart-add and purchase
- * blocks.
+ * period), from GET_BRAND_ANALYTICS_SEARCH_QUERY_PERFORMANCE_REPORT: the
+ * query's score and volume, the ASIN's and the whole query's impression,
+ * click, cart-add and purchase counts, the query's click, cart-add and
+ * purchase counts by shipping speed, and the median prices in the
+ * marketplace's default currency. Rates and shares are not stored; each is 100
+ * times a count divided by its denominator.
  *
  * Read-only: it is not in `WritableDB`.
  */
 export interface DbTable_amzreport_SEARCH_QUERY_PERFORMANCE {
 	asin: string;
-	cartAddData: Json;
-	clickData: Json;
-	createdAt: InstantColumn;
+	asinCartAddCount: number;
+	asinClickCount: number;
+	asinImpressionCount: number;
+	asinMedianCartAddPrice: number | null;
+	asinMedianClickPrice: number | null;
+	asinMedianPurchasePrice: number | null;
+	asinPurchaseCount: number;
 	dateFirst: PlainDateColumn;
 	dateLast: PlainDateColumn;
-	impressionData: Json;
 	marketplaceId: string;
 	merchantId: string;
-	purchaseData: Json;
 	searchQuery: string;
 	searchQueryScore: number;
 	searchQueryVolume: number;
 	timeUnit: string;
-	updatedAt: InstantColumn;
+	totalCartAddCount: number;
+	totalClickCount: number;
+	totalMedianCartAddPrice: number | null;
+	totalMedianClickPrice: number | null;
+	totalMedianPurchasePrice: number | null;
+	totalOneDayShippingCartAddCount: number;
+	totalOneDayShippingClickCount: number;
+	totalOneDayShippingPurchaseCount: number;
+	totalPurchaseCount: number;
+	totalQueryImpressionCount: number;
+	totalSameDayShippingCartAddCount: number;
+	totalSameDayShippingClickCount: number;
+	totalSameDayShippingPurchaseCount: number;
+	totalTwoDayShippingCartAddCount: number;
+	totalTwoDayShippingClickCount: number;
+	totalTwoDayShippingPurchaseCount: number;
 }
 
 /**

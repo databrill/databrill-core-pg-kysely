@@ -42,11 +42,11 @@ Deno.test("Search Query Performance compile - normalizes market counts before ou
 	const compiled = Result.getOrThrow(compileSearchQueryPerformanceQuery(db, paramsFor("SUM")));
 	assertStringIncludes(
 		compiled.sql,
-		`MAX(("impressionData"->>'totalQueryImpressionCount')::numeric) AS "totalQueryImpressionCount"`,
+		`MAX("totalQueryImpressionCount"::numeric) AS "totalQueryImpressionCount"`,
 	);
 	assertStringIncludes(
 		compiled.sql,
-		`SUM(("impressionData"->>'asinImpressionCount')::numeric) AS "asinImpressionCount"`,
+		`SUM("asinImpressionCount"::numeric) AS "asinImpressionCount"`,
 	);
 	assertStringIncludes(
 		compiled.sql,
@@ -94,15 +94,6 @@ Deno.test("Search Query Performance compile - WEEK and MONTH select source rows 
 		Error,
 		"cannot rebucket MONTH rows as WEEK",
 	);
-});
-
-Deno.test("Search Query Performance compile - shares are recomputed and never read from report percentages", () => {
-	const compiled = Result.getOrThrow(compileSearchQueryPerformanceQuery(db, paramsFor("SEARCH_QUERY")));
-	assertEquals(compiled.sql.includes(`->>'asinImpressionShare'`), false);
-	assertEquals(compiled.sql.includes(`->>'asinClickShare'`), false);
-	assertEquals(compiled.sql.includes(`->>'asinPurchaseShare'`), false);
-	assertStringIncludes(compiled.sql, `AS "asinImpressionCount"`);
-	assertStringIncludes(compiled.sql, `AS "totalQueryImpressionCount"`);
 });
 
 Deno.test("Search Query Performance compile - returns only the selected count measures", () => {
