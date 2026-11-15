@@ -6229,10 +6229,11 @@ export interface DbTable_shopify_products_v1__ProductVariant {
 /**
  * One shop-local day of the Shopify ShopifyQL `sales` dataset per (shopId,
  * day). A TIME SERIES, upserted over a trailing re-fetch window and never
- * deleted — unlike every other Shopify tenant table. Every measure is an exact
- * decimal string in NUMERIC, including counts and percentages. total_sales is
- * Shopify's own definition and does not equal the sum of order totals in
- * shopify_orders_v1__Order.
+ * deleted — unlike every other Shopify tenant table. Supplied measures are
+ * exact decimal strings in NUMERIC, including counts and percentages.
+ * Unavailable cost, profit and nullable ratios are NULL, independently for
+ * each measure. total_sales is Shopify's own definition and does not equal the
+ * sum of order totals in shopify_orders_v1__Order.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -6246,9 +6247,9 @@ export interface DbTable_shopify_reports_v1__SalesDaily {
 	 */
 	average_order_value: Numeric | null;
 	/**
-	 * `MONEY`, and it depends on the merchant maintaining a cost per variant — a store that does not will read zero here rather than null. Can be negative, so the column admits either sign
+	 * `MONEY`. The source's cost of goods sold, stored as an exact decimal string when supplied, including zero and negative values. NULL when the source supplies no value; no replacement cost is computed. Independent of whether gross_profit or gross_margin has a value
 	 */
-	cost_of_goods_sold: Numeric;
+	cost_of_goods_sold: Numeric | null;
 	/**
 	 * OUR row bookkeeping: when this day was FIRST written. Excluded from the upsert's update columns, so a day re-read inside the re-fetch window keeps its original value. Not a Shopify field
 	 */
@@ -6278,9 +6279,9 @@ export interface DbTable_shopify_reports_v1__SalesDaily {
 	 */
 	gross_margin: Numeric | null;
 	/**
-	 * `MONEY`. Derived by the source from `net_sales` and `cost_of_goods_sold`; stored as returned rather than recomputed, and therefore only as trustworthy as the cost data behind it
+	 * `MONEY`. Derived by the source from `net_sales` and `cost_of_goods_sold`; stored as returned rather than recomputed, and therefore only as trustworthy as the cost data behind it. NULL when the source supplies no value. A supplied value is preserved even when cost_of_goods_sold is NULL
 	 */
-	gross_profit: Numeric;
+	gross_profit: Numeric | null;
 	/**
 	 * `MONEY`. Product sales before any discount, return, tax or shipping. Exact decimal string
 	 */
