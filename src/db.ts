@@ -756,7 +756,7 @@ export interface DbTable_amzadapi_billing_v3__invoice {
 	 */
 	currencyCode: string;
 	/**
-	 * Why doc does not decode as the invoice schema the code reads, one 'path message' per issue, joined by '; ', or the 4xx a later fetch of the invoice answered ('GET /invoices/<id> answered <status>'); null when it decodes. A row with a decodeError is fetched again on every sync, and its marketplace's invoice entries in the accrual ledger are not rewritten until it decodes
+	 * Why doc does not decode as the invoice schema the code reads, one 'path message' per issue, joined by '; ', or the 4xx a later fetch of the invoice answered ('GET /invoices/<id> answered <status>'); null when it decodes. A row with a decodeError is fetched again on every sync; until it decodes, the accrual ledger books nothing for the invoice and gives the month of its toDate no true-up
 	 */
 	decodeError: string | null;
 	/**
@@ -1404,7 +1404,10 @@ export interface DbTable_amzagg_profit__adSkuDay {
  * goods, an open order line and an order's shipping label; the 15th of the
  * booked month for a long-term storage charge, including its paid-tax lines;
  * every day of the month it pays for, for a monthly storage charge, including
- * its paid-tax lines; the booked day otherwise).
+ * its paid-tax lines; the booked day otherwise). A merchant's rows are
+ * complete only while its amzfact_ledger_merchant row is READY at the current
+ * ledger version (projectionVersion): while a build of its ledger runs or
+ * after one failed, they are partial or missing.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -1455,7 +1458,10 @@ export interface DbTable_amzagg_profit__ledgerDay {
  * Per merchant, marketplace, booked Amazon fee type and booked day: the VAT
  * Amazon booked on that fee of the merchant's sales, the fee's booked amount
  * net of its discount, and the postings summed. The open order lines' estimate
- * of the VAT on their estimated fee takes its rate from these rows.
+ * of the VAT on their estimated fee takes its rate from these rows. A
+ * merchant's rows are complete only while its amzfact_ledger_merchant row is
+ * READY at the current ledger version (projectionVersion): while a build of
+ * its ledger runs or after one failed, they are partial or missing.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -1496,7 +1502,10 @@ export interface DbTable_amzagg_profit__ledgerFeeTaxDay {
 
 /**
  * Per-product and per-day dashboard summary of the accrual ledger and the open
- * order lines, the product grain of amzagg_profit__ledgerDay.
+ * order lines, the product grain of amzagg_profit__ledgerDay. A merchant's
+ * rows are complete only while its amzfact_ledger_merchant row is READY at the
+ * current ledger version (projectionVersion): while a build of its ledger runs
+ * or after one failed, they are partial or missing.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -2080,8 +2089,9 @@ export interface DbTable_amzfact_ledger_diagnostic {
  * of the last build, the first day of the books, the merchant's region, the
  * build's times and counts, and a running build's progress. Read by the ledger
  * readers, the CLI and the service that keeps flagged merchants built, and by
- * the advertising invoice writer, which starts each marketplace's invoice
- * chain on the first day of the books.
+ * the advertising invoice writer and the SAP report's ledger write, which book
+ * each marketplace's invoices and month true-ups from the first day of the
+ * books.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -2110,6 +2120,10 @@ export interface DbTable_amzfact_ledger_merchant {
 	 * The running build's step: WALK from its claim through its walk over every key, SUMMARIES while it computes the day summaries and fee-tax days month by month after the walk; null once the build is READY or FAILED
 	 */
 	buildPhase: string | null;
+	/**
+	 * When the running build last committed progress, from the writer's clock: set by the claim and by every transaction of the walk and of the step after it; null once the build is READY or FAILED. writeLedgerTables leaves a BUILDING row whose last progress is under 10 minutes old to its build unless forced
+	 */
+	buildProgressAt: InstantColumn | null;
 	/**
 	 * When the last build completed; null while it runs or after it failed
 	 */
@@ -2168,7 +2182,7 @@ export interface DbTable_amzfact_ledger_merchant {
  */
 export interface DbTable_amzfact_ledger_posting {
 	/**
-	 * Full account name, <Root>:Amazon:<sellingPartnerId>:<marketplaceId>:..., where <Root> is Income, Expenses, Assets, Liabilities or Equity, derived from the breakdown path; for an ad day's advertising, Expenses:...:Advertising:<ad product> and Liabilities:...:AdvertisingPayable; for unit costs, Expenses:...:COGS (units sold), Expenses:...:Replacements (free replacements), Expenses:...:ReturnLoss (refunded units that do not come back to sellable stock) and Expenses:...:WarehouseLoss (units Amazon lost or damaged and paid for), each against Assets:...:Inventory, the cost moved in and out of inventory by these transactions, not a stock valuation. Income and Expenses are profit; the other roots are not.
+	 * Full account name, <Root>:Amazon:<sellingPartnerId>:<marketplaceId>:..., where <Root> is Income, Expenses, Assets, Liabilities or Equity, derived from the breakdown path; for an ad day's advertising, Expenses:...:Advertising:<ad product> against Liabilities:...:AdvertisingAccrued:<ad product>; for unit costs, Expenses:...:COGS (units sold), Expenses:...:Replacements (free replacements), Expenses:...:ReturnLoss (refunded units that do not come back to sellable stock) and Expenses:...:WarehouseLoss (units Amazon lost or damaged and paid for), each against Assets:...:Inventory, the cost moved in and out of inventory by these transactions, not a stock valuation. Income and Expenses are profit; the other roots are not.
 	 */
 	account: string;
 	/**
@@ -2290,13 +2304,13 @@ export interface DbTable_amzfact_ledger_saleLine {
 /**
  * One balanced transaction of a merchant's accrual ledger: a sale, a release,
  * a refund, a fee, a payout, a day's advertising, an advertising invoice's
- * true-up, payment or reverse charge, the COGS of a shipped sale or title
- * transfer, the cost of a replacement, a unit put back in stock, a return loss
- * for a refunded unit that does not come back to sellable stock, a warehouse
- * loss Amazon paid for, or another booked event, with its marketplace day and,
- * where the source has one, its instant. Its postings are in
- * amzfact_ledger_posting, its sale lines in amzfact_ledger_saleLine and its
- * diagnostics in amzfact_ledger_diagnostic.
+ * billing, payment or reverse charge, a month's advertising true-up, the COGS
+ * of a shipped sale or title transfer, the cost of a replacement, a unit put
+ * back in stock, a return loss for a refunded unit that does not come back to
+ * sellable stock, a warehouse loss Amazon paid for, or another booked event,
+ * with its marketplace day and, where the source has one, its instant. Its
+ * postings are in amzfact_ledger_posting, its sale lines in
+ * amzfact_ledger_saleLine and its diagnostics in amzfact_ledger_diagnostic.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -2306,7 +2320,7 @@ export interface DbTable_amzfact_ledger_transaction {
 	 */
 	bookedAt: InstantColumn | null;
 	/**
-	 * Which event the transaction is booked on: shipment (a sale at its deferred record), posted (the document's own posted instant), release (a release record's instant), the advertising bases adDay (an ad day's advertising) and invoice (an advertising invoice's true-up, reverse charge, or a payment or refund it states), followsCosted (a unit cost transaction, dated with the transaction it costs), customerReturn (a return's restock or return loss, at its return instant) and reimbursementApproval (a reimbursement's restock, return loss or warehouse loss, at its approval instant)
+	 * Which event the transaction is booked on: shipment (a sale at its deferred record), posted (the document's own posted instant), release (a release record's instant), the advertising bases adDay (an ad day's advertising) and invoice (an advertising invoice's billing, reverse charge, or a payment or refund it states, and a month's advertising true-up), followsCosted (a unit cost transaction, dated with the transaction it costs), customerReturn (a return's restock or return loss, at its return instant) and reimbursementApproval (a reimbursement's restock, return loss or warehouse loss, at its approval instant)
 	 */
 	bookingBasis: string;
 	/**
@@ -2314,7 +2328,7 @@ export interface DbTable_amzfact_ledger_transaction {
 	 */
 	currency: string;
 	/**
-	 * The day the transaction is booked on, YYYY-MM-DD: the day of bookedAt in the marketplace's time zone, or for a document with no marketplace or an unlisted one in the merchant's region zone; for an ad day, the advertising report's day as reported; for an advertising invoice's true-up or reverse charge, the invoice's last day, and for a payment or refund it states, the payment attempt day, both as the invoice states them. Never null.
+	 * The day the transaction is booked on, YYYY-MM-DD: the day of bookedAt in the marketplace's time zone, or for a document with no marketplace or an unlisted one in the merchant's region zone; for an ad day, the advertising report's day as reported; for an advertising invoice's billing or reverse charge, the invoice's last day, and for a payment or refund it states, the payment attempt day, both as the invoice states them; for a month's advertising true-up, the month's last day. Never null.
 	 */
 	dateBooked: PlainDateColumn;
 	/**
@@ -2334,11 +2348,11 @@ export interface DbTable_amzfact_ledger_transaction {
 	 */
 	deferredTransactionId: string | null;
 	/**
-	 * The source document's description, part of what decides the kind; for an ad day's advertising, the ad product; for an advertising invoice's true-up, payment, refund or reverse charge, the invoice id; for a unit cost transaction, COGS or Replacement cost; for a restock, Customer return, Inventory reimbursement, Replaced unit put back in stock or Warehouse loss reversed; for a return loss, Customer return not restocked or Customer return reimbursed in cash; for a warehouse loss, its reimbursement reason
+	 * The source document's description, part of what decides the kind; for an ad day's advertising, the ad product; for an advertising invoice's billing, payment, refund or reverse charge, the invoice id; for a month's advertising true-up, the ad product; for a unit cost transaction, COGS or Replacement cost; for a restock, Customer return, Inventory reimbursement, Replaced unit put back in stock or Warehouse loss reversed; for a return loss, Customer return not restocked or Customer return reimbursed in cash; for a warehouse loss, its reimbursement reason
 	 */
 	description: string;
 	/**
-	 * The Finances transactionId of the document the transaction is keyed by; null when no Finances document keys it (an ad day's advertising, an advertising invoice's true-up, payment, refund or reverse charge, a unit cost transaction, a restock, a return loss or a warehouse loss)
+	 * The Finances transactionId of the document the transaction is keyed by; null when no Finances document keys it (an ad day's advertising, an advertising invoice's billing, payment, refund or reverse charge, a month's advertising true-up, a unit cost transaction, a restock, a return loss or a warehouse loss)
 	 */
 	financeTransactionId: string | null;
 	/**
@@ -2374,7 +2388,7 @@ export interface DbTable_amzfact_ledger_transaction {
 	 */
 	projectionVersion: number;
 	/**
-	 * The rebuild key: every Finances document of one order with that order's unit costs, restocks and return losses, one Finances document that names no order, an in-kind FBA reimbursement whose order is not known, an FBA warehouse loss with its reversals, every advertising transaction of one marketplace and ad day, or every true-up, payment, refund and reverse charge of one marketplace's advertising invoices. A unit cost transaction shares the key of the transaction it costs. A write deletes and rewrites all rows of a rebuild key together.
+	 * The rebuild key: every Finances document of one order with that order's unit costs, restocks and return losses, one Finances document that names no order, an in-kind FBA reimbursement whose order is not known, an FBA warehouse loss with its reversals, every advertising transaction of one marketplace and ad day, the billing, reverse charge, payments and refunds of one advertising invoice, or the advertising true-ups of one marketplace and calendar month. A unit cost transaction shares the key of the transaction it costs. A write deletes and rewrites all rows of a rebuild key together.
 	 */
 	rebuildKey: string;
 	/**
@@ -2402,11 +2416,11 @@ export interface DbTable_amzfact_ledger_transaction {
 	 */
 	source: string;
 	/**
-	 * The source's own total, unnegated: what the settling posting moves. Published by the source independently of its breakdown, which is why the two agreeing is a check. An ad day's advertising has no published total: its settling posting is the AdvertisingPayable credit, minus the sum of its debits. The same holds for an advertising invoice's true-up and refund, whose settling posting is the AdvertisingPayable credit, for its payment, whose settling posting is the Transit credit, and for its reverse charge, whose settling posting is the credit to Tax:ReverseCharge of the payer's country. A unit cost transaction, a restock or a warehouse loss has no published total either: its totalAmount is the sum of its Inventory postings, and a return loss's the sum of its ReturnLoss postings.
+	 * The source's own total, unnegated: what the settling posting moves. Published by the source independently of its breakdown, which is why the two agreeing is a check. An ad day's advertising has no published total: its settling posting is the AdvertisingAccrued credit, minus the sum of its debits. The same holds for an advertising invoice's billing and refund, whose settling posting is the AdvertisingPayable credit, for its payment, whose settling posting is the Transit credit, for its reverse charge, whose settling posting is the credit to Tax:ReverseCharge of the payer's country, and for a month's advertising true-up, whose settling posting is the AdvertisingAccrued posting. A unit cost transaction, a restock or a warehouse loss has no published total either: its totalAmount is the sum of its Inventory postings, and a return loss's the sum of its ReturnLoss postings.
 	 */
 	totalAmount: number;
 	/**
-	 * The transaction's identity within the merchant: its source and the source's own identifiers, joined by a tab-separated composite key (for a Finances transaction, fin and the Finances transactionId it is keyed by; for an ad day's advertising, ads, the marketplace, the ad day, the ad product and the currency; for an advertising invoice's true-up, adsInvoice and the invoice id; for a payment or refund the invoice states, adsInvoicePayment or adsInvoiceRefund and the invoice id; for its reverse charge, adsInvoiceReverseCharge and the invoice id; for the unit cost of a sale, title transfer or replacement shipment, unitCost and the costed transaction's key; for a customer return's restock or return loss, fbaReturn, the return instant, the order, the FNSKU and the returns row's index; for an FBA reimbursement's restock, fbaReimbursement, the reimbursement id and the row's index, and for the return loss or warehouse loss of its cash units the same followed by cash). A recomputation of the same sources gives the same key.
+	 * The transaction's identity within the merchant: its source and the source's own identifiers, joined by a tab-separated composite key (for a Finances transaction, fin and the Finances transactionId it is keyed by; for an ad day's advertising, ads, the marketplace, the ad day, the ad product and the currency; for an advertising invoice's billing, adsInvoice and the invoice id; for a payment or refund the invoice states, adsInvoicePayment or adsInvoiceRefund, the invoice id and the payment entry's id; for its reverse charge, adsInvoiceReverseCharge and the invoice id; for a month's advertising true-up, adsMonth, the marketplace, the month (YYYY-MM), the ad product and the currency; for the unit cost of a sale, title transfer or replacement shipment, unitCost and the costed transaction's key; for a customer return's restock or return loss, fbaReturn, the return instant, the order, the FNSKU and the returns row's index; for an FBA reimbursement's restock, fbaReimbursement, the reimbursement id and the row's index, and for the return loss or warehouse loss of its cash units the same followed by cash). A recomputation of the same sources gives the same key.
 	 */
 	transactionKey: string;
 	/**
@@ -5144,6 +5158,106 @@ export interface DbTable_brand_config_amazon_family {
 }
 
 /**
+ * Customer-editable search-term categories of one Amazon store (merchant and
+ * marketplace): the named groups the Search intent tab of the PPC dashboard
+ * sums advertised search terms into, each group also sharing one conversion
+ * prior. A category gets terms only through the SEED rules of
+ * brand_config_amazon_search_term_rule.
+ *
+ * Writable: it is in `WritableDB`, so it can be written through the `write`
+ * handle `createDb()` returns.
+ */
+export interface DbTable_brand_config_amazon_search_term_category {
+	/**
+	 * OWN | COMPETITOR | PARTNER | COMPLEMENT; null when the category's terms name no brand. OWN: the store owner's brand. COMPETITOR: a brand whose products compete with the store's. PARTNER: a brand or store of the same owner that competes with this one. COMPLEMENT: a brand the store's products are often bought with or used beside
+	 */
+	brand: string | null;
+	/**
+	 * Why the category exists, in a few words
+	 */
+	comment: string | null;
+	createdAt: Generated<InstantColumn>;
+	/**
+	 * Amazon marketplace id of the store
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon merchant (seller) id of the store
+	 */
+	merchantId: string;
+	/**
+	 * Order of the category on the page, unique per store, lower first. When a search term matches seeds of several categories, the one with the lowest position takes it
+	 */
+	position: number;
+	/**
+	 * Name of the category as shown on the page, unique per store. Never one of the names of the fixed groups: "Excluded", "ASIN, own", "ASIN, other", "No search term", "Unmatched"
+	 */
+	termCategory: string;
+	updatedAt: Generated<InstantColumn>;
+}
+
+/**
+ * Customer-editable search-term rules of one Amazon store (merchant and
+ * marketplace), set at the store, at one product family or at one ASIN. Each
+ * rule is a pattern with an effect: a SEED puts a matching search term into a
+ * category of brand_config_amazon_search_term_category with a relevance, a
+ * MODIFIER adjusts that relevance, an EXCLUDE puts the term out. The Search
+ * intent tab of the PPC dashboard classifies each advertised search term with
+ * them; a row it cannot use is shown there with its problem and has no effect.
+ *
+ * Writable: it is in `WritableDB`, so it can be written through the `write`
+ * handle `createDb()` returns.
+ */
+export interface DbTable_brand_config_amazon_search_term_rule {
+	/**
+	 * Why the rule exists, in a few words
+	 */
+	comment: string | null;
+	createdAt: Generated<InstantColumn>;
+	/**
+	 * SEED | MODIFIER | EXCLUDE. SEED: the term is relevant to the product, in termCategory, with relevance as its score. MODIFIER: adds relevance to a seed's score, using only words the seed did not use. EXCLUDE: puts the term out for the products the rule applies to, unless a positive rule covering the same words lifts it
+	 */
+	effect: string;
+	/**
+	 * STORE | FAMILY; null for no claim. Makes the rule a claim: every other ASIN in the scope is excluded for a term the pattern matches, unless that ASIN has a positive rule of its own covering those words. Allowed on a SEED or a positive MODIFIER, at FAMILY level (STORE) or ASIN level (STORE or FAMILY)
+	 */
+	exclusiveWithin: string | null;
+	/**
+	 * STORE | FAMILY | ASIN: where the rule applies. STORE: every advertised ASIN of the store. FAMILY: the store's advertised ASINs whose family for the marketplace's country is product. ASIN: the one advertised ASIN product
+	 */
+	level: string;
+	/**
+	 * Amazon marketplace id of the store
+	 */
+	marketplaceId: string;
+	/**
+	 * EXACT | PHRASE | ALL_WORDS: how pattern is compared with the normalised search term. EXACT: the pattern's words are all the term's words, in order. PHRASE: they appear next to each other and in order. ALL_WORDS: each matches a different word of the term, in any order
+	 */
+	matchKind: string;
+	/**
+	 * Amazon merchant (seller) id of the store
+	 */
+	merchantId: string;
+	/**
+	 * Lowercase normalised words separated by single spaces; a word may end in * to match every word starting with what precedes it. A pattern that starts and ends with | is a list of such alternatives, |a|b|, and matches when any of them does
+	 */
+	pattern: string;
+	/**
+	 * * for STORE; the family value of brand_config_amazon_family for FAMILY; the ASIN for ASIN
+	 */
+	product: string;
+	/**
+	 * SEED: 2 to 5, 5 being spot on. MODIFIER: -2, -1, 1 or 2, added to the seed's score. EXCLUDE: null
+	 */
+	relevance: number | null;
+	/**
+	 * The category of brand_config_amazon_search_term_category a SEED puts the term in; null for the other effects
+	 */
+	termCategory: string | null;
+	updatedAt: Generated<InstantColumn>;
+}
+
+/**
  * Customer-editable workspace-level business attributes, such as business age,
  * employee count and valuation multiple. One row is one attribute value over
  * one effective-dated interval, where dateLast is inclusive and NULL means
@@ -7459,6 +7573,8 @@ export interface DB {
 	brand_config_amazon_asin: DbTable_brand_config_amazon_asin;
 	brand_config_amazon_attributes: DbTable_brand_config_amazon_attributes;
 	brand_config_amazon_family: DbTable_brand_config_amazon_family;
+	brand_config_amazon_search_term_category: DbTable_brand_config_amazon_search_term_category;
+	brand_config_amazon_search_term_rule: DbTable_brand_config_amazon_search_term_rule;
 	brand_config_business_attributes: DbTable_brand_config_business_attributes;
 	brand_config_ontology_category: DbTable_brand_config_ontology_category;
 	brand_config_ontology_metadata: DbTable_brand_config_ontology_metadata;
