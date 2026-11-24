@@ -2206,7 +2206,7 @@ export interface DbTable_amzfact_ledger_posting {
 	 */
 	ordinal: number;
 	/**
-	 * Breakdown path from level 1 to the deepest node, as a JSONB array, followed by the item's description when the item names no SKU (never a product title); on an advertising invoice's promotion or adjustment, promotions or adjustments followed by its description, raw; on an advertising invoice's lines booked to Unclassified, their program name, price type and cost event, raw; on a summary fee booked to Unclassified, fees followed by its fee type; empty on postings that transcribe no breakdown node, the postings of COGS, replacement cost, COGS credit and return loss transactions included
+	 * Breakdown path from level 1 to the deepest node, as a JSONB array, followed by the item's description when the item names no SKU (never a product title); on an advertising invoice's promotion or adjustment, promotions or adjustments followed by its description, raw; on the lines of an advertising invoice's program no list names (Advertising:UnknownProgram), their program name, price type and cost event, raw; on an advertising invoice's line fees, the program name of the lines that state them, followed, on a fee of a type no list names (Advertising:UnknownFeeType), by its fee type and levy country, raw, the empty string for a missing one; empty on postings that transcribe no breakdown node, the postings of COGS, replacement cost, COGS credit and return loss transactions included
 	 */
 	path: Json;
 	/**
@@ -2360,7 +2360,7 @@ export interface DbTable_amzfact_ledger_transaction {
 	 */
 	financialEventGroupId: string | null;
 	/**
-	 * The beancount flag: * for a booked fact, ! for a provisional booking (an unclassified document, a transaction with a posting to an Unclassified account, or an ad day whose advertising report is not final yet)
+	 * The beancount flag: * for a booked fact, ! for a provisional booking (an unclassified document, a transaction with a posting to an Unclassified account, an advertising invoice's billing with a line or line fee no list names, with a summary fee its line fees do not explain or with a line fee in a currency other than the invoice's, or an ad day whose advertising report is not final yet)
 	 */
 	flag: string;
 	/**
@@ -4628,6 +4628,99 @@ export interface DbTable_amzspstream_ANY_OFFER_CHANGED {
 	 * When the consumer processed the message
 	 */
 	receivedAt: InstantColumn;
+	/**
+	 * OfferChangeTrigger.TimeOfOfferChange, when Amazon says the offers changed, as parsed by the consumer. Null when the notification has none or it does not parse; the payload keeps the string. The key index orders a key's notifications by it.
+	 */
+	timeOfOfferChange: InstantColumn | null;
+}
+
+/**
+ * The newest Amazon ANY_OFFER_CHANGED notification per merchant, marketplace
+ * and ASIN, split into columns: the offers, each element of the notification's
+ * Summary, and extras for every key without a column. A notification replaces
+ * the row only when its timeOfOfferChange is later, so one delivered late
+ * never overwrites a newer state. Every notification is kept in
+ * amzspstream_ANY_OFFER_CHANGED.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzspstream_ANY_OFFER_CHANGED_latest {
+	/**
+	 * ASIN from OfferChangeTrigger.ASIN
+	 */
+	asin: string;
+	/**
+	 * Summary.BuyBoxPrices as Amazon sent it (an array of Condition, LandedPrice, ListingPrice and Shipping); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	buyBoxPrices: Json | null;
+	/**
+	 * Summary.CompetitivePriceThreshold as Amazon sent it ({Amount, CurrencyCode}); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	competitivePriceThreshold: Json | null;
+	/**
+	 * Notification EventTime. Not the ordering key: it can order two close notifications differently from timeOfOfferChange.
+	 */
+	eventTime: InstantColumn;
+	/**
+	 * Every key of the notification payload that has no column, at its place in the payload (top level, under Summary or under OfferChangeTrigger), and any value that did not fit its column, so the columns and extras together hold the whole payload. An empty object when every key has a column.
+	 */
+	extras: Json;
+	/**
+	 * OfferChangeTrigger.ItemCondition; null when the notification has none
+	 */
+	itemCondition: string | null;
+	/**
+	 * Summary.ListPrice.Amount, the list price, in the currency listPriceCurrencyCode names; null when the notification has no ListPrice or one of another structure (then it is in extras)
+	 */
+	listPrice: number | null;
+	/**
+	 * Summary.ListPrice.CurrencyCode, the currency of listPrice only (every other price in the row carries its own CurrencyCode); null when listPrice is null
+	 */
+	listPriceCurrencyCode: string | null;
+	/**
+	 * Summary.LowestPrices as Amazon sent it (an array of Condition, FulfillmentChannel, LandedPrice, ListingPrice and Shipping); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	lowestPrices: Json | null;
+	/**
+	 * Marketplace id from OfferChangeTrigger.MarketplaceId
+	 */
+	marketplaceId: string;
+	/**
+	 * Seller id from AnyOfferChangedNotification.SellerId
+	 */
+	merchantId: string;
+	/**
+	 * Summary.NumberOfBuyBoxEligibleOffers as Amazon sent it (an array of Condition, FulfillmentChannel and OfferCount); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	numberOfBuyBoxEligibleOffers: Json | null;
+	/**
+	 * Summary.NumberOfOffers as Amazon sent it (an array of Condition, FulfillmentChannel and OfferCount); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	numberOfOffers: Json | null;
+	/**
+	 * OfferChangeTrigger.OfferChangeType, Amazon's reason for the notification (such as FeaturedOffer, Internal or External); null when the notification has none
+	 */
+	offerChangeType: string | null;
+	/**
+	 * The notification's Offers array as Amazon sent it: the offers of every seller, the merchant's own being those whose SellerId equals merchantId. The notification names no SKU. Null when the notification has no Offers array, or one with an offer of another structure (then it is in extras).
+	 */
+	offers: Json | null;
+	/**
+	 * SP-API PayloadVersion from the envelope
+	 */
+	payloadVersion: string;
+	/**
+	 * When the consumer processed the notification this row holds
+	 */
+	receivedAt: InstantColumn;
+	/**
+	 * Summary.SalesRankings as Amazon sent it (an array of ProductCategoryId and Rank); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	salesRankings: Json | null;
+	/**
+	 * OfferChangeTrigger.TimeOfOfferChange, when Amazon says the offers changed. Orders the notifications of one key: the row is replaced only by a notification with a later value.
+	 */
+	timeOfOfferChange: InstantColumn;
 }
 
 /**
@@ -4674,6 +4767,79 @@ export interface DbTable_amzspstream_B2B_ANY_OFFER_CHANGED {
 	 * When the consumer processed the message
 	 */
 	receivedAt: InstantColumn;
+	/**
+	 * OfferChangeTrigger.TimeOfOfferChange, when Amazon says the offers changed, as parsed by the consumer. Null when the notification has none or it does not parse; the payload keeps the string. The key index orders a key's notifications by it.
+	 */
+	timeOfOfferChange: InstantColumn | null;
+}
+
+/**
+ * The newest Amazon B2B_ANY_OFFER_CHANGED notification per merchant,
+ * marketplace and ASIN, split into columns: the offers, each element of the
+ * notification's Summary, and extras for every key without a column. A
+ * notification replaces the row only when its timeOfOfferChange is later, so
+ * one delivered late never overwrites a newer state. Every notification is
+ * kept in amzspstream_B2B_ANY_OFFER_CHANGED.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzspstream_B2B_ANY_OFFER_CHANGED_latest {
+	/**
+	 * ASIN from OfferChangeTrigger.ASIN
+	 */
+	asin: string;
+	/**
+	 * Summary.BuyBoxEligibleOffers as Amazon sent it (an array of Condition, FulfillmentChannel and OfferCount); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	buyBoxEligibleOffers: Json | null;
+	/**
+	 * Summary.BuyBoxPrices as Amazon sent it (an array, possibly empty, of Condition, OfferType, QuantityTier, ListingPrice and SellerId, some with DiscountType, LandedPrice and Shipping); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	buyBoxPrices: Json | null;
+	/**
+	 * Notification EventTime. Not the ordering key: it can order two close notifications differently from timeOfOfferChange.
+	 */
+	eventTime: InstantColumn;
+	/**
+	 * Every key of the notification payload that has no column, at its place in the payload (top level, under Summary or under OfferChangeTrigger), and any value that did not fit its column, so the columns and extras together hold the whole payload. An empty object when every key has a column.
+	 */
+	extras: Json;
+	/**
+	 * OfferChangeTrigger.ItemCondition; null when the notification has none
+	 */
+	itemCondition: string | null;
+	/**
+	 * Summary.LowestPrices as Amazon sent it (an array of Condition, FulfillmentChannel, OfferType, QuantityTier and ListingPrice, some with DiscountType, LandedPrice and Shipping); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	lowestPrices: Json | null;
+	/**
+	 * Marketplace id from OfferChangeTrigger.MarketplaceId
+	 */
+	marketplaceId: string;
+	/**
+	 * Seller id from B2BAnyOfferChangedNotification.SellerId
+	 */
+	merchantId: string;
+	/**
+	 * Summary.NumberOfOffers as Amazon sent it (an array of Condition, FulfillmentChannel and OfferCount); null when the notification has none or one of another structure (then it is in extras)
+	 */
+	numberOfOffers: Json | null;
+	/**
+	 * The notification's Offers array as Amazon sent it, quantity discount tiers included: the offers of every seller, the merchant's own being those whose SellerId equals merchantId. The notification names no SKU. Null when the notification has no Offers array, or one with an offer of another structure (then it is in extras).
+	 */
+	offers: Json | null;
+	/**
+	 * SP-API PayloadVersion from the envelope
+	 */
+	payloadVersion: string;
+	/**
+	 * When the consumer processed the notification this row holds
+	 */
+	receivedAt: InstantColumn;
+	/**
+	 * OfferChangeTrigger.TimeOfOfferChange, when Amazon says the offers changed. Orders the notifications of one key: the row is replaced only by a notification with a later value.
+	 */
+	timeOfOfferChange: InstantColumn;
 }
 
 /**
@@ -5219,7 +5385,7 @@ export interface DbTable_brand_config_amazon_search_term_rule {
 	 */
 	effect: string;
 	/**
-	 * STORE | FAMILY; null for no claim. Makes the rule a claim: every other ASIN in the scope is excluded for a term the pattern matches, unless that ASIN has a positive rule of its own covering those words. Allowed on a SEED or a positive MODIFIER, at FAMILY level (STORE) or ASIN level (STORE or FAMILY)
+	 * STORE | FAMILY; null when the rule is not exclusive. Makes the pattern's words exclusive to the rule's product within the scope: every other ASIN in the scope is excluded for a term the pattern matches, unless that ASIN has a positive rule of its own covering those words. Allowed on a SEED or a positive MODIFIER, at FAMILY level (STORE) or ASIN level (STORE or FAMILY)
 	 */
 	exclusiveWithin: string | null;
 	/**
@@ -7561,7 +7727,9 @@ export interface DB {
 	amzspapi_searchCatalogItems_v2020__target: DbTable_amzspapi_searchCatalogItems_v2020__target;
 	amzspstream_ACCOUNT_STATUS_CHANGED: DbTable_amzspstream_ACCOUNT_STATUS_CHANGED;
 	amzspstream_ANY_OFFER_CHANGED: DbTable_amzspstream_ANY_OFFER_CHANGED;
+	amzspstream_ANY_OFFER_CHANGED_latest: DbTable_amzspstream_ANY_OFFER_CHANGED_latest;
 	amzspstream_B2B_ANY_OFFER_CHANGED: DbTable_amzspstream_B2B_ANY_OFFER_CHANGED;
+	amzspstream_B2B_ANY_OFFER_CHANGED_latest: DbTable_amzspstream_B2B_ANY_OFFER_CHANGED_latest;
 	amzspstream_DETAIL_PAGE_TRAFFIC_EVENT: DbTable_amzspstream_DETAIL_PAGE_TRAFFIC_EVENT;
 	amzspstream_FBA_INVENTORY_AVAILABILITY_CHANGES: DbTable_amzspstream_FBA_INVENTORY_AVAILABILITY_CHANGES;
 	amzspstream_FEE_PROMOTION: DbTable_amzspstream_FEE_PROMOTION;
