@@ -117,7 +117,7 @@ export interface DbView_amazon_ads_ad {
 	 */
 	name: string | null;
 	/**
-	 * Fresher of Export/stream state (ENABLED/PAUSED)
+	 * ARCHIVED when inferred by Export; otherwise the fresher Export/stream state
 	 */
 	state: string | null;
 	stream_last_updated_date_time: InstantColumn | null;
@@ -163,7 +163,7 @@ export interface DbView_amazon_ads_adgroup {
 	name: string | null;
 	optimization: Json | null;
 	/**
-	 * Fresher of Export/stream state (ENABLED/PAUSED)
+	 * ARCHIVED when inferred by Export; otherwise the fresher Export/stream state
 	 */
 	state: string | null;
 	stream_last_updated_date_time: InstantColumn | null;
@@ -176,10 +176,10 @@ export interface DbView_amazon_ads_adgroup {
 /**
  * Merged live view of Amazon advertising campaigns: the periodic Export table
  * (amzadapi_exports_v1__campaign) reconciled with the near-realtime Amazon
- * Marketing Stream snapshot (amzms_v1__campaigns). `state` and `name` come
- * from whichever side is fresher, so a console change shows within seconds of
- * being made instead of waiting for the next Export. Delivery and serving
- * fields are Export-only.
+ * Marketing Stream snapshot (amzms_v1__campaigns). Export ARCHIVED state takes
+ * precedence; otherwise `state` comes from whichever side is fresher. `name`
+ * always comes from whichever side is fresher. Delivery and serving fields are
+ * Export-only.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -218,7 +218,7 @@ export interface DbView_amazon_ads_campaign {
 	portfolio_id: string | null;
 	start_date: PlainDateColumn | null;
 	/**
-	 * Fresher of Export/stream state (ENABLED/PAUSED)
+	 * ARCHIVED when inferred by Export; otherwise the fresher Export/stream state
 	 */
 	state: string | null;
 	stream_last_updated_date_time: InstantColumn | null;
@@ -266,7 +266,7 @@ export interface DbView_amazon_ads_target {
 	merchant_id: string | null;
 	negative: boolean | null;
 	/**
-	 * Fresher of Export/stream state (ENABLED/PAUSED)
+	 * ARCHIVED when inferred by Export; otherwise the fresher Export/stream state
 	 */
 	state: string | null;
 	stream_last_updated_date_time: InstantColumn | null;
@@ -887,6 +887,10 @@ export interface DbTable_amzadapi_exports_v1__ad {
 	 */
 	adVersionId: string | null;
 	/**
+	 * Time archival was inferred from absence in a complete export; cleared when the entity reappears
+	 */
+	archivedDetectedAt: InstantColumn | null;
+	/**
 	 * Amazon advertising campaign ID
 	 */
 	campaignId: string;
@@ -923,7 +927,7 @@ export interface DbTable_amzadapi_exports_v1__ad {
 	 */
 	name: string | null;
 	/**
-	 * Ad state: ENABLED, PAUSED
+	 * Ad state: ENABLED, PAUSED, ARCHIVED
 	 */
 	state: string;
 }
@@ -944,6 +948,10 @@ export interface DbTable_amzadapi_exports_v1__adgroup {
 	 * Ad product type: SPONSORED_DISPLAY, SPONSORED_BRANDS, SPONSORED_PRODUCTS
 	 */
 	adProduct: string;
+	/**
+	 * Time archival was inferred from absence in a complete export; cleared when the entity reappears
+	 */
+	archivedDetectedAt: InstantColumn | null;
 	/**
 	 * Bid configuration: defaultBid, currencyCode (JSONB)
 	 */
@@ -989,7 +997,7 @@ export interface DbTable_amzadapi_exports_v1__adgroup {
 	 */
 	optimization: Json | null;
 	/**
-	 * Ad group state: PAUSED, ENABLED
+	 * Ad group state: ENABLED, PAUSED, ARCHIVED
 	 */
 	state: string;
 }
@@ -1006,6 +1014,10 @@ export interface DbTable_amzadapi_exports_v1__campaign {
 	 * Ad product type: SPONSORED_DISPLAY, SPONSORED_BRANDS, SPONSORED_PRODUCTS
 	 */
 	adProduct: string;
+	/**
+	 * Time archival was inferred from absence in a complete export; cleared when the entity reappears
+	 */
+	archivedDetectedAt: InstantColumn | null;
 	/**
 	 * Brand entity ID
 	 */
@@ -1071,7 +1083,7 @@ export interface DbTable_amzadapi_exports_v1__campaign {
 	 */
 	startDate: PlainDateColumn;
 	/**
-	 * Campaign state: PAUSED, ENABLED
+	 * Campaign state: ENABLED, PAUSED, ARCHIVED
 	 */
 	state: string;
 	/**
@@ -1100,6 +1112,10 @@ export interface DbTable_amzadapi_exports_v1__target {
 	 * Ad product type: SPONSORED_PRODUCTS, SPONSORED_DISPLAY, SPONSORED_BRANDS
 	 */
 	adProduct: string;
+	/**
+	 * Time archival was inferred from absence in a complete export; cleared when the entity reappears
+	 */
+	archivedDetectedAt: InstantColumn | null;
 	/**
 	 * Bid configuration: bid amount and currency code (JSONB)
 	 */
@@ -1137,7 +1153,7 @@ export interface DbTable_amzadapi_exports_v1__target {
 	 */
 	negative: boolean;
 	/**
-	 * Target state: ENABLED, PAUSED
+	 * Target state: ENABLED, PAUSED, ARCHIVED
 	 */
 	state: string;
 	/**
@@ -5424,6 +5440,58 @@ export interface DbTable_brand_config_amazon_search_term_rule {
 }
 
 /**
+ * Customer-editable spend aims of one Amazon store (merchant and marketplace):
+ * what the ad spend of the store, a campaign, an ad group or a target is meant
+ * to achieve, optionally for one search term or one advertised ASIN. The
+ * Harvest & negate page of the PPC dashboard judges each search-term source by
+ * the aim that applies to it; a row it cannot use is shown there with its
+ * problem and has no effect.
+ *
+ * Writable: it is in `WritableDB`, so it can be written through the `write`
+ * handle `createDb()` returns.
+ */
+export interface DbTable_brand_config_amazon_spend_aim {
+	/**
+	 * PROFIT | BREAKEVEN | ORDERS | TOS_IS: what the ad spend is meant to achieve. PROFIT: the most net profit. BREAKEVEN: the most orders at break-even. ORDERS: the most orders within the budget. TOS_IS: the most top-of-search impression share within the budget
+	 */
+	aimType: string;
+	/**
+	 * Why the aim was set, in a few words
+	 */
+	comment: string | null;
+	createdAt: Generated<InstantColumn>;
+	/**
+	 * PROFIT and BREAKEVEN: null, or {"shareOfSales": s, "perOrder": p}, the net profit required per order, s × the order value + p, s a fraction of sales and p money per order in the store's currency; either may be negative, and a missing key is 0, so null is break-even. ORDERS and TOS_IS: null
+	 */
+	data: Json | null;
+	/**
+	 * * for STORE; else the campaignId, adGroupId or targetId of amzadapi_exports_v1__campaign, amzadapi_exports_v1__adgroup or amzadapi_exports_v1__target
+	 */
+	entityId: string;
+	/**
+	 * STORE | CAMPAIGN | AD_GROUP | TARGET: what the aim is set on. For a search-term row the most specific level with an aim wins: TARGET, then AD_GROUP, then CAMPAIGN, then STORE
+	 */
+	level: string;
+	/**
+	 * Amazon marketplace id of the store
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon merchant (seller) id of the store
+	 */
+	merchantId: string;
+	/**
+	 * Empty for NONE; the search term for SEARCH, compared by its close-variant form; the ASIN in upper case for ASIN
+	 */
+	subject: string;
+	/**
+	 * NONE | SEARCH | ASIN. NONE: everything the entity serves. SEARCH: the search terms of one close-variant form. ASIN: one advertised ASIN. Within a level a SEARCH row beats an ASIN row, and either beats the NONE row
+	 */
+	subjectType: string;
+	updatedAt: Generated<InstantColumn>;
+}
+
+/**
  * Customer-editable workspace-level business attributes, such as business age,
  * employee count and valuation multiple. One row is one attribute value over
  * one effective-dated interval, where dateLast is inclusive and NULL means
@@ -7743,6 +7811,7 @@ export interface DB {
 	brand_config_amazon_family: DbTable_brand_config_amazon_family;
 	brand_config_amazon_search_term_category: DbTable_brand_config_amazon_search_term_category;
 	brand_config_amazon_search_term_rule: DbTable_brand_config_amazon_search_term_rule;
+	brand_config_amazon_spend_aim: DbTable_brand_config_amazon_spend_aim;
 	brand_config_business_attributes: DbTable_brand_config_business_attributes;
 	brand_config_ontology_category: DbTable_brand_config_ontology_category;
 	brand_config_ontology_metadata: DbTable_brand_config_ontology_metadata;

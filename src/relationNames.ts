@@ -146,6 +146,7 @@ export const TABLE_NAMES = [
 	"brand_config_amazon_family",
 	"brand_config_amazon_search_term_category",
 	"brand_config_amazon_search_term_rule",
+	"brand_config_amazon_spend_aim",
 	"brand_config_business_attributes",
 	"brand_config_ontology_category",
 	"brand_config_ontology_metadata",
