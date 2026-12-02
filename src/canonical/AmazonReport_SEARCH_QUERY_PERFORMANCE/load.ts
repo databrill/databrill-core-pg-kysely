@@ -349,6 +349,12 @@ function normalizedCountSelections(): readonly RawBuilder<unknown>[] {
 		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalClickCount")}::numeric) AS ${
 			sql.ref("totalClickCount")
 		}`,
+		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinCartAddCount")}::numeric) AS ${
+			sql.ref("asinCartAddCount")
+		}`,
+		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalCartAddCount")}::numeric) AS ${
+			sql.ref("totalCartAddCount")
+		}`,
 		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinPurchaseCount")}::numeric) AS ${
 			sql.ref("asinPurchaseCount")
 		}`,

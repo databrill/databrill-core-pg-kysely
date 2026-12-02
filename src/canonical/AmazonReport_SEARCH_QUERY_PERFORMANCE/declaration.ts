@@ -29,9 +29,9 @@ function marketCountAdditivity(): CanonicalAdditivity {
  */
 export const AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE: CanonicalDeclaration = {
 	name: "AmazonReport_SEARCH_QUERY_PERFORMANCE",
-	description: "Seller and whole-market search-query impressions, clicks, and purchases in the " +
-		"GET_BRAND_ANALYTICS_SEARCH_QUERY_PERFORMANCE_REPORT. Shares are recomputed from counts after " +
-		"normalizing Amazon's repeated market totals.",
+	description: "Seller and whole-market search-query impressions, clicks, cart adds and purchases in the " +
+		"GET_BRAND_ANALYTICS_SEARCH_QUERY_PERFORMANCE_REPORT. Shares are fractions (0.12 means 12%), recomputed " +
+		"from counts after normalizing Amazon's repeated market totals.",
 	grain: ["merchantId", "marketplaceId", "timeUnit", "dateFirst", "dateLast", "asin", "searchQuery"],
 
 	sources: [{
@@ -82,13 +82,13 @@ export const AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE: CanonicalDeclaration = {
 		},
 		{
 			name: "asinImpressionShare",
-			description: "Seller ASIN impressions as a percentage of whole-market query impressions.",
+			description: "Seller ASIN impressions as a fraction of whole-market query impressions.",
 			source: "report",
 			additivity: {
 				kind: "RATIO",
 				numerator: "asinImpressionCount",
 				denominator: "totalQueryImpressionCount",
-				scale: 100,
+				scale: 1,
 				reason: "The share must be recomputed from counts at the requested output grain, never averaged.",
 			},
 		},
@@ -106,13 +106,37 @@ export const AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE: CanonicalDeclaration = {
 		},
 		{
 			name: "asinClickShare",
-			description: "Seller ASIN clicks as a percentage of whole-market clicks.",
+			description: "Seller ASIN clicks as a fraction of whole-market clicks.",
 			source: "report",
 			additivity: {
 				kind: "RATIO",
 				numerator: "asinClickCount",
 				denominator: "totalClickCount",
-				scale: 100,
+				scale: 1,
+				reason: "The share must be recomputed from counts at the requested output grain, never averaged.",
+			},
+		},
+		{
+			name: "asinCartAddCount",
+			description: "Cart adds for the selected seller ASINs from these search queries.",
+			source: "report",
+			additivity: { kind: "ADDITIVE" },
+		},
+		{
+			name: "totalCartAddCount",
+			description: "Whole-market cart adds for the search queries represented by the selected ASIN rows.",
+			source: "report",
+			additivity: marketCountAdditivity(),
+		},
+		{
+			name: "asinCartAddShare",
+			description: "Seller ASIN cart adds as a fraction of whole-market cart adds.",
+			source: "report",
+			additivity: {
+				kind: "RATIO",
+				numerator: "asinCartAddCount",
+				denominator: "totalCartAddCount",
+				scale: 1,
 				reason: "The share must be recomputed from counts at the requested output grain, never averaged.",
 			},
 		},
@@ -130,13 +154,13 @@ export const AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE: CanonicalDeclaration = {
 		},
 		{
 			name: "asinPurchaseShare",
-			description: "Seller ASIN purchases as a percentage of whole-market purchases.",
+			description: "Seller ASIN purchases as a fraction of whole-market purchases.",
 			source: "report",
 			additivity: {
 				kind: "RATIO",
 				numerator: "asinPurchaseCount",
 				denominator: "totalPurchaseCount",
-				scale: 100,
+				scale: 1,
 				reason: "The share must be recomputed from counts at the requested output grain, never averaged.",
 			},
 		},

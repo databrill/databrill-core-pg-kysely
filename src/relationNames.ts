@@ -32,6 +32,8 @@
  * workspace and hand the survivors to `selectFrom()`.
  */
 export const TABLE_NAMES = [
+	"amazon_ads_bid_limits",
+	"amazon_ads_budget_limits",
 	"amazon_browse_node",
 	"amazon_browse_node_attribute",
 	"amazon_browse_node_query",

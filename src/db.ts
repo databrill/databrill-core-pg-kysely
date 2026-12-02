@@ -174,6 +174,162 @@ export interface DbView_amazon_ads_adgroup {
 }
 
 /**
+ * Maintained, dated Amazon Sponsored Ads documentation snapshot of the lowest
+ * and highest bid per country, product, format, charging method and campaign
+ * goal. Null bounds are unknown, never rejection rules, zero or unlimited.
+ * Withdrawn rows invalidate earlier values. Documented limits do not guarantee
+ * Ads API acceptance or cover account-specific constraints.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amazon_ads_bid_limits {
+	/**
+	 * Ad format of the bid limit. ALL means the limit applies whatever the format.
+	 */
+	adFormat: string;
+	/**
+	 * Sponsored Ads product covered by this bid limit.
+	 */
+	adProduct: string;
+	/**
+	 * Campaign goal of the bid limit. ALL means the limit applies whatever the goal.
+	 */
+	campaignGoal: string;
+	/**
+	 * Charging method of the bid: cost per click or cost per thousand viewable impressions.
+	 */
+	costType: string;
+	/**
+	 * Country covered by this bid limit, normalized to the repository's country codes. UK is GB and UAE is AE.
+	 */
+	countryCode: string;
+	/**
+	 * When this bid limit row was first persisted.
+	 */
+	createdAt: InstantColumn;
+	/**
+	 * Currency of the published bounds, as the source names it. Bounds are never converted.
+	 */
+	currency: string;
+	/**
+	 * Calendar date on which the source artifact was retrieved. Retrieval alone does not verify the documented bounds.
+	 */
+	dateRetrieved: PlainDateColumn;
+	/**
+	 * Calendar date of the maintained snapshot review. Initialization and sync do not renew it.
+	 */
+	dateReviewed: PlainDateColumn;
+	/**
+	 * Explicitly mapped Amazon retail marketplace ID, when unambiguous. Null means no ID was mapped; country coverage does not imply a matching SP-API marketplace or account eligibility.
+	 */
+	marketplaceId: string | null;
+	/**
+	 * Documented highest bid in the row's currency, when unambiguous. Null is unknown or unavailable, never zero or unlimited. A documented bound does not guarantee Ads API acceptance.
+	 */
+	maximum: number | null;
+	/**
+	 * Documented lowest bid in the row's currency, when unambiguous. Null is unknown or unavailable, never zero or unlimited.
+	 */
+	minimum: number | null;
+	/**
+	 * Source interpretation, warnings about surprising published values, ambiguity, or the reason a row was withdrawn. Null means no additional note.
+	 */
+	notes: string | null;
+	/**
+	 * SHA-256 of the retrieved source artifact. Identifies the snapshot rather than when Amazon verified its values.
+	 */
+	sourceSha256: string;
+	/**
+	 * Official Amazon documentation URL from which the reviewed source snapshot was retrieved.
+	 */
+	sourceUrl: string;
+	/**
+	 * DOCUMENTED records unambiguous published bounds; UNKNOWN records unavailable or ambiguous source information, with null bounds; WITHDRAWN invalidates a previously published row.
+	 */
+	status: string;
+	/**
+	 * When a persisted value or status last changed. This is the incremental sync watermark; unchanged initialization does not advance it.
+	 */
+	updatedAt: InstantColumn;
+}
+
+/**
+ * Maintained, dated Amazon Sponsored Ads documentation snapshot of the lowest
+ * and highest campaign budget per country, product, advertiser type and budget
+ * period. Null bounds are unknown, never rejection rules, zero or unlimited.
+ * Withdrawn rows invalidate earlier values. Documented limits do not guarantee
+ * Ads API acceptance or cover account-specific constraints.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amazon_ads_budget_limits {
+	/**
+	 * Sponsored Ads product covered by this budget limit.
+	 */
+	adProduct: string;
+	/**
+	 * Whether the limit applies to sellers or to Amazon Vendors.
+	 */
+	advertiserType: string;
+	/**
+	 * Whether the limit applies to a daily or a lifetime campaign budget.
+	 */
+	budgetPeriod: string;
+	/**
+	 * Country covered by this budget limit, normalized to the repository's country codes. UK is GB and UAE is AE. Retained even when no Amazon retail marketplace ID is mapped.
+	 */
+	countryCode: string;
+	/**
+	 * When this budget limit row was first persisted.
+	 */
+	createdAt: InstantColumn;
+	/**
+	 * The country's local currency, in which the source states budget bounds. Bounds are never converted.
+	 */
+	currency: string;
+	/**
+	 * Calendar date on which the source artifact was retrieved. Retrieval alone does not verify the documented bounds.
+	 */
+	dateRetrieved: PlainDateColumn;
+	/**
+	 * Calendar date of the maintained snapshot review. Initialization and sync do not renew it.
+	 */
+	dateReviewed: PlainDateColumn;
+	/**
+	 * Explicitly mapped Amazon retail marketplace ID, when unambiguous. Null means no ID was mapped; country coverage does not imply a matching SP-API marketplace or account eligibility.
+	 */
+	marketplaceId: string | null;
+	/**
+	 * Documented highest campaign budget in the row's currency. Null is unknown or unavailable, never zero or unlimited. A documented bound does not guarantee Ads API acceptance.
+	 */
+	maximum: number | null;
+	/**
+	 * Documented lowest campaign budget in the row's currency. Null is unknown or unavailable, never zero or unlimited.
+	 */
+	minimum: number | null;
+	/**
+	 * Source interpretation, warnings about surprising published values, ambiguity, or the reason a row was withdrawn. Null means no additional note.
+	 */
+	notes: string | null;
+	/**
+	 * SHA-256 of the retrieved source artifact. Identifies the snapshot rather than when Amazon verified its values.
+	 */
+	sourceSha256: string;
+	/**
+	 * Official Amazon documentation URL from which the reviewed source snapshot was retrieved.
+	 */
+	sourceUrl: string;
+	/**
+	 * DOCUMENTED records unambiguous published bounds; UNKNOWN records unavailable or ambiguous source information, with null bounds; WITHDRAWN invalidates a previously published row.
+	 */
+	status: string;
+	/**
+	 * When a persisted value or status last changed. This is the incremental sync watermark; unchanged initialization does not advance it.
+	 */
+	updatedAt: InstantColumn;
+}
+
+/**
  * Merged live view of Amazon advertising campaigns: the periodic Export table
  * (amzadapi_exports_v1__campaign) reconciled with the near-realtime Amazon
  * Marketing Stream snapshot (amzms_v1__campaigns). Export ARCHIVED state takes
@@ -7689,6 +7845,8 @@ export interface DbTable_wmt_orders_v3__OrderLine {
 export interface DB {
 	amazon_ads_ad: DbView_amazon_ads_ad;
 	amazon_ads_adgroup: DbView_amazon_ads_adgroup;
+	amazon_ads_bid_limits: DbTable_amazon_ads_bid_limits;
+	amazon_ads_budget_limits: DbTable_amazon_ads_budget_limits;
 	amazon_ads_campaign: DbView_amazon_ads_campaign;
 	amazon_ads_target: DbView_amazon_ads_target;
 	amazon_browse_node: DbTable_amazon_browse_node;

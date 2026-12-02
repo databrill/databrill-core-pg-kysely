@@ -99,7 +99,7 @@ export type CanonicalAdditivity =
 		readonly numerator: string;
 		/** Measure name of the denominator, which must itself be declared. */
 		readonly denominator: string;
-		/** Multiplier applied after the division — 100 for a percentage. */
+		/** Multiplier applied after the division: 1 for a fraction, 100 for a percentage. */
 		readonly scale: number;
 		readonly reason: string;
 	}
