@@ -19,11 +19,11 @@
  * database can observe, so its patch slot runs ahead; this constant
  * only moves when the schema does.
  */
-export const SCHEMA_VERSION: string = "0.1.20";
+export const SCHEMA_VERSION: string = "0.1.21";
 
 /**
  * SHA-256 of the generated `db.ts`, for identifying exactly which generated
  * surface a build carries. Informational: compatibility is decided on
  * `SCHEMA_VERSION`, because a database cannot know this hash.
  */
-export const SCHEMA_HASH: string = "f0564834bd0ca871b467c4dc564d77e061a2eee447114bc4c60ce753c3dd8f2f";
+export const SCHEMA_HASH: string = "7f848d0ac5d1966efb3bc3c95f477d9ff8e3a33bcc8202cb2b4cfab1e303f350";

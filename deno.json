@@ -1,18 +1,17 @@
 {
 	"name": "@databrill/core-pg-kysely",
-	"version": "0.1.26",
+	"version": "0.1.27",
 	"description": "Typed access to a Databrill tenant database: the tenant schema as a versioned Kysely DB interface, plus a connection factory whose driver configuration makes those types true at runtime.",
 	"license": "Apache-2.0",
 	"tasks": {
 		"check": "deno check --quiet",
-		"ci": "deno task static:ci && deno task test:unit",
+		"ci": "deno task static:ci",
 		"fmt:check": "deno fmt --check",
 		"fmt": "deno fmt",
 		"lint": "deno lint",
 		"publish:dry": "deno publish --dry-run --allow-dirty",
 		"static:ci": "deno --quiet task fmt:check && deno --quiet task check && deno --quiet task lint",
-		"static": "deno --quiet fmt && deno --quiet task check && deno --quiet task lint",
-		"test:unit": "deno test --allow-read=. tests/unit"
+		"static": "deno --quiet fmt && deno --quiet task check && deno --quiet task lint"
 	},
 	"exports": {
 		".": "./src/mod.ts",
@@ -21,7 +20,7 @@
 		"./canonical": "./src/canonical/mod.ts"
 	},
 	"imports": {
-		"effect": "npm:effect@^4.1.5",
+		"effect": "npm:effect@^4.1.7",
 		"kysely": "npm:kysely@^0.29.9",
 		"kysely/": "npm:/kysely@^0.29.9/",
 		"pg": "npm:pg@^8.23.1"
@@ -30,8 +29,7 @@
 		"exclude": [
 			"**/dev--*",
 			".gitignore",
-			"deno.lock",
-			"tests/"
+			"deno.lock"
 		]
 	},
 	"fmt": {

@@ -4,9 +4,10 @@
 # Databrill monorepo, and the monorepo runs the full suite (including the
 # monorepo-coupled and Docker-dependent tests this repo never receives) before
 # anything is synced here. So this workflow is not the primary check — it is the
-# standalone-checkout check: it proves the mirror builds, checks, and passes its
-# own unit tests with no monorepo around it, which is exactly the situation a
-# consumer of the published package is in.
+# standalone-checkout check: it proves the mirror formats, type-checks and lints
+# with no monorepo around it, against the newest dependencies the published
+# ranges allow, which is exactly the situation a consumer of the published
+# package is in. The unit tests stay in the monorepo with the rest of tests/.
 #
 # This file and publish.yml are authored in the monorepo, beside the package
 # source, and reach this repository through the sync like every other file. Do

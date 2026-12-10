@@ -1485,6 +1485,11065 @@ export interface DbTable_amzadapi_reports_v1__search_asin_placement__byDay {
 }
 
 /**
+ * Amazon Marketing Stream ads performance (ads-performance-v1) summed per
+ * store, local date, advertised product (ASIN and SKU), ad product, campaign
+ * and ad group, in the store's time zone (the marketplace's): rows Amazon
+ * delivers in another time zone are moved to the store's date. Deleted rows
+ * are left out; metrics whose sum is zero are NULL. advertisedProductId,
+ * advertisedProductSku and adGroupId are an empty string ('') when Amazon sent
+ * no value (Sponsored Brands rows name no product; Full-Funnel rows have no ad
+ * group), so the sums per campaign and date equal those of
+ * amzagg_adsPerformance__campaignPlacementDay. Rows with no ad product or
+ * campaign are left out.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzagg_adsPerformance__adGroupProductDay {
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+	 */
+	"5secondViewsVideoAd": number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+	 */
+	addToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+	 */
+	addToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+	 */
+	addToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+	 */
+	addToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+	 */
+	addToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+	 */
+	addToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+	 */
+	addToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+	 */
+	addToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+	 */
+	addToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+	 */
+	addToList: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+	 */
+	addToListFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+	 */
+	addToListFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+	 */
+	addToListFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+	 */
+	addToListFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+	 */
+	addToListFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+	 */
+	addToListFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+	 */
+	addToListHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+	 */
+	addToListPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+	 */
+	addToWatchlist: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+	 */
+	addToWatchlistFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+	 */
+	addToWatchlistFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adGroup.id.
+	 */
+	adGroupId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+	 */
+	adProduct: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertisedProduct.id.
+	 */
+	advertisedProductId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertisedProductSku.value.
+	 */
+	advertisedProductSku: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+	 */
+	agencyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+	 */
+	alexaSkillEnable: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+	 */
+	alexaSkillEnableFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+	 */
+	alexaSkillEnableFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+	 */
+	alexaSkillInvocations: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+	 */
+	alexaSkillInvocationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+	 */
+	alexaSkillInvocationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+	 */
+	amazonAudienceFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+	 */
+	amazonConsoleFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+	 */
+	appstoreFirstOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+	 */
+	appstoreFirstOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+	 */
+	appstoreFirstOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+	 */
+	appstoreFirstSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+	 */
+	appstoreFirstSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+	 */
+	appstoreFirstSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+	 */
+	appstoreOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+	 */
+	appstoreOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+	 */
+	appstoreOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+	 */
+	appstoreRepeatOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+	 */
+	appstoreRepeatOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+	 */
+	appstoreRepeatOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+	 */
+	appstoreRepeatSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+	 */
+	appstoreRepeatSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+	 */
+	appstoreRepeatSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+	 */
+	appstoreUsageHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+	 */
+	appstoreUsageHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+	 */
+	appstoreUsageHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+	 */
+	appSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+	 */
+	appSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+	 */
+	appSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+	 */
+	brandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+	 */
+	brandedSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+	 */
+	brandedSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+	 */
+	brandStorePageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+	 */
+	brandStorePageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+	 */
+	brandStorePageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field campaign.id.
+	 */
+	campaignId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+	 */
+	clicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+	 */
+	combinedPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+	 */
+	combinedPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+	 */
+	combinedPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+	 */
+	combinedSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+	 */
+	combinedSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+	 */
+	combinedUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+	 */
+	combinedUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+	 */
+	completeListensAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+	 */
+	completeViewsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+	 */
+	customFeeBundle: number | null;
+	/**
+	 * Local date in the store's time zone (the marketplace's).
+	 */
+	date: PlainDateColumn;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+	 */
+	demandSideFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+	 */
+	detailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+	 */
+	detailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+	 */
+	detailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+	 */
+	detailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+	 */
+	detailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+	 */
+	detailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+	 */
+	detailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+	 */
+	detailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+	 */
+	detailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+	 */
+	downloadedVideoPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+	 */
+	downloadedVideoPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+	 */
+	downloadedVideoPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+	 */
+	estimatedKindleUnlimitedRoyalties: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+	 */
+	firstQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+	 */
+	firstQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+	 */
+	freeTrialAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+	 */
+	freeTrialAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+	 */
+	freeTrialSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+	 */
+	freeTrialSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+	 */
+	grossClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+	 */
+	impressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+	 */
+	impressionsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+	 */
+	impressionsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+	 */
+	interactiveImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+	 */
+	invalidClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+	 */
+	invalidImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+	 */
+	kindleEditionNormalizedPagesRead: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+	 */
+	kindleEditionNormalizedPagesReadFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+	 */
+	kindleEditionNormalizedPagesReadFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+	 */
+	kindleEditionNormalizedPagesReadHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+	 */
+	kindleEditionNormalizedPagesReadPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+	 */
+	kindleUnlimitedQualifiedBorrows: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+	 */
+	longTermSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+	 */
+	longTermSalesNewToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+	 */
+	longTermSalesNewToBrandBrandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+	 */
+	longTermSalesNewToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+	 */
+	longTermSalesNewToBrandRepeatPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+	 */
+	mainImdbAdClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+	 */
+	mainImdbAdImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+	 */
+	managedServiceFees: number | null;
+	/**
+	 * Marketplace id of the store the row belongs to.
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+	 */
+	measurableImpressions: number | null;
+	/**
+	 * Seller or vendor id of the store the row belongs to.
+	 */
+	merchantId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+	 */
+	midpointAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+	 */
+	midpointVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+	 */
+	multiTouchPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+	 */
+	multiTouchPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+	 */
+	multiTouchPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+	 */
+	multiTouchPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+	 */
+	multiTouchPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+	 */
+	multiTouchPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+	 */
+	multiTouchPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+	 */
+	multiTouchPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+	 */
+	multiTouchPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+	 */
+	multiTouchSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+	 */
+	multiTouchSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+	 */
+	multiTouchSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+	 */
+	multiTouchSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+	 */
+	multiTouchSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+	 */
+	multiTouchSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+	 */
+	multiTouchSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+	 */
+	multiTouchSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+	 */
+	multiTouchSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+	 */
+	multiTouchUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+	 */
+	multiTouchUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+	 */
+	multiTouchUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+	 */
+	multiTouchUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+	 */
+	multiTouchUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+	 */
+	multiTouchUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+	 */
+	multiTouchUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+	 */
+	multiTouchUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+	 */
+	multiTouchUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+	 */
+	mutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+	 */
+	mutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+	 */
+	newToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+	 */
+	newToBrandAddToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+	 */
+	newToBrandAddToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+	 */
+	newToBrandAddToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+	 */
+	newToBrandAddToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+	 */
+	newToBrandAddToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+	 */
+	newToBrandAddToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+	 */
+	newToBrandAddToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+	 */
+	newToBrandAddToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+	 */
+	newToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+	 */
+	newToBrandDetailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+	 */
+	newToBrandDetailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+	 */
+	newToBrandDetailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+	 */
+	newToBrandDetailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+	 */
+	newToBrandDetailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+	 */
+	newToBrandDetailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+	 */
+	newToBrandDetailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+	 */
+	newToBrandDetailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+	 */
+	newToBrandPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+	 */
+	newToBrandPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+	 */
+	newToBrandPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+	 */
+	newToBrandPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+	 */
+	newToBrandPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+	 */
+	newToBrandPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+	 */
+	newToBrandPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+	 */
+	newToBrandPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+	 */
+	newToBrandPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+	 */
+	newToBrandSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+	 */
+	newToBrandSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+	 */
+	newToBrandSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+	 */
+	newToBrandSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+	 */
+	newToBrandSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+	 */
+	newToBrandSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+	 */
+	newToBrandSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+	 */
+	newToBrandSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+	 */
+	newToBrandSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+	 */
+	newToBrandUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+	 */
+	newToBrandUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+	 */
+	newToBrandUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+	 */
+	newToBrandUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+	 */
+	newToBrandUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+	 */
+	newToBrandUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+	 */
+	newToBrandUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+	 */
+	newToBrandUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+	 */
+	newToBrandUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+	 */
+	notificationClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+	 */
+	notificationOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+	 */
+	offAmazonAddToShoppingCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+	 */
+	offAmazonAddToShoppingCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+	 */
+	offAmazonAddToShoppingCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+	 */
+	offAmazonAddToShoppingCartValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+	 */
+	offAmazonApplications: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+	 */
+	offAmazonApplicationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+	 */
+	offAmazonApplicationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+	 */
+	offAmazonApplicationsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+	 */
+	offAmazonCheckouts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+	 */
+	offAmazonCheckoutsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+	 */
+	offAmazonCheckoutsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+	 */
+	offAmazonCheckoutsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+	 */
+	offAmazonContacts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+	 */
+	offAmazonContactsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+	 */
+	offAmazonContactsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+	 */
+	offAmazonContactsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+	 */
+	offAmazonConversions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+	 */
+	offAmazonConversionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+	 */
+	offAmazonConversionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+	 */
+	offAmazonInstalls: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+	 */
+	offAmazonInstallsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+	 */
+	offAmazonInstallsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+	 */
+	offAmazonInstallsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+	 */
+	offAmazonLeads: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+	 */
+	offAmazonLeadsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+	 */
+	offAmazonLeadsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+	 */
+	offAmazonLeadsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+	 */
+	offAmazonOther: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+	 */
+	offAmazonOtherFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+	 */
+	offAmazonOtherFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+	 */
+	offAmazonOtherValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+	 */
+	offAmazonPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+	 */
+	offAmazonPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+	 */
+	offAmazonPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+	 */
+	offAmazonPageViewsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+	 */
+	offAmazonPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+	 */
+	offAmazonPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+	 */
+	offAmazonPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+	 */
+	offAmazonSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+	 */
+	offAmazonSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+	 */
+	offAmazonSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+	 */
+	offAmazonSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+	 */
+	offAmazonSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+	 */
+	offAmazonSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+	 */
+	offAmazonSearchesValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+	 */
+	offAmazonSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+	 */
+	offAmazonSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+	 */
+	offAmazonSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+	 */
+	offAmazonSignUpsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+	 */
+	offAmazonSubscribe: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+	 */
+	offAmazonSubscribeFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+	 */
+	offAmazonSubscribeFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+	 */
+	offAmazonSubscribeValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+	 */
+	offAmazonUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+	 */
+	offAmazonUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+	 */
+	offAmazonUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+	 */
+	omnichannelMetricFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+	 */
+	paidAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+	 */
+	paidAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+	 */
+	paidAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+	 */
+	paidSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+	 */
+	paidSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+	 */
+	paidSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+	 */
+	pausesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+	 */
+	pausesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+	 */
+	playsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+	 */
+	productReviewPageVisits: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+	 */
+	productReviewPageVisitsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+	 */
+	productReviewPageVisitsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+	 */
+	productReviewPageVisitsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+	 */
+	productReviewPageVisitsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+	 */
+	productReviewPageVisitsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+	 */
+	productReviewPageVisitsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+	 */
+	productReviewPageVisitsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+	 */
+	productReviewPageVisitsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+	 */
+	progressAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+	 */
+	purchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+	 */
+	purchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+	 */
+	purchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+	 */
+	purchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+	 */
+	purchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+	 */
+	purchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+	 */
+	purchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+	 */
+	purchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+	 */
+	purchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+	 */
+	rentals: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+	 */
+	rentalsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+	 */
+	rentalsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+	 */
+	replaysVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+	 */
+	resumesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+	 */
+	resumesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+	 */
+	rewardCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+	 */
+	rewardGrants: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+	 */
+	rewindsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.sales.
+	 */
+	sales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+	 */
+	salesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+	 */
+	salesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+	 */
+	salesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+	 */
+	salesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+	 */
+	salesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+	 */
+	salesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+	 */
+	salesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+	 */
+	salesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+	 */
+	skipsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+	 */
+	skipsBackVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+	 */
+	skipsForwardVideoAd: number | null;
+	/**
+	 * Where the row's metrics come from: ms2 for Amazon Marketing Stream v2 (amzms_adsPerformance_v1). sap is reserved for the daily Ads API search-asin-placement report, in the campaign and store day tables only.
+	 */
+	source: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+	 */
+	startsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+	 */
+	startsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+	 */
+	subscribeAndSaveSubscriptions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+	 */
+	subscribeAndSaveSubscriptionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+	 */
+	subscribeAndSaveSubscriptionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+	 */
+	subscribeAndSaveSubscriptionsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+	 */
+	subscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+	 */
+	subscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+	 */
+	subscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+	 */
+	supplyCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+	 */
+	thirdPartyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+	 */
+	thirdPartyFeesCm360: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+	 */
+	thirdPartyFeesCm360Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+	 */
+	thirdPartyFeesComscore: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+	 */
+	thirdPartyFeesComscoreAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+	 */
+	thirdPartyFeesCpm1: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+	 */
+	thirdPartyFeesCpm1Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+	 */
+	thirdPartyFeesCpm2: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+	 */
+	thirdPartyFeesCpm2Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+	 */
+	thirdPartyFeesCpm3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+	 */
+	thirdPartyFeesCpm3Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+	 */
+	thirdPartyFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+	 */
+	thirdPartyFeesDoubleVerifyAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+	 */
+	thirdPartyFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+	 */
+	thirdPartyFeesIasAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+	 */
+	thirdPartyPrebidFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+	 */
+	thirdPartyPrebidFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+	 */
+	thirdPartyPrebidFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+	 */
+	thirdPartyPrebidFeesNewsGuard: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+	 */
+	thirdPartyPrebidFeesOracleDataCloud: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+	 */
+	thirdPartyPrebidFeesPeer39: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+	 */
+	thirdPartyPrebidFeesPixalate: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+	 */
+	thirdPartyPrebidFeesScope3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+	 */
+	thirdQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+	 */
+	thirdQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+	 */
+	totalCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+	 */
+	totalFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+	 */
+	trailerPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+	 */
+	trailerPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+	 */
+	trailerPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+	 */
+	unitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+	 */
+	unitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+	 */
+	unitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+	 */
+	unitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+	 */
+	unitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+	 */
+	unitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+	 */
+	unitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+	 */
+	unitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+	 */
+	unitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+	 */
+	unmutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+	 */
+	unmutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+	 */
+	videoStreamPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+	 */
+	videoStreamPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+	 */
+	videoStreamPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.
+	 */
+	viewableImpressions: number | null;
+}
+
+/**
+ * Amazon Marketing Stream ads performance (ads-performance-v1) summed per
+ * store, local date, ad product, campaign and placement classification, in the
+ * store's time zone (the marketplace's): rows Amazon delivers in another time
+ * zone are moved to the store's date. Deleted rows are left out; metrics whose
+ * sum is zero are NULL. placementClassification is an empty string ('') when
+ * Amazon sent no placement, so the sums over placementClassification are the
+ * campaign's totals. Rows with no ad product or campaign are left out.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzagg_adsPerformance__campaignPlacementDay {
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+	 */
+	"5secondViewsVideoAd": number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+	 */
+	addToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+	 */
+	addToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+	 */
+	addToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+	 */
+	addToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+	 */
+	addToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+	 */
+	addToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+	 */
+	addToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+	 */
+	addToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+	 */
+	addToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+	 */
+	addToList: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+	 */
+	addToListFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+	 */
+	addToListFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+	 */
+	addToListFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+	 */
+	addToListFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+	 */
+	addToListFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+	 */
+	addToListFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+	 */
+	addToListHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+	 */
+	addToListPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+	 */
+	addToWatchlist: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+	 */
+	addToWatchlistFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+	 */
+	addToWatchlistFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+	 */
+	adProduct: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+	 */
+	agencyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+	 */
+	alexaSkillEnable: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+	 */
+	alexaSkillEnableFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+	 */
+	alexaSkillEnableFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+	 */
+	alexaSkillInvocations: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+	 */
+	alexaSkillInvocationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+	 */
+	alexaSkillInvocationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+	 */
+	amazonAudienceFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+	 */
+	amazonConsoleFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+	 */
+	appstoreFirstOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+	 */
+	appstoreFirstOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+	 */
+	appstoreFirstOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+	 */
+	appstoreFirstSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+	 */
+	appstoreFirstSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+	 */
+	appstoreFirstSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+	 */
+	appstoreOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+	 */
+	appstoreOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+	 */
+	appstoreOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+	 */
+	appstoreRepeatOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+	 */
+	appstoreRepeatOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+	 */
+	appstoreRepeatOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+	 */
+	appstoreRepeatSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+	 */
+	appstoreRepeatSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+	 */
+	appstoreRepeatSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+	 */
+	appstoreUsageHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+	 */
+	appstoreUsageHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+	 */
+	appstoreUsageHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+	 */
+	appSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+	 */
+	appSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+	 */
+	appSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+	 */
+	brandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+	 */
+	brandedSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+	 */
+	brandedSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+	 */
+	brandStorePageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+	 */
+	brandStorePageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+	 */
+	brandStorePageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field campaign.id.
+	 */
+	campaignId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+	 */
+	clicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+	 */
+	combinedPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+	 */
+	combinedPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+	 */
+	combinedPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+	 */
+	combinedSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+	 */
+	combinedSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+	 */
+	combinedUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+	 */
+	combinedUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+	 */
+	completeListensAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+	 */
+	completeViewsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+	 */
+	customFeeBundle: number | null;
+	/**
+	 * Local date in the store's time zone (the marketplace's).
+	 */
+	date: PlainDateColumn;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+	 */
+	demandSideFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+	 */
+	detailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+	 */
+	detailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+	 */
+	detailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+	 */
+	detailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+	 */
+	detailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+	 */
+	detailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+	 */
+	detailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+	 */
+	detailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+	 */
+	detailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+	 */
+	downloadedVideoPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+	 */
+	downloadedVideoPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+	 */
+	downloadedVideoPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+	 */
+	estimatedKindleUnlimitedRoyalties: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+	 */
+	firstQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+	 */
+	firstQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+	 */
+	freeTrialAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+	 */
+	freeTrialAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+	 */
+	freeTrialSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+	 */
+	freeTrialSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+	 */
+	grossClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+	 */
+	impressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+	 */
+	impressionsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+	 */
+	impressionsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+	 */
+	interactiveImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+	 */
+	invalidClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+	 */
+	invalidImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+	 */
+	kindleEditionNormalizedPagesRead: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+	 */
+	kindleEditionNormalizedPagesReadFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+	 */
+	kindleEditionNormalizedPagesReadFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+	 */
+	kindleEditionNormalizedPagesReadHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+	 */
+	kindleEditionNormalizedPagesReadPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+	 */
+	kindleUnlimitedQualifiedBorrows: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+	 */
+	longTermSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+	 */
+	longTermSalesNewToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+	 */
+	longTermSalesNewToBrandBrandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+	 */
+	longTermSalesNewToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+	 */
+	longTermSalesNewToBrandRepeatPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+	 */
+	mainImdbAdClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+	 */
+	mainImdbAdImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+	 */
+	managedServiceFees: number | null;
+	/**
+	 * Marketplace id of the store the row belongs to.
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+	 */
+	measurableImpressions: number | null;
+	/**
+	 * Seller or vendor id of the store the row belongs to.
+	 */
+	merchantId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+	 */
+	midpointAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+	 */
+	midpointVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+	 */
+	multiTouchPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+	 */
+	multiTouchPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+	 */
+	multiTouchPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+	 */
+	multiTouchPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+	 */
+	multiTouchPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+	 */
+	multiTouchPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+	 */
+	multiTouchPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+	 */
+	multiTouchPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+	 */
+	multiTouchPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+	 */
+	multiTouchSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+	 */
+	multiTouchSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+	 */
+	multiTouchSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+	 */
+	multiTouchSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+	 */
+	multiTouchSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+	 */
+	multiTouchSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+	 */
+	multiTouchSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+	 */
+	multiTouchSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+	 */
+	multiTouchSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+	 */
+	multiTouchUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+	 */
+	multiTouchUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+	 */
+	multiTouchUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+	 */
+	multiTouchUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+	 */
+	multiTouchUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+	 */
+	multiTouchUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+	 */
+	multiTouchUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+	 */
+	multiTouchUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+	 */
+	multiTouchUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+	 */
+	mutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+	 */
+	mutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+	 */
+	newToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+	 */
+	newToBrandAddToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+	 */
+	newToBrandAddToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+	 */
+	newToBrandAddToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+	 */
+	newToBrandAddToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+	 */
+	newToBrandAddToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+	 */
+	newToBrandAddToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+	 */
+	newToBrandAddToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+	 */
+	newToBrandAddToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+	 */
+	newToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+	 */
+	newToBrandDetailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+	 */
+	newToBrandDetailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+	 */
+	newToBrandDetailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+	 */
+	newToBrandDetailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+	 */
+	newToBrandDetailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+	 */
+	newToBrandDetailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+	 */
+	newToBrandDetailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+	 */
+	newToBrandDetailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+	 */
+	newToBrandPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+	 */
+	newToBrandPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+	 */
+	newToBrandPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+	 */
+	newToBrandPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+	 */
+	newToBrandPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+	 */
+	newToBrandPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+	 */
+	newToBrandPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+	 */
+	newToBrandPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+	 */
+	newToBrandPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+	 */
+	newToBrandSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+	 */
+	newToBrandSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+	 */
+	newToBrandSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+	 */
+	newToBrandSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+	 */
+	newToBrandSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+	 */
+	newToBrandSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+	 */
+	newToBrandSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+	 */
+	newToBrandSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+	 */
+	newToBrandSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+	 */
+	newToBrandUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+	 */
+	newToBrandUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+	 */
+	newToBrandUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+	 */
+	newToBrandUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+	 */
+	newToBrandUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+	 */
+	newToBrandUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+	 */
+	newToBrandUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+	 */
+	newToBrandUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+	 */
+	newToBrandUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+	 */
+	notificationClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+	 */
+	notificationOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+	 */
+	offAmazonAddToShoppingCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+	 */
+	offAmazonAddToShoppingCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+	 */
+	offAmazonAddToShoppingCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+	 */
+	offAmazonAddToShoppingCartValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+	 */
+	offAmazonApplications: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+	 */
+	offAmazonApplicationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+	 */
+	offAmazonApplicationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+	 */
+	offAmazonApplicationsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+	 */
+	offAmazonCheckouts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+	 */
+	offAmazonCheckoutsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+	 */
+	offAmazonCheckoutsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+	 */
+	offAmazonCheckoutsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+	 */
+	offAmazonContacts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+	 */
+	offAmazonContactsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+	 */
+	offAmazonContactsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+	 */
+	offAmazonContactsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+	 */
+	offAmazonConversions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+	 */
+	offAmazonConversionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+	 */
+	offAmazonConversionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+	 */
+	offAmazonInstalls: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+	 */
+	offAmazonInstallsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+	 */
+	offAmazonInstallsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+	 */
+	offAmazonInstallsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+	 */
+	offAmazonLeads: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+	 */
+	offAmazonLeadsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+	 */
+	offAmazonLeadsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+	 */
+	offAmazonLeadsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+	 */
+	offAmazonOther: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+	 */
+	offAmazonOtherFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+	 */
+	offAmazonOtherFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+	 */
+	offAmazonOtherValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+	 */
+	offAmazonPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+	 */
+	offAmazonPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+	 */
+	offAmazonPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+	 */
+	offAmazonPageViewsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+	 */
+	offAmazonPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+	 */
+	offAmazonPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+	 */
+	offAmazonPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+	 */
+	offAmazonSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+	 */
+	offAmazonSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+	 */
+	offAmazonSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+	 */
+	offAmazonSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+	 */
+	offAmazonSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+	 */
+	offAmazonSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+	 */
+	offAmazonSearchesValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+	 */
+	offAmazonSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+	 */
+	offAmazonSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+	 */
+	offAmazonSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+	 */
+	offAmazonSignUpsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+	 */
+	offAmazonSubscribe: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+	 */
+	offAmazonSubscribeFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+	 */
+	offAmazonSubscribeFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+	 */
+	offAmazonSubscribeValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+	 */
+	offAmazonUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+	 */
+	offAmazonUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+	 */
+	offAmazonUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+	 */
+	omnichannelMetricFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+	 */
+	paidAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+	 */
+	paidAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+	 */
+	paidAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+	 */
+	paidSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+	 */
+	paidSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+	 */
+	paidSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+	 */
+	pausesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+	 */
+	pausesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field placementClassification.value.
+	 */
+	placementClassification: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+	 */
+	playsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+	 */
+	productReviewPageVisits: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+	 */
+	productReviewPageVisitsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+	 */
+	productReviewPageVisitsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+	 */
+	productReviewPageVisitsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+	 */
+	productReviewPageVisitsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+	 */
+	productReviewPageVisitsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+	 */
+	productReviewPageVisitsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+	 */
+	productReviewPageVisitsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+	 */
+	productReviewPageVisitsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+	 */
+	progressAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+	 */
+	purchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+	 */
+	purchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+	 */
+	purchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+	 */
+	purchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+	 */
+	purchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+	 */
+	purchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+	 */
+	purchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+	 */
+	purchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+	 */
+	purchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+	 */
+	rentals: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+	 */
+	rentalsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+	 */
+	rentalsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+	 */
+	replaysVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+	 */
+	resumesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+	 */
+	resumesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+	 */
+	rewardCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+	 */
+	rewardGrants: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+	 */
+	rewindsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.sales.
+	 */
+	sales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+	 */
+	salesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+	 */
+	salesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+	 */
+	salesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+	 */
+	salesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+	 */
+	salesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+	 */
+	salesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+	 */
+	salesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+	 */
+	salesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+	 */
+	skipsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+	 */
+	skipsBackVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+	 */
+	skipsForwardVideoAd: number | null;
+	/**
+	 * Where the row's metrics come from: ms2 for Amazon Marketing Stream v2 (amzms_adsPerformance_v1). sap is reserved for the daily Ads API search-asin-placement report, in the campaign and store day tables only.
+	 */
+	source: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+	 */
+	startsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+	 */
+	startsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+	 */
+	subscribeAndSaveSubscriptions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+	 */
+	subscribeAndSaveSubscriptionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+	 */
+	subscribeAndSaveSubscriptionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+	 */
+	subscribeAndSaveSubscriptionsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+	 */
+	subscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+	 */
+	subscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+	 */
+	subscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+	 */
+	supplyCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+	 */
+	thirdPartyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+	 */
+	thirdPartyFeesCm360: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+	 */
+	thirdPartyFeesCm360Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+	 */
+	thirdPartyFeesComscore: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+	 */
+	thirdPartyFeesComscoreAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+	 */
+	thirdPartyFeesCpm1: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+	 */
+	thirdPartyFeesCpm1Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+	 */
+	thirdPartyFeesCpm2: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+	 */
+	thirdPartyFeesCpm2Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+	 */
+	thirdPartyFeesCpm3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+	 */
+	thirdPartyFeesCpm3Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+	 */
+	thirdPartyFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+	 */
+	thirdPartyFeesDoubleVerifyAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+	 */
+	thirdPartyFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+	 */
+	thirdPartyFeesIasAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+	 */
+	thirdPartyPrebidFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+	 */
+	thirdPartyPrebidFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+	 */
+	thirdPartyPrebidFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+	 */
+	thirdPartyPrebidFeesNewsGuard: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+	 */
+	thirdPartyPrebidFeesOracleDataCloud: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+	 */
+	thirdPartyPrebidFeesPeer39: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+	 */
+	thirdPartyPrebidFeesPixalate: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+	 */
+	thirdPartyPrebidFeesScope3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+	 */
+	thirdQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+	 */
+	thirdQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+	 */
+	totalCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+	 */
+	totalFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+	 */
+	trailerPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+	 */
+	trailerPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+	 */
+	trailerPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+	 */
+	unitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+	 */
+	unitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+	 */
+	unitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+	 */
+	unitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+	 */
+	unitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+	 */
+	unitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+	 */
+	unitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+	 */
+	unitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+	 */
+	unitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+	 */
+	unmutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+	 */
+	unmutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+	 */
+	videoStreamPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+	 */
+	videoStreamPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+	 */
+	videoStreamPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.
+	 */
+	viewableImpressions: number | null;
+}
+
+/**
+ * Amazon Marketing Stream ads performance (ads-performance-v1) summed per
+ * store, local date, local hour, ad product, campaign and placement
+ * classification, in the store's time zone (the marketplace's): rows Amazon
+ * delivers in another time zone are moved to the store's date and hour.
+ * Deleted rows are left out; metrics whose sum is zero are NULL.
+ * placementClassification is an empty string ('') when Amazon sent no
+ * placement, so the sums over placementClassification are the campaign's
+ * totals. Rows with no ad product or campaign are left out.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzagg_adsPerformance__campaignPlacementHour {
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+	 */
+	"5secondViewsVideoAd": number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+	 */
+	addToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+	 */
+	addToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+	 */
+	addToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+	 */
+	addToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+	 */
+	addToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+	 */
+	addToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+	 */
+	addToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+	 */
+	addToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+	 */
+	addToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+	 */
+	addToList: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+	 */
+	addToListFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+	 */
+	addToListFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+	 */
+	addToListFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+	 */
+	addToListFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+	 */
+	addToListFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+	 */
+	addToListFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+	 */
+	addToListHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+	 */
+	addToListPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+	 */
+	addToWatchlist: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+	 */
+	addToWatchlistFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+	 */
+	addToWatchlistFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+	 */
+	adProduct: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+	 */
+	agencyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+	 */
+	alexaSkillEnable: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+	 */
+	alexaSkillEnableFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+	 */
+	alexaSkillEnableFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+	 */
+	alexaSkillInvocations: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+	 */
+	alexaSkillInvocationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+	 */
+	alexaSkillInvocationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+	 */
+	amazonAudienceFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+	 */
+	amazonConsoleFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+	 */
+	appstoreFirstOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+	 */
+	appstoreFirstOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+	 */
+	appstoreFirstOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+	 */
+	appstoreFirstSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+	 */
+	appstoreFirstSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+	 */
+	appstoreFirstSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+	 */
+	appstoreOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+	 */
+	appstoreOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+	 */
+	appstoreOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+	 */
+	appstoreRepeatOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+	 */
+	appstoreRepeatOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+	 */
+	appstoreRepeatOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+	 */
+	appstoreRepeatSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+	 */
+	appstoreRepeatSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+	 */
+	appstoreRepeatSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+	 */
+	appstoreUsageHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+	 */
+	appstoreUsageHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+	 */
+	appstoreUsageHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+	 */
+	appSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+	 */
+	appSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+	 */
+	appSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+	 */
+	brandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+	 */
+	brandedSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+	 */
+	brandedSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+	 */
+	brandStorePageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+	 */
+	brandStorePageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+	 */
+	brandStorePageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field campaign.id.
+	 */
+	campaignId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+	 */
+	clicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+	 */
+	combinedPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+	 */
+	combinedPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+	 */
+	combinedPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+	 */
+	combinedSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+	 */
+	combinedSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+	 */
+	combinedUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+	 */
+	combinedUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+	 */
+	completeListensAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+	 */
+	completeViewsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+	 */
+	customFeeBundle: number | null;
+	/**
+	 * Local date in the store's time zone (the marketplace's).
+	 */
+	date: PlainDateColumn;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+	 */
+	demandSideFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+	 */
+	detailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+	 */
+	detailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+	 */
+	detailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+	 */
+	detailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+	 */
+	detailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+	 */
+	detailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+	 */
+	detailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+	 */
+	detailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+	 */
+	detailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+	 */
+	downloadedVideoPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+	 */
+	downloadedVideoPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+	 */
+	downloadedVideoPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+	 */
+	estimatedKindleUnlimitedRoyalties: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+	 */
+	firstQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+	 */
+	firstQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+	 */
+	freeTrialAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+	 */
+	freeTrialAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+	 */
+	freeTrialSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+	 */
+	freeTrialSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+	 */
+	grossClicks: number | null;
+	/**
+	 * Local hour (0 to 23) in the store's time zone (the marketplace's).
+	 */
+	hour: number;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+	 */
+	impressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+	 */
+	impressionsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+	 */
+	impressionsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+	 */
+	interactiveImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+	 */
+	invalidClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+	 */
+	invalidImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+	 */
+	kindleEditionNormalizedPagesRead: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+	 */
+	kindleEditionNormalizedPagesReadFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+	 */
+	kindleEditionNormalizedPagesReadFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+	 */
+	kindleEditionNormalizedPagesReadHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+	 */
+	kindleEditionNormalizedPagesReadPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+	 */
+	kindleUnlimitedQualifiedBorrows: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+	 */
+	longTermSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+	 */
+	longTermSalesNewToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+	 */
+	longTermSalesNewToBrandBrandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+	 */
+	longTermSalesNewToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+	 */
+	longTermSalesNewToBrandRepeatPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+	 */
+	mainImdbAdClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+	 */
+	mainImdbAdImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+	 */
+	managedServiceFees: number | null;
+	/**
+	 * Marketplace id of the store the row belongs to.
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+	 */
+	measurableImpressions: number | null;
+	/**
+	 * Seller or vendor id of the store the row belongs to.
+	 */
+	merchantId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+	 */
+	midpointAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+	 */
+	midpointVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+	 */
+	multiTouchPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+	 */
+	multiTouchPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+	 */
+	multiTouchPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+	 */
+	multiTouchPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+	 */
+	multiTouchPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+	 */
+	multiTouchPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+	 */
+	multiTouchPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+	 */
+	multiTouchPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+	 */
+	multiTouchPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+	 */
+	multiTouchSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+	 */
+	multiTouchSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+	 */
+	multiTouchSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+	 */
+	multiTouchSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+	 */
+	multiTouchSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+	 */
+	multiTouchSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+	 */
+	multiTouchSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+	 */
+	multiTouchSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+	 */
+	multiTouchSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+	 */
+	multiTouchUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+	 */
+	multiTouchUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+	 */
+	multiTouchUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+	 */
+	multiTouchUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+	 */
+	multiTouchUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+	 */
+	multiTouchUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+	 */
+	multiTouchUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+	 */
+	multiTouchUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+	 */
+	multiTouchUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+	 */
+	mutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+	 */
+	mutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+	 */
+	newToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+	 */
+	newToBrandAddToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+	 */
+	newToBrandAddToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+	 */
+	newToBrandAddToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+	 */
+	newToBrandAddToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+	 */
+	newToBrandAddToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+	 */
+	newToBrandAddToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+	 */
+	newToBrandAddToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+	 */
+	newToBrandAddToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+	 */
+	newToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+	 */
+	newToBrandDetailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+	 */
+	newToBrandDetailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+	 */
+	newToBrandDetailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+	 */
+	newToBrandDetailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+	 */
+	newToBrandDetailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+	 */
+	newToBrandDetailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+	 */
+	newToBrandDetailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+	 */
+	newToBrandDetailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+	 */
+	newToBrandPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+	 */
+	newToBrandPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+	 */
+	newToBrandPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+	 */
+	newToBrandPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+	 */
+	newToBrandPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+	 */
+	newToBrandPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+	 */
+	newToBrandPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+	 */
+	newToBrandPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+	 */
+	newToBrandPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+	 */
+	newToBrandSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+	 */
+	newToBrandSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+	 */
+	newToBrandSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+	 */
+	newToBrandSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+	 */
+	newToBrandSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+	 */
+	newToBrandSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+	 */
+	newToBrandSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+	 */
+	newToBrandSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+	 */
+	newToBrandSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+	 */
+	newToBrandUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+	 */
+	newToBrandUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+	 */
+	newToBrandUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+	 */
+	newToBrandUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+	 */
+	newToBrandUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+	 */
+	newToBrandUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+	 */
+	newToBrandUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+	 */
+	newToBrandUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+	 */
+	newToBrandUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+	 */
+	notificationClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+	 */
+	notificationOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+	 */
+	offAmazonAddToShoppingCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+	 */
+	offAmazonAddToShoppingCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+	 */
+	offAmazonAddToShoppingCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+	 */
+	offAmazonAddToShoppingCartValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+	 */
+	offAmazonApplications: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+	 */
+	offAmazonApplicationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+	 */
+	offAmazonApplicationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+	 */
+	offAmazonApplicationsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+	 */
+	offAmazonCheckouts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+	 */
+	offAmazonCheckoutsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+	 */
+	offAmazonCheckoutsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+	 */
+	offAmazonCheckoutsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+	 */
+	offAmazonContacts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+	 */
+	offAmazonContactsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+	 */
+	offAmazonContactsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+	 */
+	offAmazonContactsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+	 */
+	offAmazonConversions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+	 */
+	offAmazonConversionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+	 */
+	offAmazonConversionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+	 */
+	offAmazonInstalls: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+	 */
+	offAmazonInstallsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+	 */
+	offAmazonInstallsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+	 */
+	offAmazonInstallsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+	 */
+	offAmazonLeads: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+	 */
+	offAmazonLeadsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+	 */
+	offAmazonLeadsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+	 */
+	offAmazonLeadsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+	 */
+	offAmazonOther: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+	 */
+	offAmazonOtherFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+	 */
+	offAmazonOtherFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+	 */
+	offAmazonOtherValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+	 */
+	offAmazonPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+	 */
+	offAmazonPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+	 */
+	offAmazonPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+	 */
+	offAmazonPageViewsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+	 */
+	offAmazonPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+	 */
+	offAmazonPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+	 */
+	offAmazonPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+	 */
+	offAmazonSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+	 */
+	offAmazonSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+	 */
+	offAmazonSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+	 */
+	offAmazonSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+	 */
+	offAmazonSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+	 */
+	offAmazonSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+	 */
+	offAmazonSearchesValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+	 */
+	offAmazonSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+	 */
+	offAmazonSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+	 */
+	offAmazonSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+	 */
+	offAmazonSignUpsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+	 */
+	offAmazonSubscribe: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+	 */
+	offAmazonSubscribeFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+	 */
+	offAmazonSubscribeFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+	 */
+	offAmazonSubscribeValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+	 */
+	offAmazonUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+	 */
+	offAmazonUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+	 */
+	offAmazonUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+	 */
+	omnichannelMetricFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+	 */
+	paidAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+	 */
+	paidAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+	 */
+	paidAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+	 */
+	paidSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+	 */
+	paidSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+	 */
+	paidSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+	 */
+	pausesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+	 */
+	pausesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field placementClassification.value.
+	 */
+	placementClassification: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+	 */
+	playsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+	 */
+	productReviewPageVisits: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+	 */
+	productReviewPageVisitsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+	 */
+	productReviewPageVisitsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+	 */
+	productReviewPageVisitsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+	 */
+	productReviewPageVisitsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+	 */
+	productReviewPageVisitsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+	 */
+	productReviewPageVisitsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+	 */
+	productReviewPageVisitsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+	 */
+	productReviewPageVisitsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+	 */
+	progressAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+	 */
+	purchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+	 */
+	purchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+	 */
+	purchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+	 */
+	purchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+	 */
+	purchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+	 */
+	purchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+	 */
+	purchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+	 */
+	purchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+	 */
+	purchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+	 */
+	rentals: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+	 */
+	rentalsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+	 */
+	rentalsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+	 */
+	replaysVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+	 */
+	resumesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+	 */
+	resumesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+	 */
+	rewardCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+	 */
+	rewardGrants: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+	 */
+	rewindsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.sales.
+	 */
+	sales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+	 */
+	salesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+	 */
+	salesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+	 */
+	salesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+	 */
+	salesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+	 */
+	salesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+	 */
+	salesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+	 */
+	salesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+	 */
+	salesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+	 */
+	skipsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+	 */
+	skipsBackVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+	 */
+	skipsForwardVideoAd: number | null;
+	/**
+	 * Where the row's metrics come from: ms2 for Amazon Marketing Stream v2 (amzms_adsPerformance_v1). sap is reserved for the daily Ads API search-asin-placement report, in the campaign and store day tables only.
+	 */
+	source: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+	 */
+	startsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+	 */
+	startsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+	 */
+	subscribeAndSaveSubscriptions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+	 */
+	subscribeAndSaveSubscriptionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+	 */
+	subscribeAndSaveSubscriptionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+	 */
+	subscribeAndSaveSubscriptionsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+	 */
+	subscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+	 */
+	subscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+	 */
+	subscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+	 */
+	supplyCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+	 */
+	thirdPartyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+	 */
+	thirdPartyFeesCm360: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+	 */
+	thirdPartyFeesCm360Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+	 */
+	thirdPartyFeesComscore: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+	 */
+	thirdPartyFeesComscoreAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+	 */
+	thirdPartyFeesCpm1: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+	 */
+	thirdPartyFeesCpm1Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+	 */
+	thirdPartyFeesCpm2: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+	 */
+	thirdPartyFeesCpm2Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+	 */
+	thirdPartyFeesCpm3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+	 */
+	thirdPartyFeesCpm3Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+	 */
+	thirdPartyFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+	 */
+	thirdPartyFeesDoubleVerifyAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+	 */
+	thirdPartyFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+	 */
+	thirdPartyFeesIasAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+	 */
+	thirdPartyPrebidFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+	 */
+	thirdPartyPrebidFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+	 */
+	thirdPartyPrebidFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+	 */
+	thirdPartyPrebidFeesNewsGuard: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+	 */
+	thirdPartyPrebidFeesOracleDataCloud: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+	 */
+	thirdPartyPrebidFeesPeer39: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+	 */
+	thirdPartyPrebidFeesPixalate: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+	 */
+	thirdPartyPrebidFeesScope3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+	 */
+	thirdQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+	 */
+	thirdQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+	 */
+	totalCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+	 */
+	totalFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+	 */
+	trailerPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+	 */
+	trailerPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+	 */
+	trailerPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+	 */
+	unitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+	 */
+	unitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+	 */
+	unitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+	 */
+	unitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+	 */
+	unitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+	 */
+	unitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+	 */
+	unitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+	 */
+	unitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+	 */
+	unitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+	 */
+	unmutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+	 */
+	unmutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+	 */
+	videoStreamPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+	 */
+	videoStreamPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+	 */
+	videoStreamPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.
+	 */
+	viewableImpressions: number | null;
+}
+
+/**
+ * Amazon Marketing Stream ads performance (ads-performance-v1) by day:
+ * amzms_adsPerformance_v1 summed over the hours of each date, one row per
+ * store, local date and dimension combination (dimKey), with every dimension
+ * column. date is the row's own local date in timeZone, not converted to the
+ * store's time zone. Deleted rows are left out; metrics whose sum is zero are
+ * NULL.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzagg_adsPerformance__detailDay {
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+	 */
+	"5secondViewsVideoAd": number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adBreakPosition.value.
+	 */
+	adBreakPosition: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+	 */
+	addToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+	 */
+	addToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+	 */
+	addToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+	 */
+	addToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+	 */
+	addToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+	 */
+	addToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+	 */
+	addToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+	 */
+	addToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+	 */
+	addToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+	 */
+	addToList: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+	 */
+	addToListFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+	 */
+	addToListFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+	 */
+	addToListFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+	 */
+	addToListFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+	 */
+	addToListFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+	 */
+	addToListFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+	 */
+	addToListHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+	 */
+	addToListPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+	 */
+	addToWatchlist: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+	 */
+	addToWatchlistFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+	 */
+	addToWatchlistFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adGroup.id.
+	 */
+	adGroupId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adGroupTarget.id.
+	 */
+	adGroupTargetId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field ad.id.
+	 */
+	adId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+	 */
+	adProduct: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertisedProduct.id.
+	 */
+	advertisedProductId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertisedProductMarketplace.value.
+	 */
+	advertisedProductMarketplace: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertisedProductSku.value.
+	 */
+	advertisedProductSku: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertiserAccountAlternateDspAdvertiserId.value.
+	 */
+	advertiserAccountAlternateDspAdvertiserId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+	 */
+	agencyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+	 */
+	alexaSkillEnable: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+	 */
+	alexaSkillEnableFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+	 */
+	alexaSkillEnableFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+	 */
+	alexaSkillInvocations: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+	 */
+	alexaSkillInvocationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+	 */
+	alexaSkillInvocationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+	 */
+	amazonAudienceFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+	 */
+	amazonConsoleFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+	 */
+	appstoreFirstOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+	 */
+	appstoreFirstOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+	 */
+	appstoreFirstOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+	 */
+	appstoreFirstSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+	 */
+	appstoreFirstSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+	 */
+	appstoreFirstSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+	 */
+	appstoreOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+	 */
+	appstoreOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+	 */
+	appstoreOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+	 */
+	appstoreRepeatOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+	 */
+	appstoreRepeatOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+	 */
+	appstoreRepeatOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+	 */
+	appstoreRepeatSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+	 */
+	appstoreRepeatSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+	 */
+	appstoreRepeatSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+	 */
+	appstoreUsageHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+	 */
+	appstoreUsageHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+	 */
+	appstoreUsageHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+	 */
+	appSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+	 */
+	appSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+	 */
+	appSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+	 */
+	brandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+	 */
+	brandedSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+	 */
+	brandedSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+	 */
+	brandStorePageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+	 */
+	brandStorePageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+	 */
+	brandStorePageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field browserName.value.
+	 */
+	browserName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field browserVersion.value.
+	 */
+	browserVersion: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field budgetCurrency.value.
+	 */
+	budgetCurrency: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field campaign.id.
+	 */
+	campaignId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field city.name.
+	 */
+	cityName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+	 */
+	clicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+	 */
+	combinedPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+	 */
+	combinedPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+	 */
+	combinedPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+	 */
+	combinedSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+	 */
+	combinedSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+	 */
+	combinedUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+	 */
+	combinedUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+	 */
+	completeListensAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+	 */
+	completeViewsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentCreator.name.
+	 */
+	contentCreatorName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentGenre.value.
+	 */
+	contentGenre: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentRating.value.
+	 */
+	contentRating: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentTitle.value.
+	 */
+	contentTitle: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentType.value.
+	 */
+	contentType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSourceAttributionType.value.
+	 */
+	conversionSourceAttributionType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSourceEnvironment.value.
+	 */
+	conversionSourceEnvironment: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSource.name.
+	 */
+	conversionSourceName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSource.owner.
+	 */
+	conversionSourceOwner: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSource.scaled.
+	 */
+	conversionSourceScaled: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field country.code.
+	 */
+	countryCode: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field country.name.
+	 */
+	countryName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+	 */
+	customFeeBundle: number | null;
+	/**
+	 * Local date of the row in its timeZone, as Amazon delivers it (date.value).
+	 */
+	date: PlainDateColumn;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field deal.id.
+	 */
+	dealId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+	 */
+	demandSideFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+	 */
+	detailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+	 */
+	detailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+	 */
+	detailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+	 */
+	detailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+	 */
+	detailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+	 */
+	detailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+	 */
+	detailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+	 */
+	detailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+	 */
+	detailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field deviceType.value.
+	 */
+	deviceType: string | null;
+	/**
+	 * The row's dimension combination as a UUID: the first 16 bytes of SHA-256 over the JSON array of [column name, value] pairs of every non-null dimension, under Amazon's column names, sorted by name. Date, hour, the stream subscription and dataset ids, the advertiser account id and the profile id are not in it.
+	 */
+	dimKey: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field dma.id.
+	 */
+	dmaId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field dma.name.
+	 */
+	dmaName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+	 */
+	downloadedVideoPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+	 */
+	downloadedVideoPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+	 */
+	downloadedVideoPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field environment.value.
+	 */
+	environment: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+	 */
+	estimatedKindleUnlimitedRoyalties: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+	 */
+	firstQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+	 */
+	firstQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field flight.id.
+	 */
+	flightId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+	 */
+	freeTrialAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+	 */
+	freeTrialAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+	 */
+	freeTrialSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+	 */
+	freeTrialSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+	 */
+	grossClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+	 */
+	impressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+	 */
+	impressionsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+	 */
+	impressionsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field insertionOrder.id.
+	 */
+	insertionOrderId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+	 */
+	interactiveImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+	 */
+	invalidClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+	 */
+	invalidImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+	 */
+	kindleEditionNormalizedPagesRead: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+	 */
+	kindleEditionNormalizedPagesReadFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+	 */
+	kindleEditionNormalizedPagesReadFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+	 */
+	kindleEditionNormalizedPagesReadHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+	 */
+	kindleEditionNormalizedPagesReadPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+	 */
+	kindleUnlimitedQualifiedBorrows: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventAdBreak.order.
+	 */
+	liveEventAdBreakOrder: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventAdSlot.order.
+	 */
+	liveEventAdSlotOrder: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventAdSlot.type.
+	 */
+	liveEventAdSlotType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEvent.id.
+	 */
+	liveEventId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventInventoryType.value.
+	 */
+	liveEventInventoryType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEvent.name.
+	 */
+	liveEventName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventProperty.value.
+	 */
+	liveEventProperty: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+	 */
+	longTermSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+	 */
+	longTermSalesNewToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+	 */
+	longTermSalesNewToBrandBrandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+	 */
+	longTermSalesNewToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+	 */
+	longTermSalesNewToBrandRepeatPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+	 */
+	mainImdbAdClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+	 */
+	mainImdbAdImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+	 */
+	managedServiceFees: number | null;
+	/**
+	 * Marketplace id of the store the row belongs to.
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field matchedTarget.value.
+	 */
+	matchedTarget: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+	 */
+	measurableImpressions: number | null;
+	/**
+	 * Seller or vendor id of the store the row belongs to.
+	 */
+	merchantId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+	 */
+	midpointAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+	 */
+	midpointVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+	 */
+	multiTouchPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+	 */
+	multiTouchPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+	 */
+	multiTouchPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+	 */
+	multiTouchPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+	 */
+	multiTouchPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+	 */
+	multiTouchPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+	 */
+	multiTouchPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+	 */
+	multiTouchPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+	 */
+	multiTouchPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+	 */
+	multiTouchSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+	 */
+	multiTouchSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+	 */
+	multiTouchSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+	 */
+	multiTouchSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+	 */
+	multiTouchSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+	 */
+	multiTouchSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+	 */
+	multiTouchSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+	 */
+	multiTouchSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+	 */
+	multiTouchSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+	 */
+	multiTouchUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+	 */
+	multiTouchUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+	 */
+	multiTouchUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+	 */
+	multiTouchUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+	 */
+	multiTouchUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+	 */
+	multiTouchUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+	 */
+	multiTouchUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+	 */
+	multiTouchUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+	 */
+	multiTouchUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+	 */
+	mutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+	 */
+	mutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+	 */
+	newToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+	 */
+	newToBrandAddToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+	 */
+	newToBrandAddToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+	 */
+	newToBrandAddToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+	 */
+	newToBrandAddToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+	 */
+	newToBrandAddToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+	 */
+	newToBrandAddToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+	 */
+	newToBrandAddToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+	 */
+	newToBrandAddToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+	 */
+	newToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+	 */
+	newToBrandDetailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+	 */
+	newToBrandDetailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+	 */
+	newToBrandDetailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+	 */
+	newToBrandDetailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+	 */
+	newToBrandDetailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+	 */
+	newToBrandDetailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+	 */
+	newToBrandDetailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+	 */
+	newToBrandDetailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+	 */
+	newToBrandPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+	 */
+	newToBrandPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+	 */
+	newToBrandPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+	 */
+	newToBrandPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+	 */
+	newToBrandPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+	 */
+	newToBrandPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+	 */
+	newToBrandPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+	 */
+	newToBrandPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+	 */
+	newToBrandPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+	 */
+	newToBrandSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+	 */
+	newToBrandSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+	 */
+	newToBrandSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+	 */
+	newToBrandSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+	 */
+	newToBrandSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+	 */
+	newToBrandSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+	 */
+	newToBrandSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+	 */
+	newToBrandSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+	 */
+	newToBrandSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+	 */
+	newToBrandUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+	 */
+	newToBrandUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+	 */
+	newToBrandUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+	 */
+	newToBrandUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+	 */
+	newToBrandUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+	 */
+	newToBrandUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+	 */
+	newToBrandUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+	 */
+	newToBrandUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+	 */
+	newToBrandUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+	 */
+	notificationClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+	 */
+	notificationOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+	 */
+	offAmazonAddToShoppingCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+	 */
+	offAmazonAddToShoppingCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+	 */
+	offAmazonAddToShoppingCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+	 */
+	offAmazonAddToShoppingCartValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+	 */
+	offAmazonApplications: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+	 */
+	offAmazonApplicationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+	 */
+	offAmazonApplicationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+	 */
+	offAmazonApplicationsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+	 */
+	offAmazonCheckouts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+	 */
+	offAmazonCheckoutsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+	 */
+	offAmazonCheckoutsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+	 */
+	offAmazonCheckoutsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+	 */
+	offAmazonContacts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+	 */
+	offAmazonContactsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+	 */
+	offAmazonContactsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+	 */
+	offAmazonContactsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+	 */
+	offAmazonConversions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+	 */
+	offAmazonConversionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+	 */
+	offAmazonConversionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+	 */
+	offAmazonInstalls: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+	 */
+	offAmazonInstallsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+	 */
+	offAmazonInstallsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+	 */
+	offAmazonInstallsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+	 */
+	offAmazonLeads: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+	 */
+	offAmazonLeadsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+	 */
+	offAmazonLeadsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+	 */
+	offAmazonLeadsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+	 */
+	offAmazonOther: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+	 */
+	offAmazonOtherFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+	 */
+	offAmazonOtherFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+	 */
+	offAmazonOtherValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+	 */
+	offAmazonPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+	 */
+	offAmazonPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+	 */
+	offAmazonPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+	 */
+	offAmazonPageViewsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+	 */
+	offAmazonPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+	 */
+	offAmazonPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+	 */
+	offAmazonPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+	 */
+	offAmazonSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+	 */
+	offAmazonSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+	 */
+	offAmazonSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+	 */
+	offAmazonSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+	 */
+	offAmazonSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+	 */
+	offAmazonSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+	 */
+	offAmazonSearchesValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+	 */
+	offAmazonSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+	 */
+	offAmazonSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+	 */
+	offAmazonSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+	 */
+	offAmazonSignUpsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+	 */
+	offAmazonSubscribe: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+	 */
+	offAmazonSubscribeFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+	 */
+	offAmazonSubscribeFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+	 */
+	offAmazonSubscribeValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+	 */
+	offAmazonUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+	 */
+	offAmazonUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+	 */
+	offAmazonUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+	 */
+	omnichannelMetricFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field operatingSystem.value.
+	 */
+	operatingSystem: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+	 */
+	paidAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+	 */
+	paidAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+	 */
+	paidAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+	 */
+	paidSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+	 */
+	paidSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+	 */
+	paidSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+	 */
+	pausesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+	 */
+	pausesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field placementClassification.value.
+	 */
+	placementClassification: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field placement.name.
+	 */
+	placementName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field placementSize.value.
+	 */
+	placementSize: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+	 */
+	playsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field postalCode.value.
+	 */
+	postalCode: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+	 */
+	productReviewPageVisits: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+	 */
+	productReviewPageVisitsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+	 */
+	productReviewPageVisitsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+	 */
+	productReviewPageVisitsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+	 */
+	productReviewPageVisitsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+	 */
+	productReviewPageVisitsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+	 */
+	productReviewPageVisitsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+	 */
+	productReviewPageVisitsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+	 */
+	productReviewPageVisitsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+	 */
+	progressAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+	 */
+	purchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+	 */
+	purchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+	 */
+	purchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+	 */
+	purchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+	 */
+	purchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+	 */
+	purchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+	 */
+	purchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+	 */
+	purchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+	 */
+	purchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field region.name.
+	 */
+	regionName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+	 */
+	rentals: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+	 */
+	rentalsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+	 */
+	rentalsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+	 */
+	replaysVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+	 */
+	resumesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+	 */
+	resumesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+	 */
+	rewardCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+	 */
+	rewardGrants: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+	 */
+	rewindsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.sales.
+	 */
+	sales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+	 */
+	salesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+	 */
+	salesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+	 */
+	salesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+	 */
+	salesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+	 */
+	salesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+	 */
+	salesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+	 */
+	salesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+	 */
+	salesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field searchTerm.value.
+	 */
+	searchTerm: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field siteApp.value.
+	 */
+	siteApp: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+	 */
+	skipsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+	 */
+	skipsBackVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+	 */
+	skipsForwardVideoAd: number | null;
+	/**
+	 * Where the row's metrics come from: ms2 for Amazon Marketing Stream v2 (amzms_adsPerformance_v1). sap is reserved for the daily Ads API search-asin-placement report, in the campaign and store day tables only.
+	 */
+	source: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+	 */
+	startsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+	 */
+	startsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+	 */
+	subscribeAndSaveSubscriptions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+	 */
+	subscribeAndSaveSubscriptionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+	 */
+	subscribeAndSaveSubscriptionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+	 */
+	subscribeAndSaveSubscriptionsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+	 */
+	subscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+	 */
+	subscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+	 */
+	subscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+	 */
+	supplyCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field supplySource.name.
+	 */
+	supplySourceName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+	 */
+	thirdPartyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+	 */
+	thirdPartyFeesCm360: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+	 */
+	thirdPartyFeesCm360Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+	 */
+	thirdPartyFeesComscore: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+	 */
+	thirdPartyFeesComscoreAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+	 */
+	thirdPartyFeesCpm1: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+	 */
+	thirdPartyFeesCpm1Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+	 */
+	thirdPartyFeesCpm2: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+	 */
+	thirdPartyFeesCpm2Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+	 */
+	thirdPartyFeesCpm3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+	 */
+	thirdPartyFeesCpm3Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+	 */
+	thirdPartyFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+	 */
+	thirdPartyFeesDoubleVerifyAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+	 */
+	thirdPartyFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+	 */
+	thirdPartyFeesIasAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+	 */
+	thirdPartyPrebidFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+	 */
+	thirdPartyPrebidFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+	 */
+	thirdPartyPrebidFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+	 */
+	thirdPartyPrebidFeesNewsGuard: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+	 */
+	thirdPartyPrebidFeesOracleDataCloud: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+	 */
+	thirdPartyPrebidFeesPeer39: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+	 */
+	thirdPartyPrebidFeesPixalate: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+	 */
+	thirdPartyPrebidFeesScope3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+	 */
+	thirdQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+	 */
+	thirdQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field timeZone.value.
+	 */
+	timeZone: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+	 */
+	totalCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+	 */
+	totalFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+	 */
+	trailerPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+	 */
+	trailerPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+	 */
+	trailerPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+	 */
+	unitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+	 */
+	unitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+	 */
+	unitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+	 */
+	unitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+	 */
+	unitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+	 */
+	unitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+	 */
+	unitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+	 */
+	unitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+	 */
+	unitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+	 */
+	unmutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+	 */
+	unmutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field videoPlacementType.value.
+	 */
+	videoPlacementType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field videoPlayerSize.value.
+	 */
+	videoPlayerSize: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+	 */
+	videoStreamPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+	 */
+	videoStreamPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+	 */
+	videoStreamPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.
+	 */
+	viewableImpressions: number | null;
+}
+
+/**
+ * Amazon Marketing Stream ads performance (ads-performance-v1) summed per
+ * store, local date and ad product, in the store's time zone (the
+ * marketplace's): rows Amazon delivers in another time zone are moved to the
+ * store's date. Deleted rows are left out; metrics whose sum is zero are NULL.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzagg_adsPerformance__storeDay {
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+	 */
+	"5secondViewsVideoAd": number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+	 */
+	addToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+	 */
+	addToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+	 */
+	addToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+	 */
+	addToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+	 */
+	addToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+	 */
+	addToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+	 */
+	addToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+	 */
+	addToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+	 */
+	addToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+	 */
+	addToList: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+	 */
+	addToListFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+	 */
+	addToListFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+	 */
+	addToListFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+	 */
+	addToListFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+	 */
+	addToListFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+	 */
+	addToListFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+	 */
+	addToListHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+	 */
+	addToListPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+	 */
+	addToWatchlist: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+	 */
+	addToWatchlistFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+	 */
+	addToWatchlistFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+	 */
+	adProduct: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+	 */
+	agencyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+	 */
+	alexaSkillEnable: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+	 */
+	alexaSkillEnableFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+	 */
+	alexaSkillEnableFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+	 */
+	alexaSkillInvocations: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+	 */
+	alexaSkillInvocationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+	 */
+	alexaSkillInvocationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+	 */
+	amazonAudienceFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+	 */
+	amazonConsoleFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+	 */
+	appstoreFirstOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+	 */
+	appstoreFirstOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+	 */
+	appstoreFirstOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+	 */
+	appstoreFirstSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+	 */
+	appstoreFirstSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+	 */
+	appstoreFirstSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+	 */
+	appstoreOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+	 */
+	appstoreOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+	 */
+	appstoreOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+	 */
+	appstoreRepeatOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+	 */
+	appstoreRepeatOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+	 */
+	appstoreRepeatOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+	 */
+	appstoreRepeatSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+	 */
+	appstoreRepeatSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+	 */
+	appstoreRepeatSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+	 */
+	appstoreUsageHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+	 */
+	appstoreUsageHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+	 */
+	appstoreUsageHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+	 */
+	appSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+	 */
+	appSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+	 */
+	appSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+	 */
+	brandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+	 */
+	brandedSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+	 */
+	brandedSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+	 */
+	brandStorePageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+	 */
+	brandStorePageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+	 */
+	brandStorePageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+	 */
+	clicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+	 */
+	combinedPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+	 */
+	combinedPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+	 */
+	combinedPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+	 */
+	combinedSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+	 */
+	combinedSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+	 */
+	combinedUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+	 */
+	combinedUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+	 */
+	completeListensAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+	 */
+	completeViewsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+	 */
+	customFeeBundle: number | null;
+	/**
+	 * Local date in the store's time zone (the marketplace's).
+	 */
+	date: PlainDateColumn;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+	 */
+	demandSideFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+	 */
+	detailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+	 */
+	detailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+	 */
+	detailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+	 */
+	detailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+	 */
+	detailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+	 */
+	detailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+	 */
+	detailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+	 */
+	detailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+	 */
+	detailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+	 */
+	downloadedVideoPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+	 */
+	downloadedVideoPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+	 */
+	downloadedVideoPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+	 */
+	estimatedKindleUnlimitedRoyalties: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+	 */
+	firstQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+	 */
+	firstQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+	 */
+	freeTrialAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+	 */
+	freeTrialAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+	 */
+	freeTrialSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+	 */
+	freeTrialSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+	 */
+	grossClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+	 */
+	impressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+	 */
+	impressionsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+	 */
+	impressionsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+	 */
+	interactiveImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+	 */
+	invalidClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+	 */
+	invalidImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+	 */
+	kindleEditionNormalizedPagesRead: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+	 */
+	kindleEditionNormalizedPagesReadFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+	 */
+	kindleEditionNormalizedPagesReadFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+	 */
+	kindleEditionNormalizedPagesReadHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+	 */
+	kindleEditionNormalizedPagesReadPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+	 */
+	kindleUnlimitedQualifiedBorrows: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+	 */
+	longTermSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+	 */
+	longTermSalesNewToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+	 */
+	longTermSalesNewToBrandBrandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+	 */
+	longTermSalesNewToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+	 */
+	longTermSalesNewToBrandRepeatPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+	 */
+	mainImdbAdClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+	 */
+	mainImdbAdImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+	 */
+	managedServiceFees: number | null;
+	/**
+	 * Marketplace id of the store the row belongs to.
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+	 */
+	measurableImpressions: number | null;
+	/**
+	 * Seller or vendor id of the store the row belongs to.
+	 */
+	merchantId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+	 */
+	midpointAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+	 */
+	midpointVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+	 */
+	multiTouchPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+	 */
+	multiTouchPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+	 */
+	multiTouchPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+	 */
+	multiTouchPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+	 */
+	multiTouchPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+	 */
+	multiTouchPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+	 */
+	multiTouchPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+	 */
+	multiTouchPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+	 */
+	multiTouchPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+	 */
+	multiTouchSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+	 */
+	multiTouchSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+	 */
+	multiTouchSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+	 */
+	multiTouchSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+	 */
+	multiTouchSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+	 */
+	multiTouchSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+	 */
+	multiTouchSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+	 */
+	multiTouchSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+	 */
+	multiTouchSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+	 */
+	multiTouchUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+	 */
+	multiTouchUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+	 */
+	multiTouchUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+	 */
+	multiTouchUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+	 */
+	multiTouchUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+	 */
+	multiTouchUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+	 */
+	multiTouchUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+	 */
+	multiTouchUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+	 */
+	multiTouchUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+	 */
+	mutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+	 */
+	mutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+	 */
+	newToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+	 */
+	newToBrandAddToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+	 */
+	newToBrandAddToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+	 */
+	newToBrandAddToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+	 */
+	newToBrandAddToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+	 */
+	newToBrandAddToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+	 */
+	newToBrandAddToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+	 */
+	newToBrandAddToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+	 */
+	newToBrandAddToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+	 */
+	newToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+	 */
+	newToBrandDetailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+	 */
+	newToBrandDetailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+	 */
+	newToBrandDetailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+	 */
+	newToBrandDetailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+	 */
+	newToBrandDetailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+	 */
+	newToBrandDetailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+	 */
+	newToBrandDetailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+	 */
+	newToBrandDetailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+	 */
+	newToBrandPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+	 */
+	newToBrandPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+	 */
+	newToBrandPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+	 */
+	newToBrandPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+	 */
+	newToBrandPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+	 */
+	newToBrandPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+	 */
+	newToBrandPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+	 */
+	newToBrandPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+	 */
+	newToBrandPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+	 */
+	newToBrandSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+	 */
+	newToBrandSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+	 */
+	newToBrandSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+	 */
+	newToBrandSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+	 */
+	newToBrandSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+	 */
+	newToBrandSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+	 */
+	newToBrandSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+	 */
+	newToBrandSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+	 */
+	newToBrandSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+	 */
+	newToBrandUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+	 */
+	newToBrandUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+	 */
+	newToBrandUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+	 */
+	newToBrandUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+	 */
+	newToBrandUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+	 */
+	newToBrandUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+	 */
+	newToBrandUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+	 */
+	newToBrandUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+	 */
+	newToBrandUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+	 */
+	notificationClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+	 */
+	notificationOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+	 */
+	offAmazonAddToShoppingCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+	 */
+	offAmazonAddToShoppingCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+	 */
+	offAmazonAddToShoppingCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+	 */
+	offAmazonAddToShoppingCartValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+	 */
+	offAmazonApplications: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+	 */
+	offAmazonApplicationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+	 */
+	offAmazonApplicationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+	 */
+	offAmazonApplicationsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+	 */
+	offAmazonCheckouts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+	 */
+	offAmazonCheckoutsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+	 */
+	offAmazonCheckoutsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+	 */
+	offAmazonCheckoutsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+	 */
+	offAmazonContacts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+	 */
+	offAmazonContactsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+	 */
+	offAmazonContactsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+	 */
+	offAmazonContactsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+	 */
+	offAmazonConversions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+	 */
+	offAmazonConversionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+	 */
+	offAmazonConversionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+	 */
+	offAmazonInstalls: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+	 */
+	offAmazonInstallsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+	 */
+	offAmazonInstallsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+	 */
+	offAmazonInstallsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+	 */
+	offAmazonLeads: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+	 */
+	offAmazonLeadsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+	 */
+	offAmazonLeadsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+	 */
+	offAmazonLeadsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+	 */
+	offAmazonOther: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+	 */
+	offAmazonOtherFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+	 */
+	offAmazonOtherFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+	 */
+	offAmazonOtherValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+	 */
+	offAmazonPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+	 */
+	offAmazonPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+	 */
+	offAmazonPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+	 */
+	offAmazonPageViewsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+	 */
+	offAmazonPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+	 */
+	offAmazonPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+	 */
+	offAmazonPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+	 */
+	offAmazonSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+	 */
+	offAmazonSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+	 */
+	offAmazonSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+	 */
+	offAmazonSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+	 */
+	offAmazonSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+	 */
+	offAmazonSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+	 */
+	offAmazonSearchesValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+	 */
+	offAmazonSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+	 */
+	offAmazonSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+	 */
+	offAmazonSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+	 */
+	offAmazonSignUpsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+	 */
+	offAmazonSubscribe: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+	 */
+	offAmazonSubscribeFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+	 */
+	offAmazonSubscribeFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+	 */
+	offAmazonSubscribeValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+	 */
+	offAmazonUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+	 */
+	offAmazonUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+	 */
+	offAmazonUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+	 */
+	omnichannelMetricFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+	 */
+	paidAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+	 */
+	paidAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+	 */
+	paidAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+	 */
+	paidSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+	 */
+	paidSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+	 */
+	paidSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+	 */
+	pausesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+	 */
+	pausesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+	 */
+	playsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+	 */
+	productReviewPageVisits: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+	 */
+	productReviewPageVisitsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+	 */
+	productReviewPageVisitsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+	 */
+	productReviewPageVisitsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+	 */
+	productReviewPageVisitsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+	 */
+	productReviewPageVisitsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+	 */
+	productReviewPageVisitsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+	 */
+	productReviewPageVisitsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+	 */
+	productReviewPageVisitsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+	 */
+	progressAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+	 */
+	purchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+	 */
+	purchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+	 */
+	purchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+	 */
+	purchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+	 */
+	purchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+	 */
+	purchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+	 */
+	purchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+	 */
+	purchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+	 */
+	purchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+	 */
+	rentals: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+	 */
+	rentalsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+	 */
+	rentalsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+	 */
+	replaysVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+	 */
+	resumesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+	 */
+	resumesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+	 */
+	rewardCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+	 */
+	rewardGrants: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+	 */
+	rewindsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.sales.
+	 */
+	sales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+	 */
+	salesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+	 */
+	salesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+	 */
+	salesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+	 */
+	salesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+	 */
+	salesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+	 */
+	salesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+	 */
+	salesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+	 */
+	salesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+	 */
+	skipsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+	 */
+	skipsBackVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+	 */
+	skipsForwardVideoAd: number | null;
+	/**
+	 * Where the row's metrics come from: ms2 for Amazon Marketing Stream v2 (amzms_adsPerformance_v1). sap is reserved for the daily Ads API search-asin-placement report, in the campaign and store day tables only.
+	 */
+	source: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+	 */
+	startsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+	 */
+	startsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+	 */
+	subscribeAndSaveSubscriptions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+	 */
+	subscribeAndSaveSubscriptionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+	 */
+	subscribeAndSaveSubscriptionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+	 */
+	subscribeAndSaveSubscriptionsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+	 */
+	subscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+	 */
+	subscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+	 */
+	subscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+	 */
+	supplyCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+	 */
+	thirdPartyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+	 */
+	thirdPartyFeesCm360: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+	 */
+	thirdPartyFeesCm360Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+	 */
+	thirdPartyFeesComscore: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+	 */
+	thirdPartyFeesComscoreAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+	 */
+	thirdPartyFeesCpm1: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+	 */
+	thirdPartyFeesCpm1Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+	 */
+	thirdPartyFeesCpm2: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+	 */
+	thirdPartyFeesCpm2Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+	 */
+	thirdPartyFeesCpm3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+	 */
+	thirdPartyFeesCpm3Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+	 */
+	thirdPartyFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+	 */
+	thirdPartyFeesDoubleVerifyAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+	 */
+	thirdPartyFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+	 */
+	thirdPartyFeesIasAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+	 */
+	thirdPartyPrebidFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+	 */
+	thirdPartyPrebidFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+	 */
+	thirdPartyPrebidFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+	 */
+	thirdPartyPrebidFeesNewsGuard: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+	 */
+	thirdPartyPrebidFeesOracleDataCloud: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+	 */
+	thirdPartyPrebidFeesPeer39: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+	 */
+	thirdPartyPrebidFeesPixalate: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+	 */
+	thirdPartyPrebidFeesScope3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+	 */
+	thirdQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+	 */
+	thirdQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+	 */
+	totalCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+	 */
+	totalFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+	 */
+	trailerPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+	 */
+	trailerPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+	 */
+	trailerPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+	 */
+	unitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+	 */
+	unitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+	 */
+	unitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+	 */
+	unitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+	 */
+	unitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+	 */
+	unitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+	 */
+	unitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+	 */
+	unitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+	 */
+	unitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+	 */
+	unmutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+	 */
+	unmutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+	 */
+	videoStreamPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+	 */
+	videoStreamPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+	 */
+	videoStreamPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.
+	 */
+	viewableImpressions: number | null;
+}
+
+/**
+ * Amazon Marketing Stream ads performance (ads-performance-v1) summed per
+ * store, local date, local hour and ad product, in the store's time zone (the
+ * marketplace's): rows Amazon delivers in another time zone are moved to the
+ * store's date and hour. Deleted rows are left out; metrics whose sum is zero
+ * are NULL.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzagg_adsPerformance__storeHour {
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+	 */
+	"5secondViewsVideoAd": number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+	 */
+	addToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+	 */
+	addToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+	 */
+	addToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+	 */
+	addToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+	 */
+	addToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+	 */
+	addToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+	 */
+	addToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+	 */
+	addToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+	 */
+	addToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+	 */
+	addToList: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+	 */
+	addToListFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+	 */
+	addToListFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+	 */
+	addToListFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+	 */
+	addToListFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+	 */
+	addToListFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+	 */
+	addToListFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+	 */
+	addToListHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+	 */
+	addToListPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+	 */
+	addToWatchlist: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+	 */
+	addToWatchlistFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+	 */
+	addToWatchlistFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+	 */
+	adProduct: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+	 */
+	agencyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+	 */
+	alexaSkillEnable: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+	 */
+	alexaSkillEnableFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+	 */
+	alexaSkillEnableFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+	 */
+	alexaSkillInvocations: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+	 */
+	alexaSkillInvocationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+	 */
+	alexaSkillInvocationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+	 */
+	amazonAudienceFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+	 */
+	amazonConsoleFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+	 */
+	appstoreFirstOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+	 */
+	appstoreFirstOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+	 */
+	appstoreFirstOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+	 */
+	appstoreFirstSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+	 */
+	appstoreFirstSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+	 */
+	appstoreFirstSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+	 */
+	appstoreOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+	 */
+	appstoreOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+	 */
+	appstoreOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+	 */
+	appstoreRepeatOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+	 */
+	appstoreRepeatOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+	 */
+	appstoreRepeatOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+	 */
+	appstoreRepeatSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+	 */
+	appstoreRepeatSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+	 */
+	appstoreRepeatSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+	 */
+	appstoreUsageHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+	 */
+	appstoreUsageHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+	 */
+	appstoreUsageHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+	 */
+	appSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+	 */
+	appSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+	 */
+	appSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+	 */
+	brandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+	 */
+	brandedSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+	 */
+	brandedSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+	 */
+	brandStorePageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+	 */
+	brandStorePageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+	 */
+	brandStorePageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+	 */
+	clicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+	 */
+	combinedPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+	 */
+	combinedPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+	 */
+	combinedPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+	 */
+	combinedSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+	 */
+	combinedSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+	 */
+	combinedUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+	 */
+	combinedUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+	 */
+	completeListensAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+	 */
+	completeViewsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+	 */
+	customFeeBundle: number | null;
+	/**
+	 * Local date in the store's time zone (the marketplace's).
+	 */
+	date: PlainDateColumn;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+	 */
+	demandSideFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+	 */
+	detailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+	 */
+	detailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+	 */
+	detailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+	 */
+	detailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+	 */
+	detailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+	 */
+	detailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+	 */
+	detailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+	 */
+	detailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+	 */
+	detailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+	 */
+	downloadedVideoPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+	 */
+	downloadedVideoPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+	 */
+	downloadedVideoPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+	 */
+	estimatedKindleUnlimitedRoyalties: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+	 */
+	firstQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+	 */
+	firstQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+	 */
+	freeTrialAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+	 */
+	freeTrialAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+	 */
+	freeTrialSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+	 */
+	freeTrialSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+	 */
+	grossClicks: number | null;
+	/**
+	 * Local hour (0 to 23) in the store's time zone (the marketplace's).
+	 */
+	hour: number;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+	 */
+	impressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+	 */
+	impressionsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+	 */
+	impressionsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+	 */
+	interactiveImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+	 */
+	invalidClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+	 */
+	invalidImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+	 */
+	kindleEditionNormalizedPagesRead: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+	 */
+	kindleEditionNormalizedPagesReadFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+	 */
+	kindleEditionNormalizedPagesReadFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+	 */
+	kindleEditionNormalizedPagesReadHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+	 */
+	kindleEditionNormalizedPagesReadPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+	 */
+	kindleUnlimitedQualifiedBorrows: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+	 */
+	longTermSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+	 */
+	longTermSalesNewToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+	 */
+	longTermSalesNewToBrandBrandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+	 */
+	longTermSalesNewToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+	 */
+	longTermSalesNewToBrandRepeatPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+	 */
+	mainImdbAdClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+	 */
+	mainImdbAdImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+	 */
+	managedServiceFees: number | null;
+	/**
+	 * Marketplace id of the store the row belongs to.
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+	 */
+	measurableImpressions: number | null;
+	/**
+	 * Seller or vendor id of the store the row belongs to.
+	 */
+	merchantId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+	 */
+	midpointAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+	 */
+	midpointVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+	 */
+	multiTouchPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+	 */
+	multiTouchPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+	 */
+	multiTouchPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+	 */
+	multiTouchPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+	 */
+	multiTouchPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+	 */
+	multiTouchPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+	 */
+	multiTouchPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+	 */
+	multiTouchPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+	 */
+	multiTouchPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+	 */
+	multiTouchSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+	 */
+	multiTouchSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+	 */
+	multiTouchSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+	 */
+	multiTouchSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+	 */
+	multiTouchSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+	 */
+	multiTouchSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+	 */
+	multiTouchSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+	 */
+	multiTouchSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+	 */
+	multiTouchSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+	 */
+	multiTouchUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+	 */
+	multiTouchUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+	 */
+	multiTouchUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+	 */
+	multiTouchUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+	 */
+	multiTouchUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+	 */
+	multiTouchUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+	 */
+	multiTouchUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+	 */
+	multiTouchUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+	 */
+	multiTouchUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+	 */
+	mutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+	 */
+	mutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+	 */
+	newToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+	 */
+	newToBrandAddToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+	 */
+	newToBrandAddToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+	 */
+	newToBrandAddToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+	 */
+	newToBrandAddToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+	 */
+	newToBrandAddToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+	 */
+	newToBrandAddToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+	 */
+	newToBrandAddToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+	 */
+	newToBrandAddToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+	 */
+	newToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+	 */
+	newToBrandDetailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+	 */
+	newToBrandDetailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+	 */
+	newToBrandDetailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+	 */
+	newToBrandDetailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+	 */
+	newToBrandDetailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+	 */
+	newToBrandDetailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+	 */
+	newToBrandDetailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+	 */
+	newToBrandDetailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+	 */
+	newToBrandPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+	 */
+	newToBrandPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+	 */
+	newToBrandPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+	 */
+	newToBrandPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+	 */
+	newToBrandPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+	 */
+	newToBrandPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+	 */
+	newToBrandPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+	 */
+	newToBrandPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+	 */
+	newToBrandPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+	 */
+	newToBrandSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+	 */
+	newToBrandSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+	 */
+	newToBrandSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+	 */
+	newToBrandSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+	 */
+	newToBrandSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+	 */
+	newToBrandSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+	 */
+	newToBrandSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+	 */
+	newToBrandSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+	 */
+	newToBrandSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+	 */
+	newToBrandUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+	 */
+	newToBrandUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+	 */
+	newToBrandUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+	 */
+	newToBrandUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+	 */
+	newToBrandUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+	 */
+	newToBrandUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+	 */
+	newToBrandUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+	 */
+	newToBrandUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+	 */
+	newToBrandUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+	 */
+	notificationClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+	 */
+	notificationOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+	 */
+	offAmazonAddToShoppingCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+	 */
+	offAmazonAddToShoppingCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+	 */
+	offAmazonAddToShoppingCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+	 */
+	offAmazonAddToShoppingCartValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+	 */
+	offAmazonApplications: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+	 */
+	offAmazonApplicationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+	 */
+	offAmazonApplicationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+	 */
+	offAmazonApplicationsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+	 */
+	offAmazonCheckouts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+	 */
+	offAmazonCheckoutsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+	 */
+	offAmazonCheckoutsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+	 */
+	offAmazonCheckoutsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+	 */
+	offAmazonContacts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+	 */
+	offAmazonContactsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+	 */
+	offAmazonContactsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+	 */
+	offAmazonContactsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+	 */
+	offAmazonConversions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+	 */
+	offAmazonConversionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+	 */
+	offAmazonConversionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+	 */
+	offAmazonInstalls: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+	 */
+	offAmazonInstallsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+	 */
+	offAmazonInstallsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+	 */
+	offAmazonInstallsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+	 */
+	offAmazonLeads: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+	 */
+	offAmazonLeadsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+	 */
+	offAmazonLeadsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+	 */
+	offAmazonLeadsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+	 */
+	offAmazonOther: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+	 */
+	offAmazonOtherFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+	 */
+	offAmazonOtherFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+	 */
+	offAmazonOtherValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+	 */
+	offAmazonPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+	 */
+	offAmazonPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+	 */
+	offAmazonPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+	 */
+	offAmazonPageViewsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+	 */
+	offAmazonPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+	 */
+	offAmazonPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+	 */
+	offAmazonPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+	 */
+	offAmazonSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+	 */
+	offAmazonSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+	 */
+	offAmazonSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+	 */
+	offAmazonSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+	 */
+	offAmazonSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+	 */
+	offAmazonSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+	 */
+	offAmazonSearchesValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+	 */
+	offAmazonSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+	 */
+	offAmazonSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+	 */
+	offAmazonSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+	 */
+	offAmazonSignUpsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+	 */
+	offAmazonSubscribe: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+	 */
+	offAmazonSubscribeFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+	 */
+	offAmazonSubscribeFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+	 */
+	offAmazonSubscribeValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+	 */
+	offAmazonUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+	 */
+	offAmazonUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+	 */
+	offAmazonUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+	 */
+	omnichannelMetricFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+	 */
+	paidAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+	 */
+	paidAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+	 */
+	paidAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+	 */
+	paidSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+	 */
+	paidSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+	 */
+	paidSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+	 */
+	pausesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+	 */
+	pausesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+	 */
+	playsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+	 */
+	productReviewPageVisits: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+	 */
+	productReviewPageVisitsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+	 */
+	productReviewPageVisitsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+	 */
+	productReviewPageVisitsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+	 */
+	productReviewPageVisitsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+	 */
+	productReviewPageVisitsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+	 */
+	productReviewPageVisitsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+	 */
+	productReviewPageVisitsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+	 */
+	productReviewPageVisitsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+	 */
+	progressAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+	 */
+	purchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+	 */
+	purchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+	 */
+	purchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+	 */
+	purchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+	 */
+	purchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+	 */
+	purchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+	 */
+	purchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+	 */
+	purchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+	 */
+	purchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+	 */
+	rentals: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+	 */
+	rentalsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+	 */
+	rentalsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+	 */
+	replaysVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+	 */
+	resumesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+	 */
+	resumesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+	 */
+	rewardCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+	 */
+	rewardGrants: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+	 */
+	rewindsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.sales.
+	 */
+	sales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+	 */
+	salesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+	 */
+	salesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+	 */
+	salesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+	 */
+	salesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+	 */
+	salesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+	 */
+	salesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+	 */
+	salesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+	 */
+	salesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+	 */
+	skipsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+	 */
+	skipsBackVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+	 */
+	skipsForwardVideoAd: number | null;
+	/**
+	 * Where the row's metrics come from: ms2 for Amazon Marketing Stream v2 (amzms_adsPerformance_v1). sap is reserved for the daily Ads API search-asin-placement report, in the campaign and store day tables only.
+	 */
+	source: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+	 */
+	startsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+	 */
+	startsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+	 */
+	subscribeAndSaveSubscriptions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+	 */
+	subscribeAndSaveSubscriptionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+	 */
+	subscribeAndSaveSubscriptionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+	 */
+	subscribeAndSaveSubscriptionsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+	 */
+	subscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+	 */
+	subscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+	 */
+	subscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+	 */
+	supplyCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+	 */
+	thirdPartyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+	 */
+	thirdPartyFeesCm360: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+	 */
+	thirdPartyFeesCm360Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+	 */
+	thirdPartyFeesComscore: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+	 */
+	thirdPartyFeesComscoreAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+	 */
+	thirdPartyFeesCpm1: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+	 */
+	thirdPartyFeesCpm1Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+	 */
+	thirdPartyFeesCpm2: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+	 */
+	thirdPartyFeesCpm2Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+	 */
+	thirdPartyFeesCpm3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+	 */
+	thirdPartyFeesCpm3Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+	 */
+	thirdPartyFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+	 */
+	thirdPartyFeesDoubleVerifyAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+	 */
+	thirdPartyFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+	 */
+	thirdPartyFeesIasAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+	 */
+	thirdPartyPrebidFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+	 */
+	thirdPartyPrebidFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+	 */
+	thirdPartyPrebidFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+	 */
+	thirdPartyPrebidFeesNewsGuard: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+	 */
+	thirdPartyPrebidFeesOracleDataCloud: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+	 */
+	thirdPartyPrebidFeesPeer39: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+	 */
+	thirdPartyPrebidFeesPixalate: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+	 */
+	thirdPartyPrebidFeesScope3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+	 */
+	thirdQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+	 */
+	thirdQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+	 */
+	totalCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+	 */
+	totalFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+	 */
+	trailerPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+	 */
+	trailerPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+	 */
+	trailerPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+	 */
+	unitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+	 */
+	unitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+	 */
+	unitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+	 */
+	unitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+	 */
+	unitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+	 */
+	unitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+	 */
+	unitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+	 */
+	unitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+	 */
+	unitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+	 */
+	unmutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+	 */
+	unmutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+	 */
+	videoStreamPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+	 */
+	videoStreamPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+	 */
+	videoStreamPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.
+	 */
+	viewableImpressions: number | null;
+}
+
+/**
+ * Amazon Marketing Stream ads performance (ads-performance-v1) summed per
+ * store, local date, ad product, campaign, ad group and target, in the store's
+ * time zone (the marketplace's): rows Amazon delivers in another time zone are
+ * moved to the store's date. Deleted rows are left out; metrics whose sum is
+ * zero are NULL. Rows with no adGroupTargetId (Full-Funnel), or with no ad
+ * product or campaign, are left out; adGroupId is an empty string ('') when
+ * Amazon sent none. Target type, match type and the keyword or ASIN are not
+ * stored: join amzadapi_exports_v1__target on merchantId, marketplaceId and
+ * targetId = adGroupTargetId, not on adProduct, which that table writes with
+ * the Ads API's names.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzagg_adsPerformance__targetDay {
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+	 */
+	"5secondViewsVideoAd": number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+	 */
+	addToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+	 */
+	addToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+	 */
+	addToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+	 */
+	addToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+	 */
+	addToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+	 */
+	addToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+	 */
+	addToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+	 */
+	addToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+	 */
+	addToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+	 */
+	addToList: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+	 */
+	addToListFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+	 */
+	addToListFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+	 */
+	addToListFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+	 */
+	addToListFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+	 */
+	addToListFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+	 */
+	addToListFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+	 */
+	addToListHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+	 */
+	addToListPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+	 */
+	addToWatchlist: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+	 */
+	addToWatchlistFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+	 */
+	addToWatchlistFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adGroup.id.
+	 */
+	adGroupId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adGroupTarget.id.
+	 */
+	adGroupTargetId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+	 */
+	adProduct: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+	 */
+	agencyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+	 */
+	alexaSkillEnable: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+	 */
+	alexaSkillEnableFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+	 */
+	alexaSkillEnableFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+	 */
+	alexaSkillInvocations: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+	 */
+	alexaSkillInvocationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+	 */
+	alexaSkillInvocationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+	 */
+	amazonAudienceFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+	 */
+	amazonConsoleFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+	 */
+	appstoreFirstOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+	 */
+	appstoreFirstOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+	 */
+	appstoreFirstOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+	 */
+	appstoreFirstSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+	 */
+	appstoreFirstSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+	 */
+	appstoreFirstSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+	 */
+	appstoreOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+	 */
+	appstoreOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+	 */
+	appstoreOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+	 */
+	appstoreRepeatOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+	 */
+	appstoreRepeatOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+	 */
+	appstoreRepeatOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+	 */
+	appstoreRepeatSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+	 */
+	appstoreRepeatSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+	 */
+	appstoreRepeatSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+	 */
+	appstoreUsageHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+	 */
+	appstoreUsageHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+	 */
+	appstoreUsageHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+	 */
+	appSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+	 */
+	appSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+	 */
+	appSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+	 */
+	brandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+	 */
+	brandedSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+	 */
+	brandedSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+	 */
+	brandStorePageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+	 */
+	brandStorePageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+	 */
+	brandStorePageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field campaign.id.
+	 */
+	campaignId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+	 */
+	clicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+	 */
+	combinedPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+	 */
+	combinedPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+	 */
+	combinedPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+	 */
+	combinedSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+	 */
+	combinedSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+	 */
+	combinedUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+	 */
+	combinedUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+	 */
+	completeListensAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+	 */
+	completeViewsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+	 */
+	customFeeBundle: number | null;
+	/**
+	 * Local date in the store's time zone (the marketplace's).
+	 */
+	date: PlainDateColumn;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+	 */
+	demandSideFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+	 */
+	detailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+	 */
+	detailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+	 */
+	detailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+	 */
+	detailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+	 */
+	detailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+	 */
+	detailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+	 */
+	detailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+	 */
+	detailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+	 */
+	detailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+	 */
+	downloadedVideoPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+	 */
+	downloadedVideoPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+	 */
+	downloadedVideoPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+	 */
+	estimatedKindleUnlimitedRoyalties: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+	 */
+	firstQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+	 */
+	firstQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+	 */
+	freeTrialAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+	 */
+	freeTrialAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+	 */
+	freeTrialSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+	 */
+	freeTrialSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+	 */
+	grossClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+	 */
+	impressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+	 */
+	impressionsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+	 */
+	impressionsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+	 */
+	interactiveImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+	 */
+	invalidClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+	 */
+	invalidImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+	 */
+	kindleEditionNormalizedPagesRead: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+	 */
+	kindleEditionNormalizedPagesReadFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+	 */
+	kindleEditionNormalizedPagesReadFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+	 */
+	kindleEditionNormalizedPagesReadHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+	 */
+	kindleEditionNormalizedPagesReadPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+	 */
+	kindleUnlimitedQualifiedBorrows: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+	 */
+	longTermSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+	 */
+	longTermSalesNewToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+	 */
+	longTermSalesNewToBrandBrandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+	 */
+	longTermSalesNewToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+	 */
+	longTermSalesNewToBrandRepeatPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+	 */
+	mainImdbAdClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+	 */
+	mainImdbAdImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+	 */
+	managedServiceFees: number | null;
+	/**
+	 * Marketplace id of the store the row belongs to.
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+	 */
+	measurableImpressions: number | null;
+	/**
+	 * Seller or vendor id of the store the row belongs to.
+	 */
+	merchantId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+	 */
+	midpointAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+	 */
+	midpointVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+	 */
+	multiTouchPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+	 */
+	multiTouchPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+	 */
+	multiTouchPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+	 */
+	multiTouchPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+	 */
+	multiTouchPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+	 */
+	multiTouchPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+	 */
+	multiTouchPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+	 */
+	multiTouchPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+	 */
+	multiTouchPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+	 */
+	multiTouchSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+	 */
+	multiTouchSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+	 */
+	multiTouchSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+	 */
+	multiTouchSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+	 */
+	multiTouchSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+	 */
+	multiTouchSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+	 */
+	multiTouchSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+	 */
+	multiTouchSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+	 */
+	multiTouchSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+	 */
+	multiTouchUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+	 */
+	multiTouchUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+	 */
+	multiTouchUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+	 */
+	multiTouchUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+	 */
+	multiTouchUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+	 */
+	multiTouchUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+	 */
+	multiTouchUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+	 */
+	multiTouchUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+	 */
+	multiTouchUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+	 */
+	mutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+	 */
+	mutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+	 */
+	newToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+	 */
+	newToBrandAddToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+	 */
+	newToBrandAddToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+	 */
+	newToBrandAddToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+	 */
+	newToBrandAddToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+	 */
+	newToBrandAddToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+	 */
+	newToBrandAddToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+	 */
+	newToBrandAddToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+	 */
+	newToBrandAddToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+	 */
+	newToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+	 */
+	newToBrandDetailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+	 */
+	newToBrandDetailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+	 */
+	newToBrandDetailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+	 */
+	newToBrandDetailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+	 */
+	newToBrandDetailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+	 */
+	newToBrandDetailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+	 */
+	newToBrandDetailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+	 */
+	newToBrandDetailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+	 */
+	newToBrandPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+	 */
+	newToBrandPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+	 */
+	newToBrandPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+	 */
+	newToBrandPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+	 */
+	newToBrandPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+	 */
+	newToBrandPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+	 */
+	newToBrandPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+	 */
+	newToBrandPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+	 */
+	newToBrandPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+	 */
+	newToBrandSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+	 */
+	newToBrandSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+	 */
+	newToBrandSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+	 */
+	newToBrandSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+	 */
+	newToBrandSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+	 */
+	newToBrandSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+	 */
+	newToBrandSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+	 */
+	newToBrandSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+	 */
+	newToBrandSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+	 */
+	newToBrandUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+	 */
+	newToBrandUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+	 */
+	newToBrandUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+	 */
+	newToBrandUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+	 */
+	newToBrandUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+	 */
+	newToBrandUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+	 */
+	newToBrandUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+	 */
+	newToBrandUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+	 */
+	newToBrandUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+	 */
+	notificationClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+	 */
+	notificationOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+	 */
+	offAmazonAddToShoppingCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+	 */
+	offAmazonAddToShoppingCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+	 */
+	offAmazonAddToShoppingCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+	 */
+	offAmazonAddToShoppingCartValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+	 */
+	offAmazonApplications: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+	 */
+	offAmazonApplicationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+	 */
+	offAmazonApplicationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+	 */
+	offAmazonApplicationsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+	 */
+	offAmazonCheckouts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+	 */
+	offAmazonCheckoutsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+	 */
+	offAmazonCheckoutsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+	 */
+	offAmazonCheckoutsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+	 */
+	offAmazonContacts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+	 */
+	offAmazonContactsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+	 */
+	offAmazonContactsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+	 */
+	offAmazonContactsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+	 */
+	offAmazonConversions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+	 */
+	offAmazonConversionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+	 */
+	offAmazonConversionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+	 */
+	offAmazonInstalls: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+	 */
+	offAmazonInstallsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+	 */
+	offAmazonInstallsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+	 */
+	offAmazonInstallsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+	 */
+	offAmazonLeads: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+	 */
+	offAmazonLeadsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+	 */
+	offAmazonLeadsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+	 */
+	offAmazonLeadsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+	 */
+	offAmazonOther: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+	 */
+	offAmazonOtherFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+	 */
+	offAmazonOtherFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+	 */
+	offAmazonOtherValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+	 */
+	offAmazonPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+	 */
+	offAmazonPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+	 */
+	offAmazonPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+	 */
+	offAmazonPageViewsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+	 */
+	offAmazonPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+	 */
+	offAmazonPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+	 */
+	offAmazonPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+	 */
+	offAmazonSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+	 */
+	offAmazonSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+	 */
+	offAmazonSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+	 */
+	offAmazonSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+	 */
+	offAmazonSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+	 */
+	offAmazonSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+	 */
+	offAmazonSearchesValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+	 */
+	offAmazonSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+	 */
+	offAmazonSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+	 */
+	offAmazonSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+	 */
+	offAmazonSignUpsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+	 */
+	offAmazonSubscribe: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+	 */
+	offAmazonSubscribeFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+	 */
+	offAmazonSubscribeFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+	 */
+	offAmazonSubscribeValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+	 */
+	offAmazonUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+	 */
+	offAmazonUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+	 */
+	offAmazonUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+	 */
+	omnichannelMetricFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+	 */
+	paidAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+	 */
+	paidAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+	 */
+	paidAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+	 */
+	paidSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+	 */
+	paidSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+	 */
+	paidSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+	 */
+	pausesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+	 */
+	pausesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+	 */
+	playsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+	 */
+	productReviewPageVisits: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+	 */
+	productReviewPageVisitsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+	 */
+	productReviewPageVisitsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+	 */
+	productReviewPageVisitsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+	 */
+	productReviewPageVisitsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+	 */
+	productReviewPageVisitsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+	 */
+	productReviewPageVisitsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+	 */
+	productReviewPageVisitsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+	 */
+	productReviewPageVisitsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+	 */
+	progressAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+	 */
+	purchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+	 */
+	purchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+	 */
+	purchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+	 */
+	purchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+	 */
+	purchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+	 */
+	purchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+	 */
+	purchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+	 */
+	purchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+	 */
+	purchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+	 */
+	rentals: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+	 */
+	rentalsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+	 */
+	rentalsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+	 */
+	replaysVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+	 */
+	resumesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+	 */
+	resumesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+	 */
+	rewardCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+	 */
+	rewardGrants: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+	 */
+	rewindsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.sales.
+	 */
+	sales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+	 */
+	salesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+	 */
+	salesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+	 */
+	salesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+	 */
+	salesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+	 */
+	salesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+	 */
+	salesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+	 */
+	salesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+	 */
+	salesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+	 */
+	skipsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+	 */
+	skipsBackVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+	 */
+	skipsForwardVideoAd: number | null;
+	/**
+	 * Where the row's metrics come from: ms2 for Amazon Marketing Stream v2 (amzms_adsPerformance_v1). sap is reserved for the daily Ads API search-asin-placement report, in the campaign and store day tables only.
+	 */
+	source: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+	 */
+	startsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+	 */
+	startsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+	 */
+	subscribeAndSaveSubscriptions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+	 */
+	subscribeAndSaveSubscriptionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+	 */
+	subscribeAndSaveSubscriptionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+	 */
+	subscribeAndSaveSubscriptionsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+	 */
+	subscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+	 */
+	subscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+	 */
+	subscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+	 */
+	supplyCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+	 */
+	thirdPartyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+	 */
+	thirdPartyFeesCm360: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+	 */
+	thirdPartyFeesCm360Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+	 */
+	thirdPartyFeesComscore: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+	 */
+	thirdPartyFeesComscoreAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+	 */
+	thirdPartyFeesCpm1: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+	 */
+	thirdPartyFeesCpm1Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+	 */
+	thirdPartyFeesCpm2: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+	 */
+	thirdPartyFeesCpm2Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+	 */
+	thirdPartyFeesCpm3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+	 */
+	thirdPartyFeesCpm3Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+	 */
+	thirdPartyFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+	 */
+	thirdPartyFeesDoubleVerifyAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+	 */
+	thirdPartyFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+	 */
+	thirdPartyFeesIasAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+	 */
+	thirdPartyPrebidFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+	 */
+	thirdPartyPrebidFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+	 */
+	thirdPartyPrebidFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+	 */
+	thirdPartyPrebidFeesNewsGuard: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+	 */
+	thirdPartyPrebidFeesOracleDataCloud: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+	 */
+	thirdPartyPrebidFeesPeer39: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+	 */
+	thirdPartyPrebidFeesPixalate: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+	 */
+	thirdPartyPrebidFeesScope3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+	 */
+	thirdQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+	 */
+	thirdQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+	 */
+	totalCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+	 */
+	totalFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+	 */
+	trailerPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+	 */
+	trailerPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+	 */
+	trailerPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+	 */
+	unitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+	 */
+	unitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+	 */
+	unitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+	 */
+	unitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+	 */
+	unitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+	 */
+	unitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+	 */
+	unitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+	 */
+	unitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+	 */
+	unitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+	 */
+	unmutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+	 */
+	unmutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+	 */
+	videoStreamPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+	 */
+	videoStreamPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+	 */
+	videoStreamPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.
+	 */
+	viewableImpressions: number | null;
+}
+
+/**
  * The P&L's rule for which dashboard line a ledger posting goes to: per
  * merchant, one row per account, transaction kind and transaction source its
  * ledger books, with the line (null when the posting reaches none) and whether
@@ -2645,6 +13704,1772 @@ export interface DbTable_amzfact_sku_identity {
 	 */
 	source: string;
 	updatedAt: InstantColumn;
+}
+
+/**
+ * Amazon Marketing Stream ads performance (ads-performance-v1), hourly: one
+ * row per store, local date, local hour and dimension combination (dimKey),
+ * with every dimension and metric the stream delivers. date and hour are the
+ * row's own local date and hour in timeZone. Each row keeps the highest
+ * streamBatchVersion delivered for its key; a row Amazon deleted stays with
+ * isDeleted true and no metrics. Metrics that are zero are NULL. Kept for a
+ * limited number of days.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzms_adsPerformance_v1 {
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+	 */
+	"5secondViewsVideoAd": number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adBreakPosition.value.
+	 */
+	adBreakPosition: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+	 */
+	addToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+	 */
+	addToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+	 */
+	addToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+	 */
+	addToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+	 */
+	addToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+	 */
+	addToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+	 */
+	addToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+	 */
+	addToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+	 */
+	addToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+	 */
+	addToList: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+	 */
+	addToListFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+	 */
+	addToListFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+	 */
+	addToListFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+	 */
+	addToListFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+	 */
+	addToListFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+	 */
+	addToListFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+	 */
+	addToListHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+	 */
+	addToListPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+	 */
+	addToWatchlist: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+	 */
+	addToWatchlistFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+	 */
+	addToWatchlistFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adGroup.id.
+	 */
+	adGroupId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adGroupTarget.id.
+	 */
+	adGroupTargetId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field ad.id.
+	 */
+	adId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+	 */
+	adProduct: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertisedProduct.id.
+	 */
+	advertisedProductId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertisedProductMarketplace.value.
+	 */
+	advertisedProductMarketplace: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertisedProductSku.value.
+	 */
+	advertisedProductSku: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field advertiserAccountAlternateDspAdvertiserId.value.
+	 */
+	advertiserAccountAlternateDspAdvertiserId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+	 */
+	agencyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+	 */
+	alexaSkillEnable: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+	 */
+	alexaSkillEnableFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+	 */
+	alexaSkillEnableFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+	 */
+	alexaSkillInvocations: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+	 */
+	alexaSkillInvocationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+	 */
+	alexaSkillInvocationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+	 */
+	amazonAudienceFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+	 */
+	amazonConsoleFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+	 */
+	appstoreFirstOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+	 */
+	appstoreFirstOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+	 */
+	appstoreFirstOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+	 */
+	appstoreFirstSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+	 */
+	appstoreFirstSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+	 */
+	appstoreFirstSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+	 */
+	appstoreOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+	 */
+	appstoreOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+	 */
+	appstoreOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+	 */
+	appstoreRepeatOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+	 */
+	appstoreRepeatOpensFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+	 */
+	appstoreRepeatOpensFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+	 */
+	appstoreRepeatSessionHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+	 */
+	appstoreRepeatSessionHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+	 */
+	appstoreRepeatSessionHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+	 */
+	appstoreUsageHours: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+	 */
+	appstoreUsageHoursFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+	 */
+	appstoreUsageHoursFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+	 */
+	appSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+	 */
+	appSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+	 */
+	appSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+	 */
+	brandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+	 */
+	brandedSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+	 */
+	brandedSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+	 */
+	brandStorePageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+	 */
+	brandStorePageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+	 */
+	brandStorePageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field browserName.value.
+	 */
+	browserName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field browserVersion.value.
+	 */
+	browserVersion: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field budgetCurrency.value.
+	 */
+	budgetCurrency: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field campaign.id.
+	 */
+	campaignId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field city.name.
+	 */
+	cityName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+	 */
+	clicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+	 */
+	combinedPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+	 */
+	combinedPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+	 */
+	combinedPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+	 */
+	combinedSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+	 */
+	combinedSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+	 */
+	combinedUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+	 */
+	combinedUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+	 */
+	completeListensAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+	 */
+	completeViewsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentCreator.name.
+	 */
+	contentCreatorName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentGenre.value.
+	 */
+	contentGenre: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentRating.value.
+	 */
+	contentRating: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentTitle.value.
+	 */
+	contentTitle: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field contentType.value.
+	 */
+	contentType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSourceAttributionType.value.
+	 */
+	conversionSourceAttributionType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSourceEnvironment.value.
+	 */
+	conversionSourceEnvironment: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSource.name.
+	 */
+	conversionSourceName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSource.owner.
+	 */
+	conversionSourceOwner: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field conversionSource.scaled.
+	 */
+	conversionSourceScaled: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field country.code.
+	 */
+	countryCode: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field country.name.
+	 */
+	countryName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+	 */
+	customFeeBundle: number | null;
+	/**
+	 * Local date of the row in its timeZone, as Amazon delivers it (date.value).
+	 */
+	date: PlainDateColumn;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field deal.id.
+	 */
+	dealId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+	 */
+	demandSideFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+	 */
+	detailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+	 */
+	detailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+	 */
+	detailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+	 */
+	detailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+	 */
+	detailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+	 */
+	detailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+	 */
+	detailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+	 */
+	detailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+	 */
+	detailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field deviceType.value.
+	 */
+	deviceType: string | null;
+	/**
+	 * The row's dimension combination as a UUID: the first 16 bytes of SHA-256 over the JSON array of [column name, value] pairs of every non-null dimension, under Amazon's column names, sorted by name. Date, hour, the stream subscription and dataset ids, the advertiser account id and the profile id are not in it.
+	 */
+	dimKey: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field dma.id.
+	 */
+	dmaId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field dma.name.
+	 */
+	dmaName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+	 */
+	downloadedVideoPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+	 */
+	downloadedVideoPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+	 */
+	downloadedVideoPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field environment.value.
+	 */
+	environment: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+	 */
+	estimatedKindleUnlimitedRoyalties: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+	 */
+	estimatedKindleUnlimitedRoyaltiesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+	 */
+	estimatedKindleUnlimitedRoyaltiesPromoted: number | null;
+	/**
+	 * Non-null columns of the file that this table has no column for, keyed by Amazon's column name: text for a dimension, a number or a string of digits for a metric. NULL when there are none.
+	 */
+	extras: Json | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+	 */
+	firstQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+	 */
+	firstQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field flight.id.
+	 */
+	flightId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+	 */
+	freeTrialAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+	 */
+	freeTrialAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+	 */
+	freeTrialSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+	 */
+	freeTrialSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+	 */
+	freeTrialSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+	 */
+	grossClicks: number | null;
+	/**
+	 * Local hour (0 to 23) of the row in its timeZone, as Amazon delivers it (hour.value).
+	 */
+	hour: number;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+	 */
+	impressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+	 */
+	impressionsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+	 */
+	impressionsVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field insertionOrder.id.
+	 */
+	insertionOrderId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+	 */
+	interactiveImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+	 */
+	invalidClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+	 */
+	invalidImpressions: number | null;
+	/**
+	 * True when Amazon deleted the row: its latest record for the key had every metric null.
+	 */
+	isDeleted: boolean;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+	 */
+	kindleEditionNormalizedPagesRead: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+	 */
+	kindleEditionNormalizedPagesReadFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+	 */
+	kindleEditionNormalizedPagesReadFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+	 */
+	kindleEditionNormalizedPagesReadFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+	 */
+	kindleEditionNormalizedPagesReadHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+	 */
+	kindleEditionNormalizedPagesReadPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+	 */
+	kindleUnlimitedQualifiedBorrows: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+	 */
+	kindleUnlimitedQualifiedBorrowsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+	 */
+	kindleUnlimitedQualifiedBorrowsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventAdBreak.order.
+	 */
+	liveEventAdBreakOrder: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventAdSlot.order.
+	 */
+	liveEventAdSlotOrder: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventAdSlot.type.
+	 */
+	liveEventAdSlotType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEvent.id.
+	 */
+	liveEventId: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventInventoryType.value.
+	 */
+	liveEventInventoryType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEvent.name.
+	 */
+	liveEventName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field liveEventProperty.value.
+	 */
+	liveEventProperty: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+	 */
+	longTermSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+	 */
+	longTermSalesNewToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+	 */
+	longTermSalesNewToBrandBrandedSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+	 */
+	longTermSalesNewToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+	 */
+	longTermSalesNewToBrandRepeatPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+	 */
+	mainImdbAdClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+	 */
+	mainImdbAdImpressions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+	 */
+	managedServiceFees: number | null;
+	/**
+	 * Marketplace id of the store the row belongs to.
+	 */
+	marketplaceId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field matchedTarget.value.
+	 */
+	matchedTarget: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+	 */
+	measurableImpressions: number | null;
+	/**
+	 * Seller or vendor id of the store the row belongs to.
+	 */
+	merchantId: string;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+	 */
+	midpointAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+	 */
+	midpointVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+	 */
+	multiTouchPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+	 */
+	multiTouchPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+	 */
+	multiTouchPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+	 */
+	multiTouchPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+	 */
+	multiTouchPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+	 */
+	multiTouchPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+	 */
+	multiTouchPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+	 */
+	multiTouchPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+	 */
+	multiTouchPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+	 */
+	multiTouchSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+	 */
+	multiTouchSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+	 */
+	multiTouchSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+	 */
+	multiTouchSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+	 */
+	multiTouchSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+	 */
+	multiTouchSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+	 */
+	multiTouchSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+	 */
+	multiTouchSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+	 */
+	multiTouchSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+	 */
+	multiTouchUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+	 */
+	multiTouchUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+	 */
+	multiTouchUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+	 */
+	multiTouchUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+	 */
+	multiTouchUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+	 */
+	multiTouchUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+	 */
+	multiTouchUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+	 */
+	multiTouchUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+	 */
+	multiTouchUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+	 */
+	mutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+	 */
+	mutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+	 */
+	newToBrandAddToCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+	 */
+	newToBrandAddToCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+	 */
+	newToBrandAddToCartFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+	 */
+	newToBrandAddToCartFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+	 */
+	newToBrandAddToCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+	 */
+	newToBrandAddToCartFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+	 */
+	newToBrandAddToCartFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+	 */
+	newToBrandAddToCartHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+	 */
+	newToBrandAddToCartPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+	 */
+	newToBrandDetailPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+	 */
+	newToBrandDetailPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+	 */
+	newToBrandDetailPageViewsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+	 */
+	newToBrandDetailPageViewsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+	 */
+	newToBrandDetailPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+	 */
+	newToBrandDetailPageViewsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+	 */
+	newToBrandDetailPageViewsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+	 */
+	newToBrandDetailPageViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+	 */
+	newToBrandDetailPageViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+	 */
+	newToBrandPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+	 */
+	newToBrandPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+	 */
+	newToBrandPurchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+	 */
+	newToBrandPurchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+	 */
+	newToBrandPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+	 */
+	newToBrandPurchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+	 */
+	newToBrandPurchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+	 */
+	newToBrandPurchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+	 */
+	newToBrandPurchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+	 */
+	newToBrandSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+	 */
+	newToBrandSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+	 */
+	newToBrandSalesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+	 */
+	newToBrandSalesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+	 */
+	newToBrandSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+	 */
+	newToBrandSalesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+	 */
+	newToBrandSalesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+	 */
+	newToBrandSalesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+	 */
+	newToBrandSalesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+	 */
+	newToBrandUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+	 */
+	newToBrandUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+	 */
+	newToBrandUnitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+	 */
+	newToBrandUnitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+	 */
+	newToBrandUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+	 */
+	newToBrandUnitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+	 */
+	newToBrandUnitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+	 */
+	newToBrandUnitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+	 */
+	newToBrandUnitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+	 */
+	notificationClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+	 */
+	notificationOpens: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+	 */
+	offAmazonAddToShoppingCart: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+	 */
+	offAmazonAddToShoppingCartFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+	 */
+	offAmazonAddToShoppingCartFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+	 */
+	offAmazonAddToShoppingCartValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+	 */
+	offAmazonApplications: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+	 */
+	offAmazonApplicationsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+	 */
+	offAmazonApplicationsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+	 */
+	offAmazonApplicationsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+	 */
+	offAmazonCheckouts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+	 */
+	offAmazonCheckoutsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+	 */
+	offAmazonCheckoutsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+	 */
+	offAmazonCheckoutsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+	 */
+	offAmazonContacts: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+	 */
+	offAmazonContactsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+	 */
+	offAmazonContactsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+	 */
+	offAmazonContactsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+	 */
+	offAmazonConversions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+	 */
+	offAmazonConversionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+	 */
+	offAmazonConversionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+	 */
+	offAmazonInstalls: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+	 */
+	offAmazonInstallsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+	 */
+	offAmazonInstallsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+	 */
+	offAmazonInstallsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+	 */
+	offAmazonLeads: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+	 */
+	offAmazonLeadsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+	 */
+	offAmazonLeadsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+	 */
+	offAmazonLeadsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+	 */
+	offAmazonOther: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+	 */
+	offAmazonOtherFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+	 */
+	offAmazonOtherFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+	 */
+	offAmazonOtherValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+	 */
+	offAmazonPageViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+	 */
+	offAmazonPageViewsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+	 */
+	offAmazonPageViewsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+	 */
+	offAmazonPageViewsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+	 */
+	offAmazonPurchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+	 */
+	offAmazonPurchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+	 */
+	offAmazonPurchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+	 */
+	offAmazonSales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+	 */
+	offAmazonSalesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+	 */
+	offAmazonSalesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+	 */
+	offAmazonSearches: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+	 */
+	offAmazonSearchesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+	 */
+	offAmazonSearchesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+	 */
+	offAmazonSearchesValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+	 */
+	offAmazonSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+	 */
+	offAmazonSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+	 */
+	offAmazonSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+	 */
+	offAmazonSignUpsValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+	 */
+	offAmazonSubscribe: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+	 */
+	offAmazonSubscribeFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+	 */
+	offAmazonSubscribeFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+	 */
+	offAmazonSubscribeValueSum: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+	 */
+	offAmazonUnitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+	 */
+	offAmazonUnitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+	 */
+	offAmazonUnitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+	 */
+	omnichannelMetricFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field operatingSystem.value.
+	 */
+	operatingSystem: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+	 */
+	paidAppSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+	 */
+	paidAppSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+	 */
+	paidAppSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+	 */
+	paidSubscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+	 */
+	paidSubscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+	 */
+	paidSubscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+	 */
+	pausesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+	 */
+	pausesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field placementClassification.value.
+	 */
+	placementClassification: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field placement.name.
+	 */
+	placementName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field placementSize.value.
+	 */
+	placementSize: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+	 */
+	playsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field postalCode.value.
+	 */
+	postalCode: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+	 */
+	productReviewPageVisits: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+	 */
+	productReviewPageVisitsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+	 */
+	productReviewPageVisitsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+	 */
+	productReviewPageVisitsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+	 */
+	productReviewPageVisitsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+	 */
+	productReviewPageVisitsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+	 */
+	productReviewPageVisitsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+	 */
+	productReviewPageVisitsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+	 */
+	productReviewPageVisitsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+	 */
+	progressAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+	 */
+	purchases: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+	 */
+	purchasesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+	 */
+	purchasesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+	 */
+	purchasesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+	 */
+	purchasesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+	 */
+	purchasesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+	 */
+	purchasesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+	 */
+	purchasesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+	 */
+	purchasesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field region.name.
+	 */
+	regionName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+	 */
+	rentals: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+	 */
+	rentalsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+	 */
+	rentalsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+	 */
+	replaysVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+	 */
+	resumesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+	 */
+	resumesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+	 */
+	rewardCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+	 */
+	rewardGrants: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+	 */
+	rewindsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.sales.
+	 */
+	sales: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+	 */
+	salesFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+	 */
+	salesFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+	 */
+	salesFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+	 */
+	salesFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+	 */
+	salesFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+	 */
+	salesFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+	 */
+	salesHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+	 */
+	salesPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field searchTerm.value.
+	 */
+	searchTerm: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field siteApp.value.
+	 */
+	siteApp: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+	 */
+	skipsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+	 */
+	skipsBackVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+	 */
+	skipsForwardVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+	 */
+	startsAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+	 */
+	startsVideoAd: number | null;
+	/**
+	 * streamBatch.version of the file the row came from; a row is replaced only by a higher version. A BIGINT, read as a string of digits.
+	 */
+	streamBatchVersion: Int8;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+	 */
+	subscribeAndSaveSubscriptions: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+	 */
+	subscribeAndSaveSubscriptionsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+	 */
+	subscribeAndSaveSubscriptionsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+	 */
+	subscribeAndSaveSubscriptionsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+	 */
+	subscribeAndSaveSubscriptionsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+	 */
+	subscriptionSignUps: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+	 */
+	subscriptionSignUpsFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+	 */
+	subscriptionSignUpsFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+	 */
+	supplyCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field supplySource.name.
+	 */
+	supplySourceName: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+	 */
+	thirdPartyFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+	 */
+	thirdPartyFeesCm360: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+	 */
+	thirdPartyFeesCm360Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+	 */
+	thirdPartyFeesComscore: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+	 */
+	thirdPartyFeesComscoreAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+	 */
+	thirdPartyFeesCpm1: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+	 */
+	thirdPartyFeesCpm1Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+	 */
+	thirdPartyFeesCpm2: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+	 */
+	thirdPartyFeesCpm2Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+	 */
+	thirdPartyFeesCpm3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+	 */
+	thirdPartyFeesCpm3Absorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+	 */
+	thirdPartyFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+	 */
+	thirdPartyFeesDoubleVerifyAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+	 */
+	thirdPartyFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+	 */
+	thirdPartyFeesIasAbsorbed: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+	 */
+	thirdPartyPrebidFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+	 */
+	thirdPartyPrebidFeesDoubleVerify: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+	 */
+	thirdPartyPrebidFeesIas: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+	 */
+	thirdPartyPrebidFeesNewsGuard: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+	 */
+	thirdPartyPrebidFeesOracleDataCloud: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+	 */
+	thirdPartyPrebidFeesPeer39: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+	 */
+	thirdPartyPrebidFeesPixalate: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+	 */
+	thirdPartyPrebidFeesScope3: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+	 */
+	thirdQuartileAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+	 */
+	thirdQuartileVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field timeZone.value.
+	 */
+	timeZone: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+	 */
+	totalCost: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+	 */
+	totalFees: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+	 */
+	trailerPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+	 */
+	trailerPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+	 */
+	trailerPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+	 */
+	unitsSold: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+	 */
+	unitsSoldFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+	 */
+	unitsSoldFromClicksHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+	 */
+	unitsSoldFromClicksPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+	 */
+	unitsSoldFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+	 */
+	unitsSoldFromViewsHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+	 */
+	unitsSoldFromViewsPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+	 */
+	unitsSoldHalo: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+	 */
+	unitsSoldPromoted: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+	 */
+	unmutesAudioAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+	 */
+	unmutesVideoAd: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field videoPlacementType.value.
+	 */
+	videoPlacementType: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field videoPlayerSize.value.
+	 */
+	videoPlayerSize: string | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+	 */
+	videoStreamPlays: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+	 */
+	videoStreamPlaysFromClicks: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+	 */
+	videoStreamPlaysFromViews: number | null;
+	/**
+	 * Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.
+	 */
+	viewableImpressions: number | null;
 }
 
 /**
@@ -7872,6 +20697,13 @@ export interface DB {
 	amzadapi_exports_v1__target: DbTable_amzadapi_exports_v1__target;
 	amzadapi_reports_v1__product01__byDay: DbTable_amzadapi_reports_v1__product01__byDay;
 	amzadapi_reports_v1__search_asin_placement__byDay: DbTable_amzadapi_reports_v1__search_asin_placement__byDay;
+	amzagg_adsPerformance__adGroupProductDay: DbTable_amzagg_adsPerformance__adGroupProductDay;
+	amzagg_adsPerformance__campaignPlacementDay: DbTable_amzagg_adsPerformance__campaignPlacementDay;
+	amzagg_adsPerformance__campaignPlacementHour: DbTable_amzagg_adsPerformance__campaignPlacementHour;
+	amzagg_adsPerformance__detailDay: DbTable_amzagg_adsPerformance__detailDay;
+	amzagg_adsPerformance__storeDay: DbTable_amzagg_adsPerformance__storeDay;
+	amzagg_adsPerformance__storeHour: DbTable_amzagg_adsPerformance__storeHour;
+	amzagg_adsPerformance__targetDay: DbTable_amzagg_adsPerformance__targetDay;
 	amzagg_profit__accountLine: DbTable_amzagg_profit__accountLine;
 	amzagg_profit__adSkuDay: DbTable_amzagg_profit__adSkuDay;
 	amzagg_profit__ledgerDay: DbTable_amzagg_profit__ledgerDay;
@@ -7890,6 +20722,7 @@ export interface DB {
 	amzfact_ledger_saleLine: DbTable_amzfact_ledger_saleLine;
 	amzfact_ledger_transaction: DbTable_amzfact_ledger_transaction;
 	amzfact_sku_identity: DbTable_amzfact_sku_identity;
+	amzms_adsPerformance_v1: DbTable_amzms_adsPerformance_v1;
 	amzms_v1__adgroups: DbTable_amzms_v1__adgroups;
 	amzms_v1__ads: DbTable_amzms_v1__ads;
 	amzms_v1__budget_usage: DbTable_amzms_v1__budget_usage;
