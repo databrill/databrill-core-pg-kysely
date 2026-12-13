@@ -41,7 +41,7 @@ jobs:
                   # formatted by that version; a different one here could fail
                   # `fmt:check` on content this repo cannot fix, since the fix would
                   # have to be made upstream and re-synced.
-                  deno-version: "2.9.8"
+                  deno-version: "2.9.9"
 
             - name: Restore Deno cache
               uses: actions/cache@v6

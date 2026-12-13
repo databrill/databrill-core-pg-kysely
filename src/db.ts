@@ -838,6 +838,43 @@ export interface DbView_amazon_sales_and_traffic {
 }
 
 /**
+ * The newest Amazon Best Sellers Rank per marketplace, ASIN and category,
+ * written by the Catalog Items fetch only. Each category keeps its own
+ * observation time, so a category the newest fetch of an ASIN left out keeps
+ * its last rank and an older time. The history, one row per run of an
+ * unchanged rank, is in the amazon_sales_rank__<code> tables, one per
+ * marketplace.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amazon_sales_rank_latest {
+	/**
+	 * ASIN the rank is for
+	 */
+	asin: string;
+	/**
+	 * Category the rank is in: for a subcategory the browse-node id Amazon sends as classificationId, for a department Amazon's websiteDisplayGroup without its _display_on_website suffix
+	 */
+	categoryId: string;
+	/**
+	 * Kind of category: 0 a department (Amazon's displayGroupRanks), 1 a subcategory (Amazon's classificationRanks)
+	 */
+	categoryType: number;
+	/**
+	 * Amazon marketplace id the rank was fetched for
+	 */
+	marketplaceId: string;
+	/**
+	 * Best Sellers Rank of the ASIN in the category at that fetch; 1 is the best seller
+	 */
+	rank: number;
+	/**
+	 * Fetch time of the newest Catalog Items fetch that returned a rank for this ASIN and category, including one that confirmed an unchanged rank. Only a later fetch replaces the row; a category that fetch leaves out keeps its older time.
+	 */
+	time: InstantColumn;
+}
+
+/**
  * One row per (merchant, marketplace) storefront the seller sells on, with its
  * marketplace code, country and display name. isReal is false for the
  * synthetic entries Amazon returns alongside genuine storefronts, such as the
@@ -862,8 +899,8 @@ export interface DbTable_amazon_store {
  * profile a person assigned to it by hand. entityId is that profile's ENTITY
  * id, which the advertising report tables carry in their merchantId column for
  * a Vendor profile, so a query joins a Vendor store to its advertising rows
- * through this table. entityId IS NULL means no profile is assigned (an
- * assignment was removed); readers filter entityId IS NOT NULL.
+ * through this table. A removed assignment keeps its row and its entityId,
+ * with deletedAt set; readers filter deletedAt IS NULL.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -873,9 +910,13 @@ export interface DbTable_amazon_vendor_adapi_profile {
 	 */
 	createdAt: InstantColumn;
 	/**
-	 * The assigned Advertising API profile's ENTITY id. It is the value the advertising report tables carry in their `merchantId` column for a Vendor profile, so joining on it connects a Vendor store to its advertising rows. NULL means no profile is assigned (the assignment was removed); filter `entityId IS NOT NULL`
+	 * When the assignment was removed; null while it is assigned. Filter `deletedAt IS NULL` for the current assignments
 	 */
-	entityId: string | null;
+	deletedAt: InstantColumn | null;
+	/**
+	 * The assigned Advertising API profile's ENTITY id. It is the value the advertising report tables carry in their `merchantId` column for a Vendor profile, so joining on it connects a Vendor store to its advertising rows. Kept when the assignment is removed
+	 */
+	entityId: string;
 	/**
 	 * Amazon marketplace ID of the marketplace the assignment is for
 	 */
@@ -885,7 +926,7 @@ export interface DbTable_amazon_vendor_adapi_profile {
 	 */
 	merchantId: string;
 	/**
-	 * When this row last changed, including a removal that set `entityId` to NULL
+	 * When this row was last written, including when `deletedAt` was set or cleared
 	 */
 	updatedAt: InstantColumn;
 }
@@ -1328,6 +1369,74 @@ export interface DbTable_amzadapi_exports_v1__target {
 	 * Target type: AUTO, KEYWORD, PRODUCT, PRODUCT_AUDIENCE, PRODUCT_CATEGORY
 	 */
 	targetType: string;
+}
+
+/**
+ * One row per Amazon store of the workspace that has had an Amazon Ads
+ * profile, holding the profile Databrill's Ads data retrieval uses for that
+ * store. A store that no longer has one keeps its row with deletedAt set;
+ * readers filter deletedAt IS NULL. merchantId and marketplaceId identify the
+ * store as in amazon_store.
+ *
+ * Read-only: it is not in `WritableDB`.
+ */
+export interface DbTable_amzadapi_profiles_v2 {
+	/**
+	 * Two-letter country code of the profile (e.g., US, DE)
+	 */
+	countryCode: string;
+	/**
+	 * When this row was first written
+	 */
+	createdAt: InstantColumn;
+	/**
+	 * Three-letter currency code of the profile (e.g., USD, EUR)
+	 */
+	currencyCode: string | null;
+	/**
+	 * Daily budget limit Amazon reports for this profile (null if not set)
+	 */
+	dailyBudget: number | null;
+	/**
+	 * When the store stopped having a profile; null while it has one. Filter `deletedAt IS NULL` for the current profiles
+	 */
+	deletedAt: InstantColumn | null;
+	/**
+	 * Amazon marketplace ID of the store, the same value `amazon_store.marketplaceId` carries
+	 */
+	marketplaceId: string;
+	/**
+	 * The Amazon store's merchant id, the same value `amazon_store.merchantId` carries for that store
+	 */
+	merchantId: string;
+	/**
+	 * Display name of the profile as Amazon reports it
+	 */
+	name: string | null;
+	/**
+	 * The Amazon Ads profile id, as amzadapi_billing_v3__invoice.profileId carries it
+	 */
+	profileId: string;
+	/**
+	 * Profile subtype as Amazon reports it, null when Amazon gives none
+	 */
+	subType: string | null;
+	/**
+	 * Timezone of the profile (e.g., America/Los_Angeles)
+	 */
+	timezone: string | null;
+	/**
+	 * Profile type as Amazon reports it (e.g., seller, vendor)
+	 */
+	type: string;
+	/**
+	 * When this row last changed, including when `deletedAt` was set or cleared
+	 */
+	updatedAt: InstantColumn;
+	/**
+	 * Whether Amazon reports a valid payment method configured for this profile
+	 */
+	validPaymentMethod: boolean | null;
 }
 
 /**
@@ -17634,10 +17743,11 @@ export interface DbTable_amzspstream_ANY_OFFER_CHANGED {
 /**
  * The newest Amazon ANY_OFFER_CHANGED notification per merchant, marketplace
  * and ASIN, split into columns: the offers, each element of the notification's
- * Summary, and extras for every key without a column. A notification replaces
- * the row only when its timeOfOfferChange is later, so one delivered late
- * never overwrites a newer state. Every notification is kept in
- * amzspstream_ANY_OFFER_CHANGED.
+ * Summary except SalesRankings, and extras for every key without a column. A
+ * notification replaces the row only when its timeOfOfferChange is later, so
+ * one delivered late never overwrites a newer state. Every notification is
+ * kept verbatim in amzspstream_ANY_OFFER_CHANGED; Best Sellers Ranks come from
+ * the Catalog Items fetch, in amazon_sales_rank_latest.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -17659,7 +17769,7 @@ export interface DbTable_amzspstream_ANY_OFFER_CHANGED_latest {
 	 */
 	eventTime: InstantColumn;
 	/**
-	 * Every key of the notification payload that has no column, at its place in the payload (top level, under Summary or under OfferChangeTrigger), and any value that did not fit its column, so the columns and extras together hold the whole payload. An empty object when every key has a column.
+	 * Every key of the notification payload that has no column, at its place in the payload (top level, under Summary or under OfferChangeTrigger), and any value that did not fit its column, so the columns and extras together hold the whole payload, except Summary.SalesRankings, which is not kept here (the archive amzspstream_ANY_OFFER_CHANGED holds it). An empty object when every key has a column.
 	 */
 	extras: Json;
 	/**
@@ -17710,10 +17820,6 @@ export interface DbTable_amzspstream_ANY_OFFER_CHANGED_latest {
 	 * When the consumer processed the notification this row holds
 	 */
 	receivedAt: InstantColumn;
-	/**
-	 * Summary.SalesRankings as Amazon sent it (an array of ProductCategoryId and Rank); null when the notification has none or one of another structure (then it is in extras)
-	 */
-	salesRankings: Json | null;
 	/**
 	 * OfferChangeTrigger.TimeOfOfferChange, when Amazon says the offers changed. Orders the notifications of one key: the row is replaced only by a notification with a later value.
 	 */
@@ -20687,6 +20793,7 @@ export interface DB {
 	amazon_orders_by_day_and_sku: DbView_amazon_orders_by_day_and_sku;
 	amazon_product_type_keyword: DbTable_amazon_product_type_keyword;
 	amazon_sales_and_traffic: DbView_amazon_sales_and_traffic;
+	amazon_sales_rank_latest: DbTable_amazon_sales_rank_latest;
 	amazon_store: DbTable_amazon_store;
 	amazon_vendor_adapi_profile: DbTable_amazon_vendor_adapi_profile;
 	amzadapi_billing_v3__invoice: DbTable_amzadapi_billing_v3__invoice;
@@ -20695,6 +20802,7 @@ export interface DB {
 	amzadapi_exports_v1__adgroup: DbTable_amzadapi_exports_v1__adgroup;
 	amzadapi_exports_v1__campaign: DbTable_amzadapi_exports_v1__campaign;
 	amzadapi_exports_v1__target: DbTable_amzadapi_exports_v1__target;
+	amzadapi_profiles_v2: DbTable_amzadapi_profiles_v2;
 	amzadapi_reports_v1__product01__byDay: DbTable_amzadapi_reports_v1__product01__byDay;
 	amzadapi_reports_v1__search_asin_placement__byDay: DbTable_amzadapi_reports_v1__search_asin_placement__byDay;
 	amzagg_adsPerformance__adGroupProductDay: DbTable_amzagg_adsPerformance__adGroupProductDay;

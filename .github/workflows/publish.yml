@@ -41,7 +41,7 @@ jobs:
             - uses: denoland/setup-deno@v2
               with:
                   # Keep in step with ci.yml; see the note there.
-                  deno-version: "2.9.8"
+                  deno-version: "2.9.9"
 
             # A tag that disagrees with deno.json is the classic release mistake: JSR
             # publishes the manifest version, so `v0.2.0` over a manifest still saying
