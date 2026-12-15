@@ -13058,11 +13058,12 @@ export interface DbTable_amzagg_profit__orderItemSurchargeDay {
  * Per-day FBA inventory history at the physical grain: one row per (merchant,
  * marketplace, FNSKU) and marketplace-local calendar date, with the lowest,
  * highest, first and last fulfillable and buyable future-supply quantities
- * among the changes recorded that day. A row exists only for a day on which
- * the FNSKU's row in amzfact_fnsku_fbaInventory_latest changed, so a missing
- * day means unchanged since the previous row. The value carried into a day is
- * the previous row's Last, and the whole day's highest and lowest are
- * GREATEST(Max, previous Last) and LEAST(Min, previous Last).
+ * among accepted content changes from poll responses and inventory
+ * notifications. A row exists only for a day on which the FNSKU's content in
+ * amzfact_fnsku_fbaInventory_latest changed; source freshness alone writes no
+ * history. A missing day means unchanged since the previous row. The value
+ * carried into a day is the previous row's Last, and the whole day's highest
+ * and lowest are GREATEST(Max, previous Last) and LEAST(Min, previous Last).
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -13127,10 +13128,11 @@ export interface DbTable_amzfact_fnsku_fbaInventory_history {
 
 /**
  * Current FBA inventory at the physical grain: one row per (merchant,
- * marketplace, FNSKU), with the whole quantity tree flattened. Derived from
- * amzspapi_fbaInventory_v1__InventorySummary, whose per-seller-SKU grain
- * repeats a commingled FNSKU once per label and overstates units. Per-day
- * history is in amzfact_fnsku_fbaInventory_history.
+ * marketplace, FNSKU), with the whole quantity tree flattened. Poll responses
+ * and validated inventory notifications update it in observation order.
+ * Notifications retain poll-only details with freshness observedAtPoll; mapped
+ * quantities follow the later accepted poll/stream instant. Per-day
+ * content-change history is in amzfact_fnsku_fbaInventory_history.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -13141,11 +13143,11 @@ export interface DbTable_amzfact_fnsku_fbaInventory_latest {
 	asin: string | null;
 	carrierDamagedQuantity: number | null;
 	/**
-	 * Item condition as the seller described it. Not part of the key; the writer reports an FNSKU whose summaries disagree on it.
+	 * Item condition reported by the poll, retained by notification updates. Freshness is observedAtPoll; null when unknown. The writer reports an FNSKU whose summaries disagree on condition.
 	 */
 	condition: string | null;
 	/**
-	 * Digest over the quantity and identity state, used as the upsert's whereDistinct guard so an unchanged FNSKU row is not rewritten
+	 * Digest over the resulting ASIN, condition and all quantities after source-specific merging. Observation metadata is excluded; only meaningful content changes advance updatedAt and history.
 	 */
 	contentHash: string;
 	createdAt: InstantColumn;
@@ -13175,11 +13177,11 @@ export interface DbTable_amzfact_fnsku_fbaInventory_latest {
 	 */
 	merchantId: string;
 	/**
-	 * Instant the poll response reported this state, not our write clock
+	 * Request instant of the latest accepted poll observation, including unchanged readings. Freshness of condition, reserved future supply and researching/unfulfillable breakdowns retained by stream updates; null when no poll observation has been accepted.
 	 */
 	observedAtPoll: InstantColumn | null;
 	/**
-	 * Instant the notification stream reported this state. Always null until that writer exists.
+	 * EventTime of the latest accepted inventory notification, including unchanged readings. ASIN and mapped quantities are as of the later accepted poll/stream instant; null when no stream observation was accepted.
 	 */
 	observedAtStream: InstantColumn | null;
 	pendingCustomerOrderQuantity: number | null;
@@ -13188,17 +13190,20 @@ export interface DbTable_amzfact_fnsku_fbaInventory_latest {
 	researchingQuantityInMidTerm: number | null;
 	researchingQuantityInShortTerm: number | null;
 	/**
-	 * Units of future supply Amazon reports as reserved. Returned by the API under inventoryDetails.futureSupplyQuantity but absent from Amazon's published model. Not part of totalQuantity. Null when not reported, never 0.
+	 * Units of future supply Amazon reports as reserved. Returned by the API under inventoryDetails.futureSupplyQuantity but absent from Amazon's published model. Not part of totalQuantity. Retained by notification updates, with freshness observedAtPoll. Unknown values are null; reported zero remains zero.
 	 */
 	reservedFutureSupplyQuantity: number | null;
 	/**
-	 * Which writer last wrote this row. A literal union so a second source needs no DDL.
+	 * Source of the latest accepted observation, including observations with unchanged content
 	 */
 	source: string;
 	totalQuantity: number | null;
 	totalResearchingQuantity: number | null;
 	totalReservedQuantity: number | null;
 	totalUnfulfillableQuantity: number | null;
+	/**
+	 * Observation instant of the last change to ASIN, condition or quantities
+	 */
 	updatedAt: InstantColumn;
 	warehouseDamagedQuantity: number | null;
 }
@@ -13788,7 +13793,7 @@ export interface DbTable_amzfact_sku_identity {
 	 */
 	condition: string | null;
 	/**
-	 * Digest over (fnsku, asin, condition), used as the upsert's whereDistinct guard so an unchanged identity is not rewritten
+	 * Digest over (fnsku, asin, condition); observation metadata is excluded. Unchanged identity preserves updatedAt while accepted observations advance observedAtPoll.
 	 */
 	contentHash: string;
 	createdAt: InstantColumn;
@@ -13801,7 +13806,7 @@ export interface DbTable_amzfact_sku_identity {
 	 */
 	merchantId: string;
 	/**
-	 * Instant the poll response reported this identity, not our write clock
+	 * Request instant of the latest accepted poll observation, including unchanged identity readings
 	 */
 	observedAtPoll: InstantColumn | null;
 	/**
@@ -13809,9 +13814,12 @@ export interface DbTable_amzfact_sku_identity {
 	 */
 	sku: string;
 	/**
-	 * Which writer last wrote this row. A literal union so a second source needs no DDL.
+	 * Source of the latest accepted identity observation: poll
 	 */
 	source: string;
+	/**
+	 * Observation instant of the last change to FNSKU, ASIN or condition
+	 */
 	updatedAt: InstantColumn;
 }
 
@@ -16224,10 +16232,14 @@ export interface DbTable_amzms_v1__targets {
 }
 
 /**
- * Latest observation time per (type, merchant, marketplace, ASIN) across the
- * listing and orders report sources. deleted flips to true when an ASIN drops
- * out of a snapshot source such as the all-listings or open-listings report;
- * the orders writer never sets it.
+ * Latest observation time per (type, merchant, marketplace, ASIN), from the
+ * listings and orders reports and from the Catalog Items fetch:
+ * amazon_sales_rank is the last fetch that returned a sales rank for the ASIN,
+ * amazon_catalog_item the last fetch that requested the ASIN. deleted flips to
+ * true when an ASIN drops out of a snapshot source such as the all-listings or
+ * open-listings report, and on an amazon_catalog_item row when Amazon did not
+ * return the requested ASIN; a later observation sets it back to false. The
+ * orders report and the amazon_sales_rank rows never set it.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -18404,7 +18416,7 @@ export interface DbTable_brand_config_amazon_attributes {
 	 */
 	source: string;
 	updatedAt: Generated<InstantColumn>;
-	value: Numeric;
+	value: number;
 }
 
 /**
@@ -18606,7 +18618,7 @@ export interface DbTable_brand_config_business_attributes {
 	 */
 	source: string;
 	updatedAt: Generated<InstantColumn>;
-	value: Numeric;
+	value: number;
 }
 
 /**
