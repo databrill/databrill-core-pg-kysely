@@ -16844,7 +16844,6 @@ export interface DbTable_amzreport_SETTLEMENT_V2 {
  * Read-only: it is not in `WritableDB`.
  */
 export interface DbTable_amzreport_SETTLEMENT_V2__summary {
-	created_at: InstantColumn;
 	currency: string;
 	deposit_date: InstantColumn;
 	merchant_id: string;
@@ -16852,7 +16851,6 @@ export interface DbTable_amzreport_SETTLEMENT_V2__summary {
 	settlement_id: string;
 	settlement_start_date: InstantColumn;
 	total_amount: number;
-	updated_at: InstantColumn;
 }
 
 /**
@@ -17040,14 +17038,17 @@ export interface DbTable_amzspapi_awd_v2024__InboundOrder {
 /**
  * An AWD inbound shipment on the supplier-to-AWD leg, one row per (merchantId,
  * shipmentId). Rows are seeded from shipment listings, which touch lastSeenAt,
- * then enriched by a detail call, which sets lastFetchedAt. A listed
- * shipmentUpdatedAt moving past the stored value is what triggers the next
- * detail fetch, including after the shipment has closed.
+ * then enriched by a detail call, which sets lastFetchedAt.
+ * completedDetailUpdatedAt records the API update timestamp whose details and
+ * SKU quantities committed together. A listing newer than that timestamp, or
+ * an unknown completed detail version, triggers the next detail fetch,
+ * including after the shipment has closed.
  *
  * Read-only: it is not in `WritableDB`.
  */
 export interface DbTable_amzspapi_awd_v2024__InboundShipment {
 	carrierCode: string | null;
+	completedDetailUpdatedAt: InstantColumn | null;
 	destinationAddress: Json | null;
 	destinationRegion: string | null;
 	externalReferenceId: string | null;
@@ -17078,7 +17079,7 @@ export interface DbTable_amzspapi_awd_v2024__InboundShipment {
 	 */
 	shipmentStatus: string;
 	/**
-	 * API updatedAt; drives the detail-fetch decision
+	 * API updatedAt from the latest stored summary or detail response
 	 */
 	shipmentUpdatedAt: InstantColumn;
 	trackingId: string | null;
