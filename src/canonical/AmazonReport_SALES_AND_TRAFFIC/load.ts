@@ -472,7 +472,7 @@ function keyExpression(sourceKey: string, column: string): Result.Result<RawBuil
 /**
  * The family an ASIN belongs to, resolved per country.
  *
- * `countryToFamily` is a per-country OVERRIDE map (`{ "US": "family-us" }`), so
+ * `locationToFamily` is a per-country OVERRIDE map (`{ "US": "family-us" }`), so
  * an ASIN can belong to different families in different countries and reading
  * the flat `family` column alone reports the wrong one wherever an override
  * exists. Resolving per (ASIN, country) BEFORE grouping means a cross-country
@@ -485,7 +485,7 @@ function keyExpression(sourceKey: string, column: string): Result.Result<RawBuil
  * instead.
  */
 function familyExpression(): RawBuilder<unknown> {
-	return sql`COALESCE(${sql.ref("f.countryToFamily")}->>${sql.ref("s.countryCode")}, ${sql.ref("f.family")}, ${
+	return sql`COALESCE(${sql.ref("f.locationToFamily")}->>${sql.ref("s.countryCode")}, ${sql.ref("f.family")}, ${
 		sql.lit(MISSING_FAMILY)
 	})`;
 }

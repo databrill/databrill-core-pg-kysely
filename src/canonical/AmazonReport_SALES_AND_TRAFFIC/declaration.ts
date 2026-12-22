@@ -80,7 +80,7 @@ export const AMAZON_REPORT_SALES_AND_TRAFFIC: CanonicalDeclaration = {
 			level: "FAMILY",
 			keyColumns: ["family"],
 			source: "skuByDay",
-			note: "The family is resolved per (ASIN, country) through countryToFamily before grouping, so a " +
+			note: "The family is resolved per (ASIN, country) through locationToFamily before grouping, so a " +
 				"cross-country roll-up honours a per-country family override. ASINs with no family " +
 				"resolve to the MISSING bucket rather than disappearing.",
 		},

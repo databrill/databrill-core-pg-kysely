@@ -6261,11 +6261,11 @@ export interface DbTable_amzagg_adsPerformance__campaignPlacementHour {
 
 /**
  * Amazon Marketing Stream ads performance (ads-performance-v1) by day:
- * amzms_adsPerformance_v1 summed over the hours of each date, one row per
- * store, local date and dimension combination (dimKey), with every dimension
- * column. date is the row's own local date in timeZone, not converted to the
- * store's time zone. Deleted rows are left out; metrics whose sum is zero are
- * NULL.
+ * amzms_adsPerformance_v1 summed over the hours of each local date in the
+ * store's time zone, one row per store, date and dimension combination
+ * (dimKey), with every dimension column. A row delivered in another time zone
+ * counts on the store date of its hour. Deleted rows are left out; metrics
+ * whose sum is zero are NULL.
  *
  * Read-only: it is not in `WritableDB`.
  */
@@ -6651,7 +6651,7 @@ export interface DbTable_amzagg_adsPerformance__detailDay {
 	 */
 	customFeeBundle: number | null;
 	/**
-	 * Local date of the row in its timeZone, as Amazon delivers it (date.value).
+	 * Local date in the store's time zone (the marketplace's).
 	 */
 	date: PlainDateColumn;
 	/**
@@ -18368,20 +18368,23 @@ export interface DbTable_amzspstream_REPORT_PROCESSING_FINISHED {
 /**
  * Customer-editable per-ASIN configuration: the ontology variant and product
  * family an ASIN belongs to, its display labels with optional per-country
- * overrides, and a description.
+ * overrides, its historical family and discontinuation metadata, and a
+ * description.
  *
  * Writable: it is in `WritableDB`, so it can be written through the `write`
  * handle `createDb()` returns.
  */
 export interface DbTable_brand_config_amazon_asin {
 	asin: string;
-	countryToFamily: Json | null;
 	countryToLabelInFamily: Json | null;
 	createdAt: Generated<InstantColumn>;
 	description: string | null;
+	discontinuedAt: InstantColumn | null;
 	family: string | null;
+	familyHistorical: string | null;
 	labelInFamily: string | null;
 	labelStandalone: string | null;
+	locationToFamily: Json | null;
 	msku: string | null;
 	updatedAt: Generated<InstantColumn>;
 }
@@ -18680,22 +18683,25 @@ export interface DbTable_brand_config_ontology_variant {
  * resolved, one row per configured ASIN. `data` is the VARIANT's resolved
  * property values and is null for an ASIN with no variant. `variantCategory`
  * and `familyCategory` are reported separately because an ASIN can be assigned
- * to a family whose category differs from its variant's. ONLY ASINs that
- * resolve to a variant or to a family appear: an ASIN configured with neither
- * is filtered out, so this view is not a complete list of configured ASINs.
+ * to a family whose category differs from its variant's. The historical family
+ * and discontinuation timestamp are included. ONLY ASINs that resolve to a
+ * variant or to a family appear: an ASIN configured with neither is filtered
+ * out, so this view is not a complete list of configured ASINs.
  *
  * Read-only: it is not in `WritableDB`.
  */
 export interface DbView_brand_ontology_amazon_asin {
 	asin: string | null;
-	countryToFamily: Json | null;
 	countryToLabelInFamily: Json | null;
 	data: Json | null;
 	description: string | null;
+	discontinuedAt: InstantColumn | null;
 	family: string | null;
 	familyCategory: string | null;
+	familyHistorical: string | null;
 	labelInFamily: string | null;
 	labelStandalone: string | null;
+	locationToFamily: Json | null;
 	msku: string | null;
 	variantCategory: string | null;
 }

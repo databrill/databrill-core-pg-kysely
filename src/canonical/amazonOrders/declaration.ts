@@ -88,7 +88,7 @@ const AMAZON_ORDERS: CanonicalDeclaration = {
 			level: "FAMILY",
 			keyColumns: ["family"],
 			source: "orders",
-			note: "Family is resolved per (ASIN, country) through countryToFamily. Unconfigured ASINs use " +
+			note: "Family is resolved per (ASIN, country) through locationToFamily. Unconfigured ASINs use " +
 				"the MISSING bucket.",
 		},
 		{

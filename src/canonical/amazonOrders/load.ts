@@ -400,7 +400,7 @@ function keyExpression(column: string, currency: RawBuilder<unknown>): Result.Re
 }
 
 function familyExpression(): RawBuilder<unknown> {
-	return sql`COALESCE(${sql.ref("f.countryToFamily")}->>${sql.ref("m.country_code")}, ${sql.ref("f.family")}, ${
+	return sql`COALESCE(${sql.ref("f.locationToFamily")}->>${sql.ref("m.country_code")}, ${sql.ref("f.family")}, ${
 		sql.lit(MISSING_FAMILY)
 	})`;
 }
