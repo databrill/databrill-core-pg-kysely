@@ -52,14 +52,7 @@ export interface SslModeResolution {
 }
 
 /** The modes libpq accepts, in its own order, for the error message. */
-const SSL_MODES: readonly string[] = [
-	"disable",
-	"allow",
-	"prefer",
-	"require",
-	"verify-ca",
-	"verify-full",
-];
+const SSL_MODES: readonly string[] = ["disable", "allow", "prefer", "require", "verify-ca", "verify-full"];
 
 /**
  * The query parameters this package reads and therefore removes.
@@ -224,12 +217,7 @@ export function resolveSslMode(
  * stop. The dummy host is never used for anything but finding the query.
  */
 function parseConnectionUri(connectionString: string): URL | undefined {
-	for (
-		const candidate of [
-			connectionString,
-			connectionString.replace("@/", "@___DUMMY___/"),
-		]
-	) {
+	for (const candidate of [connectionString, connectionString.replace("@/", "@___DUMMY___/")]) {
 		let url: URL;
 		try {
 			url = new URL(candidate);
@@ -261,19 +249,14 @@ function stripConsumedParameters(connectionString: string): string {
 		return connectionString;
 	}
 	const hashIndex = connectionString.indexOf("#", queryStart);
-	const rawQuery = hashIndex === -1
-		? connectionString.slice(queryStart + 1)
-		: connectionString.slice(queryStart + 1, hashIndex);
+	const rawQuery =
+		hashIndex === -1 ? connectionString.slice(queryStart + 1) : connectionString.slice(queryStart + 1, hashIndex);
 	const fragment = hashIndex === -1 ? "" : connectionString.slice(hashIndex);
 	const head = connectionString.slice(0, queryStart);
 
-	const kept = rawQuery.split("&").filter(
-		function isKept(rawPair: string): boolean {
-			return !CONSUMED_PARAMETERS.includes(
-				decodeQueryComponent(rawKey(rawPair)),
-			);
-		},
-	);
+	const kept = rawQuery.split("&").filter(function isKept(rawPair: string): boolean {
+		return !CONSUMED_PARAMETERS.includes(decodeQueryComponent(rawKey(rawPair)));
+	});
 	if (kept.length === 0) {
 		return head + fragment;
 	}

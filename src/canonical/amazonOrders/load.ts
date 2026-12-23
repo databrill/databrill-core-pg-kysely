@@ -1,4 +1,4 @@
-import { Effect, Result } from "effect";
+import { DateTime, Effect, Result } from "effect";
 import {
 	type AliasedRawBuilder,
 	type CompiledQuery,
@@ -76,9 +76,9 @@ export function loadAmazonOrders(
 		if (spec === undefined) {
 			return yield* Effect.fail(
 				new Error(
-					`AmazonOrders does not offer the level ${request.level}. Offered: ${
-						AMAZON_ORDERS.levels.map((entry) => entry.level).join(", ")
-					}`,
+					`AmazonOrders does not offer the level ${request.level}. Offered: ${AMAZON_ORDERS.levels
+						.map((entry) => entry.level)
+						.join(", ")}`,
 				),
 			);
 		}
@@ -100,9 +100,10 @@ export function loadAmazonOrders(
 		} as const;
 
 		const needed = AMAZON_ORDERS.sources
-			.filter((candidate) =>
-				candidate.requiredByLevels.includes(request.level) ||
-				(candidate.key === "familyOntology" && (request.families ?? []).length > 0)
+			.filter(
+				(candidate) =>
+					candidate.requiredByLevels.includes(request.level) ||
+					(candidate.key === "familyOntology" && (request.families ?? []).length > 0),
 			)
 			.map((candidate) => candidate.relation);
 		const present = yield* probeRelations(db, runner, needed);
@@ -117,7 +118,8 @@ export function loadAmazonOrders(
 					level: request.level,
 					source: spec.source,
 					relation,
-					reason: AMAZON_ORDERS.sources.find((candidate) => candidate.relation === relation)?.whenAbsent ??
+					reason:
+						AMAZON_ORDERS.sources.find((candidate) => candidate.relation === relation)?.whenAbsent ??
 						`The relation ${relation} is not present on this database.`,
 				})),
 			};
@@ -126,10 +128,11 @@ export function loadAmazonOrders(
 		const freshness = yield* loadFreshness(db, runner, {
 			source: source.key,
 			relation: source.relation,
-			rule: "The newest observed order date, capped at the last marketplace-local calendar day after a " +
+			rule:
+				"The newest observed order date, capped at the last marketplace-local calendar day after a " +
 				"two-hour post-midnight buffer. ALL_ORDERS arrives hourly; the buffer covers its measured p95 " +
 				"delay and prevents a partially elapsed day from becoming the trailing-window anchor.",
-			query: ordersFreshnessQuery(stores),
+			query: ordersFreshnessQuery(stores, yield* DateTime.now),
 		});
 		if (freshness.anchorDate === null) {
 			return {
@@ -137,12 +140,14 @@ export function loadAmazonOrders(
 				window: null,
 				measures: [],
 				freshness,
-				unavailable: [{
-					level: request.level,
-					source: source.key,
-					relation: source.relation,
-					reason: `${source.whenAbsent} No order date in the 90-day freshness scan can anchor this request.`,
-				}],
+				unavailable: [
+					{
+						level: request.level,
+						source: source.key,
+						relation: source.relation,
+						reason: `${source.whenAbsent} No order date in the 90-day freshness scan can anchor this request.`,
+					},
+				],
 			};
 		}
 
@@ -169,9 +174,9 @@ function selectMeasures(request: AmazonOrdersRequest): Result.Result<readonly Ca
 		if (unknown.length > 0) {
 			return yield* Result.fail(
 				new Error(
-					`AmazonOrders does not offer ${unknown.join(", ")} at level ${request.level}. Offered: ${
-						offered.map((measure) => measure.name).join(", ")
-					}`,
+					`AmazonOrders does not offer ${unknown.join(", ")} at level ${request.level}. Offered: ${offered
+						.map((measure) => measure.name)
+						.join(", ")}`,
 				),
 			);
 		}
@@ -217,7 +222,7 @@ export function compileOrdersLevelQuery(
 			const selections: AliasedRawBuilder<OrderCellValue, string>[] = [
 				sql<OrderCellValue>`${bucket.label}`.as("period"),
 				...params.keyColumns.map((column, index) =>
-					sql<OrderCellValue>`${keyExpressions[index] ?? sql`NULL`}`.as(column)
+					sql<OrderCellValue>`${keyExpressions[index] ?? sql`NULL`}`.as(column),
 				),
 				...params.measures.map((measure, index) => sql<OrderCellValue>`${aggregates[index]}`.as(measure.name)),
 			];
@@ -241,48 +246,36 @@ function ordersQuery(db: Kysely<DB>, params: OrdersLevelQueryParams) {
 	return db
 		.selectFrom("amzreport_ALL_ORDERS as o")
 		.innerJoin("amazon_store as s", (join) =>
-			join
-				.onRef("s.merchantId", "=", "o.merchant_id")
-				.onRef("s.marketplaceId", "=", "o.marketplace_id"))
+			join.onRef("s.merchantId", "=", "o.merchant_id").onRef("s.marketplaceId", "=", "o.marketplace_id"),
+		)
 		.innerJoin("amazon_marketplace as m", "m.marketplace_id", "o.marketplace_id")
-		.$if(
-			params.request.level === "PARENT_ASIN",
-			(qb) =>
-				qb.leftJoin("amzspapi_catalog_items_v20220401__catalogitem as c", (join) =>
-					join
-						.onRef("c.marketplace_code", "=", "m.marketplace_code")
-						.onRef("c.asin", "=", "o.asin")),
+		.$if(params.request.level === "PARENT_ASIN", (qb) =>
+			qb.leftJoin("amzspapi_catalog_items_v20220401__catalogitem as c", (join) =>
+				join.onRef("c.marketplace_code", "=", "m.marketplace_code").onRef("c.asin", "=", "o.asin"),
+			),
 		)
 		.$if(needsFamily, (qb) => qb.leftJoin("brand_config_amazon_asin as f", "f.asin", "o.asin"))
-		.leftJoinLateral(
-			db.selectNoFrom(fxRateExpression(sourceCurrency).as("value")).as("fromFx"),
-			(join) => join.onTrue(),
+		.leftJoinLateral(db.selectNoFrom(fxRateExpression(sourceCurrency).as("value")).as("fromFx"), (join) =>
+			join.onTrue(),
 		)
-		.leftJoinLateral(
-			db.selectNoFrom(fxRateExpression(targetCurrency).as("value")).as("toFx"),
-			(join) => join.onTrue(),
+		.leftJoinLateral(db.selectNoFrom(fxRateExpression(targetCurrency).as("value")).as("toFx"), (join) =>
+			join.onTrue(),
 		)
 		.where("s.isReal", "=", true)
 		.where(sql<boolean>`COALESCE(${sql.ref("o.order_status")}, '') <> 'Cancelled'`)
 		.where(sql<boolean>`COALESCE(${sql.ref("o.item_status")}, '') <> 'Cancelled'`)
 		.where("o.asin", "is not", null)
 		.where(dateBetween(params.window))
-		.$if(
-			params.request.includeNonAmazonSalesChannels !== true,
-			(qb) => qb.where(sql<boolean>`COALESCE(${sql.ref("o.sales_channel")}, '') NOT LIKE 'Non-Amazon%'`),
+		.$if(params.request.includeNonAmazonSalesChannels !== true, (qb) =>
+			qb.where(sql<boolean>`COALESCE(${sql.ref("o.sales_channel")}, '') NOT LIKE 'Non-Amazon%'`),
 		)
 		.$if(params.stores.length > 0, (qb) => qb.where(storePairs(params.stores)))
-		.$if(
-			(params.request.countryCodes ?? []).length > 0,
-			(qb) => qb.where("m.country_code", "in", params.request.countryCodes ?? []),
+		.$if((params.request.countryCodes ?? []).length > 0, (qb) =>
+			qb.where("m.country_code", "in", params.request.countryCodes ?? []),
 		)
-		.$if(
-			(params.request.asins ?? []).length > 0,
-			(qb) => qb.where("o.asin", "in", params.request.asins ?? []),
-		)
-		.$if(
-			(params.request.families ?? []).length > 0,
-			(qb) => qb.where(familyExpression(), "in", params.request.families ?? []),
+		.$if((params.request.asins ?? []).length > 0, (qb) => qb.where("o.asin", "in", params.request.asins ?? []))
+		.$if((params.request.families ?? []).length > 0, (qb) =>
+			qb.where(familyExpression(), "in", params.request.families ?? []),
 		);
 }
 
@@ -341,11 +334,8 @@ function buildRow(
 	const values: Record<string, number | null> = {};
 	for (const measure of measures) {
 		const value = row[measure.name];
-		values[measure.name] = value === null || value === undefined
-			? null
-			: typeof value === "number"
-			? value
-			: Number(value);
+		values[measure.name] =
+			value === null || value === undefined ? null : typeof value === "number" ? value : Number(value);
 	}
 	const period = row["period"];
 	return { period: period === null || period === undefined ? "" : String(period), key, measures: values };
@@ -365,9 +355,9 @@ function timeBucket(
 			};
 		case "MONTH":
 			return {
-				label: sql`(date_trunc('month', ${
-					sql.ref("o.localdate")
-				}) + INTERVAL '1 month' - INTERVAL '1 day')::date::text`,
+				label: sql`(date_trunc('month', ${sql.ref(
+					"o.localdate",
+				)}) + INTERVAL '1 month' - INTERVAL '1 day')::date::text`,
 				groupBy: sql`date_trunc('month', ${sql.ref("o.localdate")})`,
 			};
 		case "TOTAL":
@@ -400,9 +390,9 @@ function keyExpression(column: string, currency: RawBuilder<unknown>): Result.Re
 }
 
 function familyExpression(): RawBuilder<unknown> {
-	return sql`COALESCE(${sql.ref("f.locationToFamily")}->>${sql.ref("m.country_code")}, ${sql.ref("f.family")}, ${
-		sql.lit(MISSING_FAMILY)
-	})`;
+	return sql`COALESCE(${sql.ref("f.locationToFamily")}->>${sql.ref("m.country_code")}, ${sql.ref("f.family")}, ${sql.lit(
+		MISSING_FAMILY,
+	)})`;
 }
 
 function aggregate(
@@ -430,14 +420,12 @@ function aggregate(
 			case "itemTaxAmount":
 				return sql`SUM(${convertMoney(sql`COALESCE(${sql.ref("o.item_tax")}, 0)::numeric`, requestedTarget)})`;
 			case "shippingAmount":
-				return sql`SUM(${
-					convertMoney(
-						sql`(COALESCE(${sql.ref("o.shipping_price")}::numeric, 0) + COALESCE(${
-							sql.ref("o.shipping_tax")
-						}::numeric, 0))`,
-						requestedTarget,
-					)
-				})`;
+				return sql`SUM(${convertMoney(
+					sql`(COALESCE(${sql.ref("o.shipping_price")}::numeric, 0) + COALESCE(${sql.ref(
+						"o.shipping_tax",
+					)}::numeric, 0))`,
+					requestedTarget,
+				)})`;
 		}
 		return yield* Result.fail(new Error(`AmazonOrders does not know the measure ${measure.name}`));
 	});
@@ -448,9 +436,10 @@ function completeMoneyAggregate(
 	sourceColumn: string,
 	requestedTarget: string | undefined,
 ): RawBuilder<unknown> {
-	return sql`CASE WHEN COUNT(${sql.ref(sourceColumn)}) = COUNT(*) THEN SUM(${
-		convertMoney(amount, requestedTarget)
-	}) ELSE NULL END`;
+	return sql`CASE WHEN COUNT(${sql.ref(sourceColumn)}) = COUNT(*) THEN SUM(${convertMoney(
+		amount,
+		requestedTarget,
+	)}) ELSE NULL END`;
 }
 
 function convertMoney(amount: RawBuilder<unknown>, requestedTarget: string | undefined): RawBuilder<unknown> {
@@ -495,9 +484,9 @@ function toRateExpression(target: RawBuilder<unknown>): RawBuilder<unknown> {
 }
 
 function dateBetween(window: { readonly dateFirst: string; readonly dateLast: string }): Expression<boolean> {
-	return sql<boolean>`${sql.ref("o.localdate")} >= ${window.dateFirst}::date AND ${
-		sql.ref("o.localdate")
-	} <= ${window.dateLast}::date`;
+	return sql<boolean>`${sql.ref("o.localdate")} >= ${window.dateFirst}::date AND ${sql.ref(
+		"o.localdate",
+	)} <= ${window.dateLast}::date`;
 }
 
 function storePairs(stores: readonly StoreRef[]): Expression<boolean> {

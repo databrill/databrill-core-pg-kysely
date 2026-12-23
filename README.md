@@ -16,8 +16,34 @@ against a schema you cannot see.
 
 ## Install
 
+The package is published on [JSR](https://jsr.io/@databrill/core-pg-kysely), which
+serves Bun, npm and Deno. It is ESM-only.
+
+### Bun and npm
+
+Tell your package manager where JSR's packages are, with one line in `.npmrc`
+(Bun reads that file too):
+
 ```
-deno add jsr:@databrill/core-pg-kysely@^0.1.0
+@jsr:registry=https://npm.jsr.io
+```
+
+Then install it under the name the examples here import, together with `effect`. With Bun:
+
+```
+bun add @databrill/core-pg-kysely@npm:@jsr/databrill__core-pg-kysely effect
+```
+
+With npm:
+
+```
+npm install @databrill/core-pg-kysely@npm:@jsr/databrill__core-pg-kysely effect
+```
+
+### Deno
+
+```
+deno add jsr:@databrill/core-pg-kysely@^0.1.0 npm:effect
 ```
 
 The version constraint is required, not optional style. This package is still
@@ -36,19 +62,14 @@ own `deno.json`:
 
 The exclude entry has to match the specifier you actually import with, and
 nothing warns you when it does not — the wrong form is silently inert and the
-install stays blocked. `jsr:@databrill/core-pg-kysely` is the one for a Deno
-consumer who installed with the command above. Through JSR's npm compatibility
-layer the specifier is a different string and so is the entry:
-`npm:@jsr/databrill__core-pg-kysely`.
+install stays blocked. `jsr:@databrill/core-pg-kysely` is the one for a
+project that installed with the command above. A Deno project that imports the
+package through JSR's npm registry has a different specifier and so a different
+entry: `npm:@jsr/databrill__core-pg-kysely`.
 
-Node consumers can install through JSR's npm compatibility layer. Add an
-`.npmrc` with `@jsr:registry=https://npm.jsr.io` and install
-`@jsr/databrill__core-pg-kysely` as usual. The package is ESM-only. A direct
-npm publish (via dnt) is not done yet; the JSR npm-compat layer is the only
-path for Node today.
+### Why `effect` is yours to install
 
-Either way, install `effect` alongside it — `deno add npm:effect`, or
-`npm install effect`, Effect 4. This package returns `Result` and `Effect` values, so
+This package returns `Result` and `Effect` values of Effect 4, so
 unwrapping one means importing `effect` in your own code, and that import has
 to resolve to YOUR dependency rather than to this package's. It declares a
 range rather than one version so both requests resolve to a single shared
@@ -64,7 +85,7 @@ import { checkSchemaCompatibility, createDb } from "@databrill/core-pg-kysely";
 
 const { db, write, destroy } = Result.getOrThrowWith(
 	createDb({
-		connectionString: Deno.env.get("DATABRILL_DATABASE_URL"),
+		connectionString: process.env.DATABRILL_DATABASE_URL,
 		schema: "w123456789",
 	}),
 	(error) => error,
@@ -78,7 +99,7 @@ try {
 
 	const listings = await db
 		.selectFrom("amazon_listing_open")
-		.select(["sku", "asin"])
+		.select(["seller_sku", "asin"])
 		.limit(10)
 		.execute();
 } finally {
@@ -277,11 +298,9 @@ question from whether your runtime has the object:
 - TypeScript 7 and later ship them: add `"lib": ["esnext.temporal"]` (or
   `"esnext"`) to `tsconfig.json`.
 - TypeScript 5.x and 6.x do not have that lib at all, so the setting above
-  is not available to you. Install `temporal-polyfill` and
-  `import "temporal-polyfill/global"` — it supplies the global type
-  declarations along with the runtime object. A runtime that already has
-  `Temporal` still needs this import (or a TypeScript 7 upgrade) to get the
-  types.
+  is not available to you. Install `temporal-spec` and add
+  `"temporal-spec/global"` to `types` in `tsconfig.json`. The polyfill's
+  own import does not declare the global types.
 
 ## Value mapping
 
@@ -352,10 +371,10 @@ instance; see "The pool" below.
 `createDb()` takes either a connection string or an options object:
 
 ```ts
-createDb(Deno.env.get("DATABRILL_DATABASE_URL")!);
+createDb(process.env.DATABRILL_DATABASE_URL!);
 
 createDb({
-	connectionString: Deno.env.get("DATABRILL_DATABASE_URL"),
+	connectionString: process.env.DATABRILL_DATABASE_URL,
 	schema: "w123456789",
 	max: 10,
 	application_name: "reporting-worker",
@@ -577,7 +596,7 @@ not exist yet somewhere.
 ### The package version is not the schema version
 
 `SCHEMA_VERSION`, exported from this package, is the schema contract.
-The package version in `deno.json` is the released library, which also
+The package version in `jsr.json` is the released library, which also
 changes for reasons your database cannot observe: a documentation fix, a
 runtime bug fix, a new export. Those releases move the package's patch
 number while `SCHEMA_VERSION` stays put.

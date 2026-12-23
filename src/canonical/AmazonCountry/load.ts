@@ -55,20 +55,11 @@ export function compileAmazonCountryQuery(
 	return tryOrOperationError(() => {
 		return db
 			.selectFrom("amazon_country")
-			.select([
-				"country_code as countryCode",
-				"country_name as countryName",
-				"region",
-				"time_zone as timeZone",
-			])
-			.$if(
-				(request.countryCodes ?? []).length > 0,
-				(qb) => qb.where("country_code", "in", request.countryCodes ?? []),
+			.select(["country_code as countryCode", "country_name as countryName", "region", "time_zone as timeZone"])
+			.$if((request.countryCodes ?? []).length > 0, (qb) =>
+				qb.where("country_code", "in", request.countryCodes ?? []),
 			)
-			.$if(
-				(request.regions ?? []).length > 0,
-				(qb) => qb.where("region", "in", request.regions ?? []),
-			)
+			.$if((request.regions ?? []).length > 0, (qb) => qb.where("region", "in", request.regions ?? []))
 			.orderBy("country_code")
 			.compile();
 	});

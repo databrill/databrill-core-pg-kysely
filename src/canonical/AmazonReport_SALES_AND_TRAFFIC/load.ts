@@ -1,4 +1,4 @@
-import { Effect, Result } from "effect";
+import { DateTime, Effect, Result } from "effect";
 import { type AliasedRawBuilder, type CompiledQuery, type Expression, type Kysely, type RawBuilder, sql } from "kysely";
 import { tryOrOperationError } from "../../tryOrOperationError.ts";
 import type { DB } from "../../types.ts";
@@ -105,9 +105,9 @@ export function loadAmazonReportSalesAndTraffic(
 		if (spec === undefined) {
 			return yield* Effect.fail(
 				new Error(
-					`AmazonReport_SALES_AND_TRAFFIC does not offer the level ${request.level}. Offered: ${
-						AMAZON_REPORT_SALES_AND_TRAFFIC.levels.map((entry) => entry.level).join(", ")
-					}`,
+					`AmazonReport_SALES_AND_TRAFFIC does not offer the level ${request.level}. Offered: ${AMAZON_REPORT_SALES_AND_TRAFFIC.levels
+						.map((entry) => entry.level)
+						.join(", ")}`,
 				),
 			);
 		}
@@ -139,9 +139,10 @@ export function loadAmazonReportSalesAndTraffic(
 
 		// Relations first: a missing one is an answer, not an exception.
 		const needed = AMAZON_REPORT_SALES_AND_TRAFFIC.sources
-			.filter((candidate) =>
-				candidate.requiredByLevels.includes(request.level) ||
-				(candidate.key === "familyOntology" && (request.families ?? []).length > 0)
+			.filter(
+				(candidate) =>
+					candidate.requiredByLevels.includes(request.level) ||
+					(candidate.key === "familyOntology" && (request.families ?? []).length > 0),
 			)
 			.map((candidate) => candidate.relation);
 		const present = yield* probeRelations(db, runner, needed);
@@ -156,31 +157,34 @@ export function loadAmazonReportSalesAndTraffic(
 					level: request.level,
 					source: spec.source,
 					relation,
-					reason: AMAZON_REPORT_SALES_AND_TRAFFIC.sources.find((candidate) =>
-						candidate.relation === relation
-					)?.whenAbsent ??
-						`The relation ${relation} is not present on this database.`,
+					reason:
+						AMAZON_REPORT_SALES_AND_TRAFFIC.sources.find((candidate) => candidate.relation === relation)
+							?.whenAbsent ?? `The relation ${relation} is not present on this database.`,
 				})),
 			};
 		}
 
-		const freshness = spec.source === "store"
-			? yield* loadFreshness(db, runner, {
-				source: source.key,
-				relation: source.relation,
-				rule: "Latest date whose storefront session total reaches half the median of the store's 14 most " +
-					"recent present dates. A row count would prove nothing here: this relation publishes exactly " +
-					"one row per day whether or not Amazon has filled it in.",
-				query: storeFreshnessQuery(stores),
-			})
-			: yield* loadFreshness(db, runner, {
-				source: source.key,
-				relation: source.relation,
-				rule: "Latest date whose row count reaches half the median of the store's 14 most recent present " +
-					"dates. The failure mode is a placeholder day whose row count has collapsed, which a row-count " +
-					"floor catches and a fixed lag does not.",
-				query: skuByDayFreshnessQuery(stores),
-			});
+		const now = yield* DateTime.now;
+		const freshness =
+			spec.source === "store"
+				? yield* loadFreshness(db, runner, {
+						source: source.key,
+						relation: source.relation,
+						rule:
+							"Latest date whose storefront session total reaches half the median of the store's 14 most " +
+							"recent present dates. A row count would prove nothing here: this relation publishes exactly " +
+							"one row per day whether or not Amazon has filled it in.",
+						query: storeFreshnessQuery(stores, now),
+					})
+				: yield* loadFreshness(db, runner, {
+						source: source.key,
+						relation: source.relation,
+						rule:
+							"Latest date whose row count reaches half the median of the store's 14 most recent present " +
+							"dates. The failure mode is a placeholder day whose row count has collapsed, which a row-count " +
+							"floor catches and a fixed lag does not.",
+						query: skuByDayFreshnessQuery(stores, now),
+					});
 
 		// A store-level report that Amazon does not publish for this seller looks
 		// exactly like this: the relation exists and holds no usable date. The levels
@@ -192,13 +196,16 @@ export function loadAmazonReportSalesAndTraffic(
 				window: null,
 				measures: [],
 				freshness,
-				unavailable: [{
-					level: request.level,
-					source: spec.source,
-					relation: source.relation,
-					reason: `${source.whenAbsent} No date in ${source.relation} passes the completeness rule for the ` +
-						`stores in scope, so there is no window this level can be answered over.`,
-				}],
+				unavailable: [
+					{
+						level: request.level,
+						source: spec.source,
+						relation: source.relation,
+						reason:
+							`${source.whenAbsent} No date in ${source.relation} passes the completeness rule for the ` +
+							`stores in scope, so there is no window this level can be answered over.`,
+					},
+				],
 			};
 		}
 
@@ -233,8 +240,9 @@ function selectMeasures(
 ): Result.Result<readonly CanonicalMeasure[], Error> {
 	return Result.gen(function* () {
 		const atSourceGrain = request.level === sourceGrainLevel && request.timeGranularity === "DAY";
-		const offered = measuresForLevel(AMAZON_REPORT_SALES_AND_TRAFFIC, request.level)
-			.filter((measure) => measure.additivity.kind !== "NON_ADDITIVE" || atSourceGrain);
+		const offered = measuresForLevel(AMAZON_REPORT_SALES_AND_TRAFFIC, request.level).filter(
+			(measure) => measure.additivity.kind !== "NON_ADDITIVE" || atSourceGrain,
+		);
 
 		const asked = request.measures;
 		if (asked === undefined) {
@@ -369,11 +377,8 @@ function buildRow(
 			continue;
 		}
 		const value = row[measure.name];
-		values[measure.name] = value === null || value === undefined
-			? null
-			: typeof value === "number"
-			? value
-			: Number(value);
+		values[measure.name] =
+			value === null || value === undefined ? null : typeof value === "number" ? value : Number(value);
 	}
 	// Recomputed from the numerator and denominator AT THIS GRAIN. Averaging the
 	// source rows' percentages would weight a SKU with three sessions the same as
@@ -384,9 +389,10 @@ function buildRow(
 		}
 		const numerator = values[measure.additivity.numerator];
 		const denominator = values[measure.additivity.denominator];
-		values[measure.name] = typeof numerator !== "number" || typeof denominator !== "number" || denominator === 0
-			? null
-			: (numerator / denominator) * measure.additivity.scale;
+		values[measure.name] =
+			typeof numerator !== "number" || typeof denominator !== "number" || denominator === 0
+				? null
+				: (numerator / denominator) * measure.additivity.scale;
 	}
 
 	const period = row["period"];
@@ -413,9 +419,9 @@ function timeBucket(
 			};
 		case "MONTH":
 			return {
-				label: sql`(date_trunc('month', ${
-					sql.ref("t.date")
-				}) + INTERVAL '1 month' - INTERVAL '1 day')::date::text`,
+				label: sql`(date_trunc('month', ${sql.ref(
+					"t.date",
+				)}) + INTERVAL '1 month' - INTERVAL '1 day')::date::text`,
 				groupBy: sql`date_trunc('month', ${sql.ref("t.date")})`,
 			};
 		case "TOTAL":
@@ -485,9 +491,9 @@ function keyExpression(sourceKey: string, column: string): Result.Result<RawBuil
  * instead.
  */
 function familyExpression(): RawBuilder<unknown> {
-	return sql`COALESCE(${sql.ref("f.locationToFamily")}->>${sql.ref("s.countryCode")}, ${sql.ref("f.family")}, ${
-		sql.lit(MISSING_FAMILY)
-	})`;
+	return sql`COALESCE(${sql.ref("f.locationToFamily")}->>${sql.ref("s.countryCode")}, ${sql.ref("f.family")}, ${sql.lit(
+		MISSING_FAMILY,
+	)})`;
 }
 
 /** The aggregate for one measure, from whichever of the two relations serves it. */
@@ -535,24 +541,18 @@ function skuByDayQuery(db: Kysely<DB>, params: LevelQueryParams) {
 	const base = db
 		.selectFrom("amzreport_SALES_AND_TRAFFIC__skuByDay as t")
 		.innerJoin("amazon_store as s", (join) =>
-			join
-				.onRef("s.merchantId", "=", "t.merchantId")
-				.onRef("s.marketplaceId", "=", "t.marketplaceId"))
+			join.onRef("s.merchantId", "=", "t.merchantId").onRef("s.marketplaceId", "=", "t.marketplaceId"),
+		)
 		.$if(needsFamily, (qb) => qb.leftJoin("brand_config_amazon_asin as f", "f.asin", "t.childAsin"))
 		.where("s.isReal", "=", true)
 		.where(dateBetween(params.window))
 		.$if(params.stores.length > 0, (qb) => qb.where(storePairs(params.stores, "t.merchantId", "t.marketplaceId")))
-		.$if(
-			(params.request.countryCodes ?? []).length > 0,
-			(qb) => qb.where("s.countryCode", "in", params.request.countryCodes ?? []),
+		.$if((params.request.countryCodes ?? []).length > 0, (qb) =>
+			qb.where("s.countryCode", "in", params.request.countryCodes ?? []),
 		)
-		.$if(
-			(params.request.asins ?? []).length > 0,
-			(qb) => qb.where("t.childAsin", "in", params.request.asins ?? []),
-		)
-		.$if(
-			(params.request.families ?? []).length > 0,
-			(qb) => qb.where(familyExpression(), "in", params.request.families ?? []),
+		.$if((params.request.asins ?? []).length > 0, (qb) => qb.where("t.childAsin", "in", params.request.asins ?? []))
+		.$if((params.request.families ?? []).length > 0, (qb) =>
+			qb.where(familyExpression(), "in", params.request.families ?? []),
 		);
 	return base;
 }
@@ -570,24 +570,22 @@ function storeQuery(db: Kysely<DB>, params: LevelQueryParams) {
 	return db
 		.selectFrom("amzreport_SALES_AND_TRAFFIC__store as t")
 		.innerJoin("amazon_store as s", (join) =>
-			join
-				.onRef("s.merchantId", "=", "t.merchantId")
-				.onRef("s.marketplaceId", "=", "t.marketplaceId"))
+			join.onRef("s.merchantId", "=", "t.merchantId").onRef("s.marketplaceId", "=", "t.marketplaceId"),
+		)
 		.where("t.dateGranularity", "=", "DAY")
 		.where("s.isReal", "=", true)
 		.where(dateBetween(params.window))
 		.$if(params.stores.length > 0, (qb) => qb.where(storePairs(params.stores, "t.merchantId", "t.marketplaceId")))
-		.$if(
-			(params.request.countryCodes ?? []).length > 0,
-			(qb) => qb.where("s.countryCode", "in", params.request.countryCodes ?? []),
+		.$if((params.request.countryCodes ?? []).length > 0, (qb) =>
+			qb.where("s.countryCode", "in", params.request.countryCodes ?? []),
 		);
 }
 
 /** `t.date BETWEEN ... AND ...`, both ends inclusive and both bound. */
 function dateBetween(window: { readonly dateFirst: string; readonly dateLast: string }): Expression<boolean> {
-	return sql<boolean>`${sql.ref("t.date")} >= ${window.dateFirst}::date AND ${
-		sql.ref("t.date")
-	} <= ${window.dateLast}::date`;
+	return sql<boolean>`${sql.ref("t.date")} >= ${window.dateFirst}::date AND ${sql.ref(
+		"t.date",
+	)} <= ${window.dateLast}::date`;
 }
 
 /** `(merchant, marketplace) IN ((..),(..))` over the requested stores, every value bound. */

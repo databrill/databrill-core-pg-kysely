@@ -4,7 +4,7 @@
 //
 // Source of truth: REMOTE_TABLES / REMOTE_VIEWS in
 // services/libs/database/src/initTablesRemote.ts. Regenerate from services/ with:
-//   deno run -A --env-file=.env.dev-ports.local scripts/generate-kysely-tenant-types.ts
+//   bun --no-env-file --env-file=.env.dev-ports.local scripts/generate-kysely-tenant-types.ts
 //
 // A drift check in pg-kysely-tenant/tests/integration/ fails if this file is stale.
 
@@ -26,4 +26,4 @@ export const SCHEMA_VERSION: string = "0.1.25";
  * surface a build carries. Informational: compatibility is decided on
  * `SCHEMA_VERSION`, because a database cannot know this hash.
  */
-export const SCHEMA_HASH: string = "dae068ec471c6728838808f5055fffac65a85079a1d7d566bb1de04d5743c511";
+export const SCHEMA_HASH: string = "c67d545ed2543169563737d964f3b6cc57f18cf776136f84eaea909746a7fe89";

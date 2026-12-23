@@ -26,15 +26,13 @@ import { AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE } from "./declaration.ts";
 /** Report period types Amazon publishes for Search Query Performance. */
 export const SEARCH_QUERY_PERFORMANCE_TIME_UNITS = ["WEEK", "MONTH"] as const;
 
-export type AmazonReportSearchQueryPerformanceTimeUnit = typeof SEARCH_QUERY_PERFORMANCE_TIME_UNITS[number];
+export type AmazonReportSearchQueryPerformanceTimeUnit = (typeof SEARCH_QUERY_PERFORMANCE_TIME_UNITS)[number];
 
 /** Levels this reader offers. `SEARCH_QUERY` is independent of the product hierarchy. */
 export type AmazonReportSearchQueryPerformanceLevel = "SUM" | "STORE" | "SEARCH_QUERY";
 
 /** Keep delivered periods distinct, or aggregate them into the requested window. */
-export type AmazonReportSearchQueryPerformanceTimeGranularity =
-	| AmazonReportSearchQueryPerformanceTimeUnit
-	| "TOTAL";
+export type AmazonReportSearchQueryPerformanceTimeGranularity = AmazonReportSearchQueryPerformanceTimeUnit | "TOTAL";
 
 export interface AmazonReportSearchQueryPerformanceRequest {
 	readonly level: AmazonReportSearchQueryPerformanceLevel;
@@ -102,14 +100,14 @@ export function loadAmazonReportSearchQueryPerformance(
 		if (spec === undefined) {
 			return yield* Effect.fail(
 				new Error(
-					`AmazonReport_SEARCH_QUERY_PERFORMANCE does not offer the level ${request.level}. Offered: ${
-						AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE.levels.map((entry) => entry.level).join(", ")
-					}`,
+					`AmazonReport_SEARCH_QUERY_PERFORMANCE does not offer the level ${request.level}. Offered: ${AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE.levels
+						.map((entry) => entry.level)
+						.join(", ")}`,
 				),
 			);
 		}
-		const source = AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE.sources.find((candidate) =>
-			candidate.key === spec.source
+		const source = AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE.sources.find(
+			(candidate) => candidate.key === spec.source,
 		);
 		if (source === undefined || source.role !== "FACT") {
 			return yield* Effect.fail(
@@ -137,19 +135,22 @@ export function loadAmazonReportSearchQueryPerformance(
 				window: null,
 				measures: [],
 				freshness: null,
-				unavailable: [{
-					level: request.level,
-					source: source.key,
-					relation: source.relation,
-					reason: source.whenAbsent,
-				}],
+				unavailable: [
+					{
+						level: request.level,
+						source: source.key,
+						relation: source.relation,
+						reason: source.whenAbsent,
+					},
+				],
 			};
 		}
 
 		const freshness = yield* loadFreshness(db, runner, {
 			source: source.key,
 			relation: source.relation,
-			rule: "Latest delivered dateLast for the selected WEEK or MONTH report rows. SQP periods arrive closed, " +
+			rule:
+				"Latest delivered dateLast for the selected WEEK or MONTH report rows. SQP periods arrive closed, " +
 				"so latest present and latest definitive are the same date.",
 			query: searchQueryPerformanceFreshnessQuery(stores, request.reportTimeUnit),
 		});
@@ -159,12 +160,14 @@ export function loadAmazonReportSearchQueryPerformance(
 				window: null,
 				measures: [],
 				freshness,
-				unavailable: [{
-					level: request.level,
-					source: source.key,
-					relation: source.relation,
-					reason: `${source.whenAbsent} No ${request.reportTimeUnit} period exists for the stores in scope.`,
-				}],
+				unavailable: [
+					{
+						level: request.level,
+						source: source.key,
+						relation: source.relation,
+						reason: `${source.whenAbsent} No ${request.reportTimeUnit} period exists for the stores in scope.`,
+					},
+				],
 			};
 		}
 
@@ -172,13 +175,15 @@ export function loadAmazonReportSearchQueryPerformance(
 		const measures = yield* Effect.fromResult(selectMeasures(request));
 		const rows = yield* executeCompiled(
 			runner,
-			yield* Effect.fromResult(compileSearchQueryPerformanceQuery(db, {
-				request,
-				keyColumns: keyColumnsForMeasures(spec, measures),
-				stores,
-				window,
-				measures,
-			})),
+			yield* Effect.fromResult(
+				compileSearchQueryPerformanceQuery(db, {
+					request,
+					keyColumns: keyColumnsForMeasures(spec, measures),
+					stores,
+					window,
+					measures,
+				}),
+			),
 		);
 
 		return {
@@ -230,10 +235,9 @@ function selectMeasures(
 		if (unknown.length > 0) {
 			return yield* Result.fail(
 				new Error(
-					`AmazonReport_SEARCH_QUERY_PERFORMANCE does not offer ${
-						unknown.join(", ")
-					} at level ${request.level}. ` +
-						`Offered: ${offered.map((measure) => measure.name).join(", ")}`,
+					`AmazonReport_SEARCH_QUERY_PERFORMANCE does not offer ${unknown.join(
+						", ",
+					)} at level ${request.level}. ` + `Offered: ${offered.map((measure) => measure.name).join(", ")}`,
 				),
 			);
 		}
@@ -284,18 +288,21 @@ export function compileSearchQueryPerformanceQuery(
 				...normalizationKeys.map((key) => sql`${key.expression} AS ${sql.ref(key.name)}`),
 				...normalizedCountSelections(),
 			];
-			const storeFilter = params.stores.length === 0
-				? sql``
-				: sql`AND (${merchantId}, ${marketplaceId}) IN (${
-					sql.join(params.stores.map((store) => sql`(${store.merchantId}, ${store.marketplaceId})`))
-				})`;
-			const asinFilter = params.request.asins === undefined || params.request.asins.length === 0
-				? sql``
-				: sql`AND ${asin} IN (${sql.join(params.request.asins.map((value) => sql`${value}`))})`;
+			const storeFilter =
+				params.stores.length === 0
+					? sql``
+					: sql`AND (${merchantId}, ${marketplaceId}) IN (${sql.join(
+							params.stores.map((store) => sql`(${store.merchantId}, ${store.marketplaceId})`),
+						)})`;
+			const asinFilter =
+				params.request.asins === undefined || params.request.asins.length === 0
+					? sql``
+					: sql`AND ${asin} IN (${sql.join(params.request.asins.map((value) => sql`${value}`))})`;
 
-			const periodSelection = params.request.timeGranularity === "TOTAL"
-				? sql`${`${params.window.dateFirst}/${params.window.dateLast}`}::text AS "period"`
-				: sql`${sql.ref("n.dateFirst")}::text AS "period"`;
+			const periodSelection =
+				params.request.timeGranularity === "TOTAL"
+					? sql`${`${params.window.dateFirst}/${params.window.dateLast}`}::text AS "period"`
+					: sql`${sql.ref("n.dateFirst")}::text AS "period"`;
 			const outputSelections: RawBuilder<unknown>[] = [
 				periodSelection,
 				...params.keyColumns.map((column) => sql`${sql.ref(`n.${column}`)} AS ${sql.ref(column)}`),
@@ -337,30 +344,30 @@ export function compileSearchQueryPerformanceQuery(
 function normalizedCountSelections(): readonly RawBuilder<unknown>[] {
 	// Each count is cast to numeric before it is summed or maxed, so both aggregates return numeric.
 	return [
-		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinImpressionCount")}::numeric) AS ${
-			sql.ref("asinImpressionCount")
-		}`,
-		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalQueryImpressionCount")}::numeric) AS ${
-			sql.ref("totalQueryImpressionCount")
-		}`,
-		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinClickCount")}::numeric) AS ${
-			sql.ref("asinClickCount")
-		}`,
-		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalClickCount")}::numeric) AS ${
-			sql.ref("totalClickCount")
-		}`,
-		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinCartAddCount")}::numeric) AS ${
-			sql.ref("asinCartAddCount")
-		}`,
-		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalCartAddCount")}::numeric) AS ${
-			sql.ref("totalCartAddCount")
-		}`,
-		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinPurchaseCount")}::numeric) AS ${
-			sql.ref("asinPurchaseCount")
-		}`,
-		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalPurchaseCount")}::numeric) AS ${
-			sql.ref("totalPurchaseCount")
-		}`,
+		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinImpressionCount")}::numeric) AS ${sql.ref(
+			"asinImpressionCount",
+		)}`,
+		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalQueryImpressionCount")}::numeric) AS ${sql.ref(
+			"totalQueryImpressionCount",
+		)}`,
+		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinClickCount")}::numeric) AS ${sql.ref(
+			"asinClickCount",
+		)}`,
+		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalClickCount")}::numeric) AS ${sql.ref(
+			"totalClickCount",
+		)}`,
+		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinCartAddCount")}::numeric) AS ${sql.ref(
+			"asinCartAddCount",
+		)}`,
+		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalCartAddCount")}::numeric) AS ${sql.ref(
+			"totalCartAddCount",
+		)}`,
+		sql`SUM(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "asinPurchaseCount")}::numeric) AS ${sql.ref(
+			"asinPurchaseCount",
+		)}`,
+		sql`MAX(${col("amzreport_SEARCH_QUERY_PERFORMANCE", "totalPurchaseCount")}::numeric) AS ${sql.ref(
+			"totalPurchaseCount",
+		)}`,
 	];
 }
 
@@ -395,11 +402,8 @@ function buildRow(
 			continue;
 		}
 		const value = row[measure.name];
-		values[measure.name] = value === null || value === undefined
-			? null
-			: typeof value === "number"
-			? value
-			: Number(value);
+		values[measure.name] =
+			value === null || value === undefined ? null : typeof value === "number" ? value : Number(value);
 	}
 	for (const measure of measures) {
 		if (measure.additivity.kind !== "RATIO") {
@@ -407,9 +411,10 @@ function buildRow(
 		}
 		const numerator = values[measure.additivity.numerator];
 		const denominator = values[measure.additivity.denominator];
-		values[measure.name] = typeof numerator !== "number" || typeof denominator !== "number" || denominator === 0
-			? null
-			: (numerator / denominator) * measure.additivity.scale;
+		values[measure.name] =
+			typeof numerator !== "number" || typeof denominator !== "number" || denominator === 0
+				? null
+				: (numerator / denominator) * measure.additivity.scale;
 	}
 
 	const period = row["period"];

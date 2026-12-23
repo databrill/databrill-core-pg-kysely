@@ -142,7 +142,7 @@ export function requireTemporal(): Result.Result<void, Error> {
 					"@databrill/core-pg-kysely returns Temporal values, but this runtime has no Temporal global. " +
 						'Load a polyfill before connecting: import "temporal-polyfill/global". For the TYPES, ' +
 						'TypeScript 7+ has "esnext.temporal" for its `lib`; on TypeScript 5.x or 6.x that lib ' +
-						"does not exist and the same polyfill import supplies the declarations.",
+						'does not exist: install "temporal-spec" and add "temporal-spec/global" to `types`.',
 				),
 			);
 		}

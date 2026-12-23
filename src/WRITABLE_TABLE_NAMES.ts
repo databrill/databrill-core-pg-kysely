@@ -4,7 +4,7 @@
 //
 // Source of truth: REMOTE_TABLES / REMOTE_VIEWS in
 // services/libs/database/src/initTablesRemote.ts. Regenerate from services/ with:
-//   deno run -A --env-file=.env.dev-ports.local scripts/generate-kysely-tenant-types.ts
+//   bun --no-env-file --env-file=.env.dev-ports.local scripts/generate-kysely-tenant-types.ts
 //
 // A drift check in pg-kysely-tenant/tests/integration/ fails if this file is stale.
 

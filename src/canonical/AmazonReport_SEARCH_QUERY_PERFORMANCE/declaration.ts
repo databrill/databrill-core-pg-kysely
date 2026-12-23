@@ -12,7 +12,8 @@ function marketCountAdditivity(): CanonicalAdditivity {
 		kind: "SEMI_ADDITIVE",
 		summableAcross: ["DATE", "SEARCH_QUERY"],
 		notSummableAcross: ["PRODUCT", "STORE", "MERCHANT"],
-		reason: "Amazon repeats the marketplace-wide count on every ASIN row and may repeat it for several " +
+		reason:
+			"Amazon repeats the marketplace-wide count on every ASIN row and may repeat it for several " +
 			"merchant accounts in one marketplace. Normalize with MAX at (marketplace, report period, search query) " +
 			"before adding across periods, search queries, or marketplaces.",
 	};
@@ -29,20 +30,23 @@ function marketCountAdditivity(): CanonicalAdditivity {
  */
 export const AMAZON_REPORT_SEARCH_QUERY_PERFORMANCE: CanonicalDeclaration = {
 	name: "AmazonReport_SEARCH_QUERY_PERFORMANCE",
-	description: "Seller and whole-market search-query impressions, clicks, cart adds and purchases in the " +
+	description:
+		"Seller and whole-market search-query impressions, clicks, cart adds and purchases in the " +
 		"GET_BRAND_ANALYTICS_SEARCH_QUERY_PERFORMANCE_REPORT. Shares are fractions (0.12 means 12%), recomputed " +
 		"from counts after normalizing Amazon's repeated market totals.",
 	grain: ["merchantId", "marketplaceId", "timeUnit", "dateFirst", "dateLast", "asin", "searchQuery"],
 
-	sources: [{
-		role: "FACT",
-		key: "report",
-		relation: "amzreport_SEARCH_QUERY_PERFORMANCE",
-		grain: ["merchantId", "marketplaceId", "timeUnit", "dateFirst", "dateLast", "asin", "searchQuery"],
-		serves: SEARCH_QUERY_PERFORMANCE_LEVELS,
-		requiredByLevels: SEARCH_QUERY_PERFORMANCE_LEVELS,
-		whenAbsent: "The Search Query Performance report is not provisioned on this database.",
-	}],
+	sources: [
+		{
+			role: "FACT",
+			key: "report",
+			relation: "amzreport_SEARCH_QUERY_PERFORMANCE",
+			grain: ["merchantId", "marketplaceId", "timeUnit", "dateFirst", "dateLast", "asin", "searchQuery"],
+			serves: SEARCH_QUERY_PERFORMANCE_LEVELS,
+			requiredByLevels: SEARCH_QUERY_PERFORMANCE_LEVELS,
+			whenAbsent: "The Search Query Performance report is not provisioned on this database.",
+		},
+	],
 
 	levels: [
 		{

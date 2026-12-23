@@ -42,10 +42,12 @@ export function loadAmazonMarketplaces(
 			return {
 				declaration: AMAZON_MARKETPLACE.name,
 				rows: [],
-				unavailable: [{
-					relation: AMAZON_MARKETPLACE.source.relation,
-					reason: AMAZON_MARKETPLACE.source.whenAbsent,
-				}],
+				unavailable: [
+					{
+						relation: AMAZON_MARKETPLACE.source.relation,
+						reason: AMAZON_MARKETPLACE.source.whenAbsent,
+					},
+				],
 			};
 		}
 		const rows = Array.from(
@@ -73,17 +75,14 @@ export function compileAmazonMarketplaceQuery(
 				"domain",
 				"time_zone as timeZone",
 			])
-			.$if(
-				(request.marketplaceIds ?? []).length > 0,
-				(qb) => qb.where("marketplace_id", "in", request.marketplaceIds ?? []),
+			.$if((request.marketplaceIds ?? []).length > 0, (qb) =>
+				qb.where("marketplace_id", "in", request.marketplaceIds ?? []),
 			)
-			.$if(
-				(request.marketplaceCodes ?? []).length > 0,
-				(qb) => qb.where("marketplace_code", "in", request.marketplaceCodes ?? []),
+			.$if((request.marketplaceCodes ?? []).length > 0, (qb) =>
+				qb.where("marketplace_code", "in", request.marketplaceCodes ?? []),
 			)
-			.$if(
-				(request.countryCodes ?? []).length > 0,
-				(qb) => qb.where("country_code", "in", request.countryCodes ?? []),
+			.$if((request.countryCodes ?? []).length > 0, (qb) =>
+				qb.where("country_code", "in", request.countryCodes ?? []),
 			)
 			.orderBy("marketplace_id")
 			.compile();

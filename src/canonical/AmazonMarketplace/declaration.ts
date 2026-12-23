@@ -3,7 +3,8 @@ import type { CanonicalReferenceDeclaration } from "../referenceDeclaration.ts";
 /** Amazon marketplace identifiers and locale defaults. */
 export const AMAZON_MARKETPLACE: CanonicalReferenceDeclaration = {
 	name: "AmazonMarketplace",
-	description: "Amazon marketplace identifiers, names, country, currency, language, storefront domain and " +
+	description:
+		"Amazon marketplace identifiers, names, country, currency, language, storefront domain and " +
 		"time zone. marketplaceCode is the short code used by catalog relations and is not marketplaceId.",
 	grain: ["marketplaceId"],
 	source: {

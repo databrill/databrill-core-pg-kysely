@@ -17,7 +17,7 @@ import type { ColumnType } from "kysely";
  * import away on the rest. The TYPE declarations are a separate matter:
  * Deno has them by default and TypeScript 7+ exposes them as the
  * `esnext.temporal` lib, but TypeScript 5.x and 6.x have no such lib, and there
- * the `temporal-polyfill/global` import is what supplies them.
+ * the `temporal-spec/global` entry of `types` is what supplies them.
  */
 
 /** `timestamptz` — an exact instant, offset included. */

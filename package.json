@@ -1,0 +1,19 @@
+{
+	"name": "@databrill/core-pg-kysely",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check": "bun --no-env-file node_modules/typescript/bin/tsc -p ."
+	},
+	"dependencies": {
+		"effect": "^4.1.7",
+		"kysely": "^0.29.9",
+		"pg": "^8.23.1"
+	},
+	"devDependencies": {
+		"@types/node": "24.2.0",
+		"@types/pg": "^8.16.0",
+		"jsr": "0.16.1",
+		"typescript": "7.1.2"
+	}
+}

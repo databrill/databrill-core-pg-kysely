@@ -8,7 +8,7 @@
  *
  * const { db, write, destroy } = Result.getOrThrowWith(
  * 	createDb({
- * 		connectionString: Deno.env.get("DATABRILL_DATABASE_URL"),
+ * 		connectionString: process.env.DATABRILL_DATABASE_URL,
  * 		schema: "w123456789",
  * 	}),
  * 	(error) => error,
@@ -22,7 +22,7 @@
  *
  * 	const listings = await db
  * 		.selectFrom("amazon_listing_open")
- * 		.select(["sku", "asin"])
+ * 		.select(["seller_sku", "asin"])
  * 		.limit(10)
  * 		.execute();
  *

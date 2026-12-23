@@ -36,11 +36,9 @@ export const pgTypeParsers: Readonly<
  * what it used to be, for two reasons. That `typeof` published a NOMINAL enum
  * (`TypeId`) from `pg-types` — a runtime package, floated at `^2.2.0` by
  * `@types/pg` while `pg` itself pins exactly `2.2.0` — through this package's
- * type surface. And `deno doc` emits a `typeof` query as a `typeQuery` node
- * carrying no `resolution` at all, so a leak check that matches on import
- * resolutions cannot see it: the naive check would have called the package clean
- * while this line was leaking. Hence the second rule in the check, and hence this
- * declaration.
+ * type surface. And a `typeof` query names no package where it stands, so a leak
+ * check that matches on imports cannot say what it reaches. Hence the second rule
+ * in the check, and hence this declaration.
  *
  * `oid: number` rather than `pg-types`' `TypeId`: it is what the parser table is
  * keyed on and what {@link getTypeParser} below already takes, and the result

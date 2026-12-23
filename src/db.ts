@@ -4,7 +4,7 @@
 //
 // Source of truth: REMOTE_TABLES / REMOTE_VIEWS in
 // services/libs/database/src/initTablesRemote.ts. Regenerate from services/ with:
-//   deno run -A --env-file=.env.dev-ports.local scripts/generate-kysely-tenant-types.ts
+//   bun --no-env-file --env-file=.env.dev-ports.local scripts/generate-kysely-tenant-types.ts
 //
 // A drift check in pg-kysely-tenant/tests/integration/ fails if this file is stale.
 /**
@@ -19,22 +19,20 @@ import type { InstantColumn, PlainDateColumn } from "./temporalColumns.ts";
  * A Postgres array column: an array of whatever the element type resolves to
  * on each of the select, insert and update sides.
  */
-export type ArrayType<T> = ArrayTypeImpl<T> extends (infer U)[] ? U[]
-	: ArrayTypeImpl<T>;
+export type ArrayType<T> = ArrayTypeImpl<T> extends (infer U)[] ? U[] : ArrayTypeImpl<T>;
 
 /**
  * The `ColumnType`-aware half of {@link ArrayType}, split out so the alias can
  * flatten an already-array result rather than nesting it.
  */
-export type ArrayTypeImpl<T> = T extends ColumnType<infer S, infer I, infer U> ? ColumnType<S[], I[], U[]>
-	: T[];
+export type ArrayTypeImpl<T> = T extends ColumnType<infer S, infer I, infer U> ? ColumnType<S[], I[], U[]> : T[];
 
 /**
  * A column the database fills in when it is omitted: required when selected,
  * optional when inserted.
  */
-export type Generated<T> = T extends ColumnType<infer S, infer I, infer U> ? ColumnType<S, I | undefined, U>
-	: ColumnType<T, T | undefined, T>;
+export type Generated<T> =
+	T extends ColumnType<infer S, infer I, infer U> ? ColumnType<S, I | undefined, U> : ColumnType<T, T | undefined, T>;
 
 /**
  * A `bigint` column. Selected as `string` so values beyond
@@ -20896,8 +20894,7 @@ export interface DB {
 	amzspapi_awd_v2024__ReplenishmentOutboundShipment: DbTable_amzspapi_awd_v2024__ReplenishmentOutboundShipment;
 	amzspapi_catalog_items_v20220401__catalogitem: DbTable_amzspapi_catalog_items_v20220401__catalogitem;
 	amzspapi_catalog_items_v20220401__itemattributes: DbTable_amzspapi_catalog_items_v20220401__itemattributes;
-	amzspapi_catalog_items_v20220401__itemattributes_lang:
-		DbTable_amzspapi_catalog_items_v20220401__itemattributes_lang;
+	amzspapi_catalog_items_v20220401__itemattributes_lang: DbTable_amzspapi_catalog_items_v20220401__itemattributes_lang;
 	amzspapi_catalog_items_v20220401__itemimages: DbTable_amzspapi_catalog_items_v20220401__itemimages;
 	amzspapi_fbaInbound_v0__ShipmentItem: DbTable_amzspapi_fbaInbound_v0__ShipmentItem;
 	amzspapi_fbaInbound_v2024__InboundPlan: DbTable_amzspapi_fbaInbound_v2024__InboundPlan;

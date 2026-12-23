@@ -62,7 +62,7 @@ export function checkSchemaCompatibility(db: ReadonlyKysely<DB>): Effect.Effect<
 			.selectFrom("databrill_schema_version")
 			.select("version")
 			.where("component", "=", SCHEMA_VERSION_COMPONENT)
-			.executeTakeFirst()
+			.executeTakeFirst(),
 	).pipe(
 		Effect.map((row) => compareSchemaVersions(SCHEMA_VERSION, row?.version ?? null)),
 		Effect.catchIf(
@@ -87,7 +87,8 @@ export function compareSchemaVersions(packageVersion: string, databaseVersion: s
 			level: "unknown",
 			packageVersion,
 			databaseVersion: null,
-			message: `The database records no tenant schema version. This package targets ${packageVersion}; ` +
+			message:
+				`The database records no tenant schema version. This package targets ${packageVersion}; ` +
 				`compatibility is unverified.`,
 		};
 	}
@@ -99,7 +100,8 @@ export function compareSchemaVersions(packageVersion: string, databaseVersion: s
 			level: "unknown",
 			packageVersion,
 			databaseVersion,
-			message: `Cannot compare schema versions: package ${packageVersion}, database ${databaseVersion}. ` +
+			message:
+				`Cannot compare schema versions: package ${packageVersion}, database ${databaseVersion}. ` +
 				`One of them is not a three-part version.`,
 		};
 	}
@@ -115,7 +117,8 @@ export function compareSchemaVersions(packageVersion: string, databaseVersion: s
 			level: "error",
 			packageVersion,
 			databaseVersion,
-			message: `Incompatible tenant schema: this package targets ${packageVersion} but the database is ` +
+			message:
+				`Incompatible tenant schema: this package targets ${packageVersion} but the database is ` +
 				`${databaseVersion}, which is across the 1.0 boundary. Install the ` +
 				`@databrill/core-pg-kysely release matching ${databaseVersion}.`,
 		};
@@ -126,7 +129,8 @@ export function compareSchemaVersions(packageVersion: string, databaseVersion: s
 			level: "error",
 			packageVersion,
 			databaseVersion,
-			message: `Incompatible tenant schema: this package targets ${packageVersion} but the database is ` +
+			message:
+				`Incompatible tenant schema: this package targets ${packageVersion} but the database is ` +
 				`${databaseVersion}. Tables or columns you can write queries against may not exist, or may ` +
 				`have changed meaning. Install the @databrill/core-pg-kysely release matching ${databaseVersion}.`,
 		};
@@ -155,10 +159,11 @@ export function compareSchemaVersions(packageVersion: string, databaseVersion: s
 		level: "ok",
 		packageVersion,
 		databaseVersion,
-		message: databaseVersion === packageVersion
-			? `Tenant schema ${databaseVersion} matches this package.`
-			: `Tenant schema ${databaseVersion} is compatible with this package's ${packageVersion}; ` +
-				`the difference does not affect any query.`,
+		message:
+			databaseVersion === packageVersion
+				? `Tenant schema ${databaseVersion} matches this package.`
+				: `Tenant schema ${databaseVersion} is compatible with this package's ${packageVersion}; ` +
+					`the difference does not affect any query.`,
 	};
 }
 

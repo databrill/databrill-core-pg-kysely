@@ -54,12 +54,12 @@ export const CANONICAL_LEVELS = [
 	"SEARCH_QUERY",
 ] as const;
 
-export type CanonicalLevel = typeof CANONICAL_LEVELS[number];
+export type CanonicalLevel = (typeof CANONICAL_LEVELS)[number];
 
 /** Output time bucket. `TOTAL` collapses the whole window into one row per key. */
 export const CANONICAL_TIME_GRANULARITIES = ["DAY", "WEEK", "MONTH", "TOTAL"] as const;
 
-export type CanonicalTimeGranularity = typeof CANONICAL_TIME_GRANULARITIES[number];
+export type CanonicalTimeGranularity = (typeof CANONICAL_TIME_GRANULARITIES)[number];
 
 /**
  * The axes a measure may or may not be summed along.
@@ -71,7 +71,7 @@ export type CanonicalTimeGranularity = typeof CANONICAL_TIME_GRANULARITIES[numbe
  */
 export const CANONICAL_AXES = ["DATE", "PRODUCT", "STORE", "MERCHANT", "SEARCH_QUERY"] as const;
 
-export type CanonicalAxis = typeof CANONICAL_AXES[number];
+export type CanonicalAxis = (typeof CANONICAL_AXES)[number];
 
 /**
  * How a measure behaves under aggregation.
@@ -88,21 +88,21 @@ export type CanonicalAxis = typeof CANONICAL_AXES[number];
 export type CanonicalAdditivity =
 	| { readonly kind: "ADDITIVE" }
 	| {
-		readonly kind: "SEMI_ADDITIVE";
-		readonly summableAcross: readonly CanonicalAxis[];
-		readonly notSummableAcross: readonly CanonicalAxis[];
-		readonly reason: string;
-	}
+			readonly kind: "SEMI_ADDITIVE";
+			readonly summableAcross: readonly CanonicalAxis[];
+			readonly notSummableAcross: readonly CanonicalAxis[];
+			readonly reason: string;
+	  }
 	| {
-		readonly kind: "RATIO";
-		/** Measure name of the numerator, which must itself be declared. */
-		readonly numerator: string;
-		/** Measure name of the denominator, which must itself be declared. */
-		readonly denominator: string;
-		/** Multiplier applied after the division: 1 for a fraction, 100 for a percentage. */
-		readonly scale: number;
-		readonly reason: string;
-	}
+			readonly kind: "RATIO";
+			/** Measure name of the numerator, which must itself be declared. */
+			readonly numerator: string;
+			/** Measure name of the denominator, which must itself be declared. */
+			readonly denominator: string;
+			/** Multiplier applied after the division: 1 for a fraction, 100 for a percentage. */
+			readonly scale: number;
+			readonly reason: string;
+	  }
 	| { readonly kind: "NON_ADDITIVE"; readonly reason: string };
 
 /**
@@ -118,15 +118,15 @@ export type CanonicalAdditivity =
 export type CanonicalMeasureValue =
 	| { readonly kind: "NUMBER" }
 	| {
-		readonly kind: "MONEY";
-		/**
-		 * Key column whose value names the currency the amount is actually in.
-		 * The reader adds this column to the base level key whenever the result
-		 * includes this measure. A number-only projection therefore keeps the
-		 * level's ordinary key, while a money projection cannot combine currencies.
-		 */
-		readonly currencyKey: "currency";
-	};
+			readonly kind: "MONEY";
+			/**
+			 * Key column whose value names the currency the amount is actually in.
+			 * The reader adds this column to the base level key whenever the result
+			 * includes this measure. A number-only projection therefore keeps the
+			 * level's ordinary key, while a money projection cannot combine currencies.
+			 */
+			readonly currencyKey: "currency";
+	  };
 
 export interface CanonicalMeasure {
 	readonly name: string;
@@ -250,18 +250,12 @@ export interface CanonicalUnavailability {
 }
 
 /** The declared level spec, or `undefined` when the reader does not offer it. */
-export function levelSpec(
-	declaration: CanonicalDeclaration,
-	level: CanonicalLevel,
-): CanonicalLevelSpec | undefined {
+export function levelSpec(declaration: CanonicalDeclaration, level: CanonicalLevel): CanonicalLevelSpec | undefined {
 	return declaration.levels.find((candidate) => candidate.level === level);
 }
 
 /** The caveats in force for one level. */
-export function caveatsForLevel(
-	declaration: CanonicalDeclaration,
-	level: CanonicalLevel,
-): readonly CanonicalCaveat[] {
+export function caveatsForLevel(declaration: CanonicalDeclaration, level: CanonicalLevel): readonly CanonicalCaveat[] {
 	return declaration.caveats.filter((caveat) => caveat.appliesToLevels.includes(level));
 }
 

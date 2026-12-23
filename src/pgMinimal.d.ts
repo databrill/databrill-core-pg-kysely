@@ -7,7 +7,7 @@
  * JSR generates the published npm-compat `package.json` on its own servers, from
  * a scan of the source. Every registry specifier it finds becomes a `dependencies`
  * entry — and an inline `@ts-types` directive naming `npm:@types/pg` is a registry
- * specifier. So taking `@types/pg` out of `deno.json`'s `imports` did not take it
+ * specifier. So taking `@types/pg` out of the package's dependencies did not take it
  * out of the published manifest: `0.1.5` shipped depending on `@types/pg@^8.16.0`,
  * a range that by then existed nowhere but in those two directives. Pointing them
  * at a relative path instead leaves nothing for the scan to find.
@@ -37,8 +37,8 @@
  * `PostgresPool` and this package's own `TenantPool` — the two places a real
  * `pg.Pool` is used as something else. `src/createDb.ts` does both, handing the
  * pool to `new PostgresDialect({ pool })` and returning it as `TenantDb.pool`,
- * so a member that drifts out of shape fails `deno task check` there rather
- * than at a customer's first query. No test restates that check.
+ * so a member that drifts out of shape fails the package's own type check rather
+ * than a customer's first query.
  *
  * What no type check can prove is the other direction: that these declarations
  * still match the RUNTIME `pg`. `tests/integration/createDbRoundTrip.test.ts`

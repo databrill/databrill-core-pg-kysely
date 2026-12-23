@@ -1,0 +1,15 @@
+{
+	"name": "@databrill/core-pg-kysely",
+	"version": "0.1.32",
+	"description": "Typed access to a Databrill tenant database: the tenant schema as a versioned Kysely DB interface, plus a connection factory whose driver configuration makes those types true at runtime.",
+	"license": "Apache-2.0",
+	"exports": {
+		".": "./src/mod.ts",
+		"./types": "./src/types.ts",
+		"./contract": "./src/contract.ts",
+		"./canonical": "./src/canonical/mod.ts"
+	},
+	"publish": {
+		"include": ["src/", "LICENSE", "README.md"]
+	}
+}

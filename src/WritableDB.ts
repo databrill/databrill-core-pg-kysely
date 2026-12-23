@@ -2,7 +2,7 @@ import type { DB } from "./db.ts";
 import type { WRITABLE_TABLE_NAMES } from "./WRITABLE_TABLE_NAMES.ts";
 
 /** The name of a customer-writable tenant table. */
-export type WritableTableName = typeof WRITABLE_TABLE_NAMES[number];
+export type WritableTableName = (typeof WRITABLE_TABLE_NAMES)[number];
 
 /**
  * The write surface: the readable schema narrowed to the writable tables.
@@ -13,7 +13,7 @@ export type WritableTableName = typeof WRITABLE_TABLE_NAMES[number];
  * `Pick<DB, WritableTableName>` is also the subset guarantee: a writable table
  * missing from `DB` is a type error here rather than a lie shipped to
  * customers. That check used to live in generated output, so it only bit after
- * someone regenerated; here `deno task check` runs it every time.
+ * someone regenerated; here every type check runs it.
  *
  * Note the import above: `WRITABLE_TABLE_NAMES` is a VALUE, imported with
  * `import type` because it is used only in `typeof` position. That is legal,

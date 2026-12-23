@@ -249,19 +249,21 @@ export function createDb(options: string | CreateDbOptions): Result.Result<Tenan
 		// `PGSSLMODE` whenever `typeof config.ssl === "undefined"`, so a
 		// present-and-`undefined` key behaves like an absent one there. Not writing
 		// the key is what keeps that true regardless of how the check is spelled.
-		const tls = typeof poolConfig.connectionString === "string"
-			? yield* resolveSslMode(poolConfig.connectionString, poolConfig.ssl)
-			: undefined;
+		const tls =
+			typeof poolConfig.connectionString === "string"
+				? yield* resolveSslMode(poolConfig.connectionString, poolConfig.ssl)
+				: undefined;
 		const connectionStringOption = tls === undefined ? {} : { connectionString: tls.connectionString };
 		const sslOption = tls === undefined || tls.ssl === undefined ? {} : { ssl: tls.ssl };
 
-		const pool = yield* tryOrOperationError(() =>
-			new Pool({
-				...poolConfig,
-				...connectionStringOption,
-				...sslOption,
-				types: makePgTypes(),
-			})
+		const pool = yield* tryOrOperationError(
+			() =>
+				new Pool({
+					...poolConfig,
+					...connectionStringOption,
+					...sslOption,
+					types: makePgTypes(),
+				}),
 		);
 
 		// Teardown ends the POOL directly rather than going through either Kysely
@@ -280,22 +282,24 @@ export function createDb(options: string | CreateDbOptions): Result.Result<Tenan
 		let teardown: Deferred.Deferred<void, Error> | undefined;
 		let ended = false;
 		function destroy(): Effect.Effect<void, Error> {
-			return Effect.uninterruptible(Effect.gen(function* () {
-				if (ended) {
-					return;
-				}
-				if (teardown !== undefined) {
-					return yield* Deferred.await(teardown);
-				}
-				const attempt = yield* Deferred.make<void, Error>();
-				teardown = attempt;
+			return Effect.uninterruptible(
+				Effect.gen(function* () {
+					if (ended) {
+						return;
+					}
+					if (teardown !== undefined) {
+						return yield* Deferred.await(teardown);
+					}
+					const attempt = yield* Deferred.make<void, Error>();
+					teardown = attempt;
 
-				const result = yield* Effect.exit(tryPromiseOrOperationError(() => pool.end()));
-				ended = Exit.isSuccess(result);
-				teardown = undefined;
-				yield* Deferred.done(attempt, result);
-				return yield* result;
-			}));
+					const result = yield* Effect.exit(tryPromiseOrOperationError(() => pool.end()));
+					ended = Exit.isSuccess(result);
+					teardown = undefined;
+					yield* Deferred.done(attempt, result);
+					return yield* result;
+				}),
+			);
 		}
 
 		const { db, write } = yield* tryOrOperationError(() => {
@@ -347,8 +351,10 @@ export function createDb(options: string | CreateDbOptions): Result.Result<Tenan
 			query(text, values) {
 				// pg exposes no cancellation signal here. Wait for completion so an
 				// interrupted caller cannot begin cleanup while its query still runs.
+				// The array is copied because `@types/pg`, which `tsc` reads here instead of
+				// `pgMinimal.d.ts`, declares it mutable.
 				return Effect.uninterruptible(
-					tryPromiseOrOperationError(() => pool.query(text, values)),
+					tryPromiseOrOperationError(() => pool.query(text, values === undefined ? undefined : [...values])),
 				);
 			},
 			on(event, listener) {

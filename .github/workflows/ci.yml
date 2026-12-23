@@ -4,10 +4,10 @@
 # Databrill monorepo, and the monorepo runs the full suite (including the
 # monorepo-coupled and Docker-dependent tests this repo never receives) before
 # anything is synced here. So this workflow is not the primary check — it is the
-# standalone-checkout check: it proves the mirror formats, type-checks and lints
-# with no monorepo around it, against the newest dependencies the published
-# ranges allow, which is exactly the situation a consumer of the published
-# package is in. The unit tests stay in the monorepo with the rest of tests/.
+# standalone-checkout check: it proves that the mirror type-checks with no
+# monorepo around it, against dependencies from the published ranges, which is
+# exactly the situation a consumer of the published package is in. Formatting,
+# linting and the tests stay in the monorepo.
 #
 # This file and publish.yml are authored in the monorepo, beside the package
 # source, and reach this repository through the sync like every other file. Do
@@ -34,22 +34,15 @@ jobs:
         steps:
             - uses: actions/checkout@v7
 
-            - uses: denoland/setup-deno@v2
+            - uses: oven-sh/setup-bun@v2
               with:
-                  # Must equal the monorepo's CI pin (.github/workflows/ci.yml there),
-                  # and a monorepo check fails when it does not. The synced files were
-                  # formatted by that version; a different one here could fail
-                  # `fmt:check` on content this repo cannot fix, since the fix would
-                  # have to be made upstream and re-synced.
-                  deno-version: "2.9.9"
+                  # Must equal the monorepo's Bun version (`packageManager` in its
+                  # package.json). The synced files were type-checked and tested with
+                  # that version; a different one here could fail on content this repo
+                  # cannot fix, since the fix would have to be made upstream and
+                  # re-synced.
+                  bun-version: "1.5.0"
 
-            - name: Restore Deno cache
-              uses: actions/cache@v6
-              with:
-                  key: deno-${{ runner.os }}-${{ hashFiles('deno.lock') }}-${{ github.sha }}
-                  path: ~/.cache/deno
-                  restore-keys: |
-                      deno-${{ runner.os }}-${{ hashFiles('deno.lock') }}-
-                      deno-${{ runner.os }}-
+            - run: bun install --frozen-lockfile
 
-            - run: deno task ci
+            - run: bun run check

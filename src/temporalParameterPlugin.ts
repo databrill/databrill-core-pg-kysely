@@ -75,7 +75,7 @@ class TemporalParameterTransformer extends OperationNodeTransformer {
 		return {
 			...transformed,
 			values: transformed.values.map((value) =>
-				Result.getOrThrowWith(temporalToPostgres(value), (error) => error)
+				Result.getOrThrowWith(temporalToPostgres(value), (error) => error),
 			),
 		};
 	}

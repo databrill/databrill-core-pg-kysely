@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { DateTime, Effect } from "effect";
 import { type Kysely, type RawBuilder, sql } from "kysely";
 import { tryOrOperationError } from "../tryOrOperationError.ts";
 import type { DB } from "../types.ts";
@@ -123,8 +123,9 @@ interface FreshnessRow {
  *
  * `stores` empty means every store on the database.
  */
-export function skuByDayFreshnessQuery(stores: readonly StoreRef[]): RawBuilder<FreshnessRow> {
+export function skuByDayFreshnessQuery(stores: readonly StoreRef[], now: DateTime.Utc): RawBuilder<FreshnessRow> {
 	return freshnessQuery({
+		now,
 		relation: rel("amzreport_SALES_AND_TRAFFIC__skuByDay"),
 		merchantId: col("amzreport_SALES_AND_TRAFFIC__skuByDay", "merchantId"),
 		marketplaceId: col("amzreport_SALES_AND_TRAFFIC__skuByDay", "marketplaceId"),
@@ -143,8 +144,9 @@ export function skuByDayFreshnessQuery(stores: readonly StoreRef[]): RawBuilder<
  * DAY, WEEK and MONTH rows coexist in it because all three are in its primary
  * key, so an unfiltered scan counts one day up to three times.
  */
-export function storeFreshnessQuery(stores: readonly StoreRef[]): RawBuilder<FreshnessRow> {
+export function storeFreshnessQuery(stores: readonly StoreRef[], now: DateTime.Utc): RawBuilder<FreshnessRow> {
 	return freshnessQuery({
+		now,
 		relation: rel("amzreport_SALES_AND_TRAFFIC__store"),
 		merchantId: col("amzreport_SALES_AND_TRAFFIC__store", "merchantId"),
 		marketplaceId: col("amzreport_SALES_AND_TRAFFIC__store", "marketplaceId"),
@@ -171,11 +173,12 @@ export function searchQueryPerformanceFreshnessQuery(
 	const marketplaceId = col("amzreport_SEARCH_QUERY_PERFORMANCE", "marketplaceId");
 	const dateLast = col("amzreport_SEARCH_QUERY_PERFORMANCE", "dateLast");
 	const timeUnit = col("amzreport_SEARCH_QUERY_PERFORMANCE", "timeUnit");
-	const storeFilter = stores.length === 0
-		? sql``
-		: sql`AND (${merchantId}, ${marketplaceId}) IN (${
-			sql.join(stores.map((store) => sql`(${store.merchantId}, ${store.marketplaceId})`))
-		})`;
+	const storeFilter =
+		stores.length === 0
+			? sql``
+			: sql`AND (${merchantId}, ${marketplaceId}) IN (${sql.join(
+					stores.map((store) => sql`(${store.merchantId}, ${store.marketplaceId})`),
+				)})`;
 
 	return sql<FreshnessRow>`
 		SELECT ${merchantId} AS "merchantId",
@@ -199,16 +202,17 @@ export function searchQueryPerformanceFreshnessQuery(
  * the sessions reader's `FRESHNESS_RULE.fraction` threshold, so the fraction
  * would pass a day that is still filling.
  */
-export function ordersFreshnessQuery(stores: readonly StoreRef[]): RawBuilder<FreshnessRow> {
+export function ordersFreshnessQuery(stores: readonly StoreRef[], now: DateTime.Utc): RawBuilder<FreshnessRow> {
 	const merchantId = qualified("amzreport_ALL_ORDERS", "o", "merchant_id");
 	const marketplaceId = qualified("amzreport_ALL_ORDERS", "o", "marketplace_id");
 	const localdate = qualified("amzreport_ALL_ORDERS", "o", "localdate");
 	const timeZone = qualified("amazon_marketplace", "m", "time_zone");
-	const storeFilter = stores.length === 0
-		? sql``
-		: sql`AND (${merchantId}, ${marketplaceId}) IN (${
-			sql.join(stores.map((store) => sql`(${store.merchantId}, ${store.marketplaceId})`))
-		})`;
+	const storeFilter =
+		stores.length === 0
+			? sql``
+			: sql`AND (${merchantId}, ${marketplaceId}) IN (${sql.join(
+					stores.map((store) => sql`(${store.merchantId}, ${store.marketplaceId})`),
+				)})`;
 
 	return sql<FreshnessRow>`
 		SELECT ${merchantId} AS "merchantId",
@@ -217,7 +221,7 @@ export function ordersFreshnessQuery(stores: readonly StoreRef[]): RawBuilder<Fr
 		       LEAST(
 		           MAX(${localdate}),
 		           (
-		               (CURRENT_TIMESTAMP AT TIME ZONE COALESCE(${timeZone}, 'UTC'))
+		               (${instant(now)} AT TIME ZONE COALESCE(${timeZone}, 'UTC'))
 		               - ${ORDERS_FRESHNESS_RULE.midnightBufferHours}::int * INTERVAL '1 hour'
 		           )::date - 1
 		       )::text AS "maxDefinitiveDate",
@@ -228,7 +232,7 @@ export function ordersFreshnessQuery(stores: readonly StoreRef[]): RawBuilder<Fr
 		JOIN ${rel("amazon_store")} s
 		  ON ${qualified("amazon_store", "s", "merchantId")} = ${merchantId}
 		 AND ${qualified("amazon_store", "s", "marketplaceId")} = ${marketplaceId}
-		WHERE ${localdate} >= CURRENT_DATE - ${ORDERS_FRESHNESS_RULE.scanDays}::int
+		WHERE ${localdate} >= ${instant(now)}::date - ${ORDERS_FRESHNESS_RULE.scanDays}::int
 		  AND ${localdate} IS NOT NULL
 		  AND ${qualified("amazon_store", "s", "isReal")} = TRUE
 		${storeFilter}
@@ -236,7 +240,13 @@ export function ordersFreshnessQuery(stores: readonly StoreRef[]): RawBuilder<Fr
 	`;
 }
 
+/** `now` as a bound timestamp. Bound as text, so that no postgres.js date serializer of a caller applies to it. */
+function instant(now: DateTime.Utc): RawBuilder<unknown> {
+	return sql`${DateTime.formatIso(now)}::text::timestamptz`;
+}
+
 interface FreshnessShape {
+	readonly now: DateTime.Utc;
 	readonly relation: RawBuilder<unknown>;
 	readonly merchantId: RawBuilder<unknown>;
 	readonly marketplaceId: RawBuilder<unknown>;
@@ -262,11 +272,12 @@ interface FreshnessShape {
  * {@link col}, so a renamed relation or column is a compile error here too.
  */
 function freshnessQuery(shape: FreshnessShape): RawBuilder<FreshnessRow> {
-	const storeFilter = shape.stores.length === 0
-		? sql``
-		: sql`AND (${shape.merchantId}, ${shape.marketplaceId}) IN (${
-			sql.join(shape.stores.map((store) => sql`(${store.merchantId}, ${store.marketplaceId})`))
-		})`;
+	const storeFilter =
+		shape.stores.length === 0
+			? sql``
+			: sql`AND (${shape.merchantId}, ${shape.marketplaceId}) IN (${sql.join(
+					shape.stores.map((store) => sql`(${store.merchantId}, ${store.marketplaceId})`),
+				)})`;
 	const extraWhere = shape.extraWhere ?? sql``;
 
 	return sql<FreshnessRow>`
@@ -276,7 +287,7 @@ function freshnessQuery(shape: FreshnessShape): RawBuilder<FreshnessRow> {
 			       ${shape.date} AS "date",
 			       ${shape.signal} AS "signal"
 			FROM ${shape.relation}
-			WHERE ${shape.date} >= CURRENT_DATE - ${FRESHNESS_RULE.scanDays}::int
+			WHERE ${shape.date} >= ${instant(shape.now)}::date - ${FRESHNESS_RULE.scanDays}::int
 			${extraWhere}
 			${storeFilter}
 			GROUP BY 1, 2, 3

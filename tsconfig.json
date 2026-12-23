@@ -1,0 +1,17 @@
+{
+	"compilerOptions": {
+		"lib": ["esnext"],
+		"types": ["node"],
+		"target": "esnext",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"noImplicitOverride": true
+	},
+	"include": ["**/*.ts"],
+	"exclude": ["**/node_modules", "tmp"]
+}
